@@ -31,7 +31,7 @@ This dataset card documents the **scrubbed, synthetic-only** portion of the V1.5
 
 ## Corpus Summary (Verified From Raw Reports)
 
-Sources: [`benchmarks/results/v15_qc_report.json`](../../benchmarks/results/v15_qc_report.json), [`benchmarks/results/v15_pack_report.json`](../../benchmarks/results/v15_pack_report.json), [`benchmarks/results/steer_v15_report.json`](../../benchmarks/results/steer_v15_report.json), and [`benchmarks/results/v15_real_human_pack.json`](../../benchmarks/results/v15_real_human_pack.json).
+Sources: [`v15_qc_report.json`](v15_qc_report.json), [`v15_pack_report.json`](v15_pack_report.json), [`steer_v15_report.json`](steer_v15_report.json), and [`v15_real_human_pack.json`](v15_real_human_pack.json).
 
 | Stage | Count | Hours | Speakers | Notes |
 |---|---:|---:|---:|---|
@@ -42,7 +42,7 @@ Sources: [`benchmarks/results/v15_qc_report.json`](../../benchmarks/results/v15_
 
 ### Note on the `4,110` Duplicate Rows
 
-In [`v15_pack_report.json`](../../benchmarks/results/v15_pack_report.json), packing added:
+In [`v15_pack_report.json`](v15_pack_report.json), packing added:
 - `expressive_upsampled_added`: **`2,649`**
 - `whisper_upsampled_added`: **`1,461`**
 - Total upsampled duplicates: `2,649 + 1,461 = ` **`4,110`**
@@ -102,8 +102,8 @@ Exact thresholds applied across all `26,250` raw synthetic candidates:
 | Component | Source | License | Included Here? |
 |---|---|---|---|
 | Synthetic teacher audio/codes | [`Zyphra/ZONOS3-Small`](https://huggingface.co/Zyphra/ZONOS3-Small) | **Apache-2.0** | Yes (deduped ZAC-1 codes + text metadata) |
-| LibriTTS-R (`train.clean.100`, `4,200` clips, `215` spk) | [`mythicinfinity/libritts_r`](https://huggingface.co/mythicinfinity/libritts_r) | **CC-BY-4.0** | **No** (upstream reference only; `fmax` dropped since 24 kHz) |
-| HiFi-TTS (`train.clean`, `195` clips, `3` spk) | [`MikhailT/hifi-tts`](https://huggingface.co/MikhailT/hifi-tts) | **CC-BY-4.0** | **No** (upstream reference only; 44.1 kHz native) |
+| LibriTTS-R (`train.clean.100`, `4,200` clips, `215` spk) | [`mythicinfinity/libritts_r`](https://huggingface.co/datasets/mythicinfinity/libritts_r) | **CC-BY-4.0** | **No** (upstream reference only; `fmax` dropped since 24 kHz) |
+| HiFi-TTS (`train.clean`, `195` clips, `3` spk) | [`MikhailT/hifi-tts`](https://huggingface.co/datasets/MikhailT/hifi-tts) | **CC-BY-4.0** | **No** (upstream reference only; 44.1 kHz native) |
 | Private user recordings / microphone audio | Local device | Private | **Strictly excluded** |
 | `Seed-TTS-eval` / `Common Voice` / `LibriSpeech test.clean` | Eval-only upstream | Various | **Strictly excluded** (eval only; all 20 `real_human_20` speaker IDs excluded from training) |
 | `Expresso` / `ESD` | — | CC-BY-NC | **Strictly excluded** |

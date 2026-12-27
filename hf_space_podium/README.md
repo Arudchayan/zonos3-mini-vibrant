@@ -25,7 +25,7 @@ Zero-GPU, static blind listening room for **community multi-rater validation** o
 
 Why `sdk: static`?
 - **Runs on the free static tier** with no backend or GPU.
-- **Strict security & blindness**: SHA-free zero-inline Content Security Policy (`default-src 'none'; script-src 'self'; style-src 'self'`), no external CDNs, no inline event handlers, no answer key ever shipped or referenced by the Space.
+- **Strict security & blindness**: SHA-free zero-inline Content Security Policy (`default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self' https://*.hf.co https://*.huggingface.co data: blob:`), no external CDNs, no inline event handlers, no answer key ever shipped or referenced by the Space.
 - **Zero telemetry**: all ratings stay in your browser's `localStorage` until you voluntarily click **Download JSON** or **Copy JSON**.
 
 ## Current Validation Status
@@ -47,7 +47,7 @@ The initial 24-card blind deck (`n = 24` cards, 3 anonymous engines: stock basel
 
 ## Staging Audio Clips (Do NOT Commit 29 MiB Base64 HTML)
 
-This repository intentionally ships only `deck.sample.json` (metadata only, zero embedded WAVs). To stage approved public/synthetic clips into `audio/` + `deck.json` before deploying a Space copy:
+The live Hugging Face Space hosts the 24 approved synthetic Zyphra-default-voice cards (`deck.json` + `audio/*.wav`). The GitHub source repository intentionally ships only `deck.sample.json` (metadata only, zero embedded WAVs). To stage approved public/synthetic clips into `audio/` + `deck.json` before deploying a Space copy:
 
 ```powershell
 # PowerShell (dry run first to inspect voice license flags & blindness checks)

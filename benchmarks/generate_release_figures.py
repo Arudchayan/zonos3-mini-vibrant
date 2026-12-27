@@ -588,7 +588,10 @@ def build_fig3() -> str:
             wer_fail = rec["wer_whisper"] > 0.12
             svg.circle(px, py, 6.2, fill="#FFFFFF" if wer_fail else col, stroke=col, stroke_width=2.0)
             if wer_fail:
-                svg.text(px + 8, py - 5, f"{st} (WER {rec['wer_whisper']:.2f})", size=8.0, fill=C["red"], weight="600")
+                if v == "Savannah":
+                    svg.text(px - 9, py - 4, f"{st} (WER {rec['wer_whisper']:.2f})", size=8.0, fill=C["red"], weight="600", anchor="end")
+                else:
+                    svg.text(px - 9, py + 4, f"{st} (WER {rec['wer_whisper']:.2f})", size=8.0, fill=C["red"], weight="600", anchor="end")
             else:
                 svg.text(px + 7, py + 3, st, size=8.0, fill=C["ink2"])
 
@@ -789,24 +792,24 @@ def build_fig5() -> str:
     # Place clustered ZONOS3 labels on a clean vertical stack to the right of the target zone
     cluster = [
         (v_s1["edge_rtf_p50"]["value"], v_s1["edge_ttfa_raw_p50_ms"]["value"], v_s1["edge_peak_rss_mib"]["value"],
-         "V1.5+steer s1 (n=120, 479 MiB)", C["teal"], 244, 240, "start"),
+         "V1.5+steer s1 (n=120, 479 MiB)", C["teal"], 236, 240, "start"),
         (a0["rtf_p50"], a0["ttfa_raw_p50_ms"], a0["peak_rss_mib"],
-         "V1.5+steer sw36 reuse=0 (673 MiB)", C["blue"], 244, 260, "start"),
+         "V1.5+steer sw36 reuse=0 (673 MiB)", C["blue"], 236, 260, "start"),
         (a1["rtf_p50"], a1["ttfa_raw_p50_ms"], a1["peak_rss_mib"],
-         "V1.5+steer sw36 reuse=1 (673 MiB)", C["blue"], 244, 280, "start"),
+         "V1.5+steer sw36 reuse=1 (673 MiB)", C["blue"], 236, 280, "start"),
         (v_s2["edge_rtf_p50"]["value"], v_s2["edge_ttfa_raw_p50_ms"]["value"], v_s2["edge_peak_rss_mib"]["value"],
-         "V1.5+steer s2 (n=120, 357 MiB)", C["teal"], 244, 300, "start"),
+         "V1.5+steer s2 (n=120, 357 MiB)", C["teal"], 236, 300, "start"),
         (v_s3["edge_rtf_p50"]["value"], v_s3["edge_ttfa_raw_p50_ms"]["value"], v_s3["edge_peak_rss_mib"]["value"],
-         "V1.5+steer s3 (n=120, 582 MiB)", C["teal"], 244, 320, "start"),
+         "V1.5+steer s3 (n=120, 582 MiB)", C["teal"], 236, 320, "start"),
         (r5_map["r4_tuned_gpu"]["rtf_p50"], r5_map["r4_tuned_gpu"]["ttfa_raw_p50_ms"], r5_map["r4_tuned_gpu"]["peak_rss_mib"],
-         "Tuned zonos3-lean (sw36)", C["slate"], 244, 345, "start"),
+         "Tuned zonos3-lean (sw36)", C["slate"], 236, 345, "start"),
         (r5_map["r4_stock_gpu"]["rtf_p50"], r5_map["r4_stock_gpu"]["ttfa_raw_p50_ms"], r5_map["r4_stock_gpu"]["peak_rss_mib"],
-         "Stock zonos3-lean (sw36)", C["slate"], 244, 368, "start"),
+         "Stock zonos3-lean (sw36)", C["slate"], 236, 368, "start"),
     ]
     points.extend(cluster)
 
     for rid, lbl, col, ldx, ldy, anc in [
-        ("r5_ming3_q8_icl_modeB_sw36", "Ming3 Q8 ICL (2,215 MiB VRAM)", C["vermilion"], 0, -19, "middle"),
+        ("r5_ming3_q8_icl_modeB_sw36", "Ming3 Q8 ICL (2,215 MiB VRAM)", C["vermilion"], 14, -12, "start"),
         ("r5_lure_turbo_modeB_sw36", "Lure Turbo mB (2,819 MiB VRAM)", C["purple"], 0, -24, "middle"),
         ("r5_lure_turbo_modeA_sw36", "Lure Turbo mA", C["purple"], 0, 29, "middle"),
         ("r5_supertonic3_cpu_sw36", "Supertonic3 CPU", C["amber"], 14, 4, "start"),

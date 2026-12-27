@@ -1,7 +1,7 @@
 # Distilling Expressive 61B Speech Acting into a 633 MiB Edge Model via Raw Direct ZAC-1 Codes and Layer-9 Activation Steering
 
 **ZONOS3-Mini-Vibrant — Technical Report / Preprint Draft (`v1.5.0`)**  
-**Model:** `ArudchayanMAN/ZONOS3-Mini-Vibrant` · **GitHub:** `https://github.com/arudchayan/zonos3-mini-vibrant` · **Space:** `https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium` · **Dataset:** `https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1`  
+**Model:** [`ArudchayanMAN/ZONOS3-Mini-Vibrant`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant) · **GitHub:** [`arudchayan/zonos3-mini-vibrant`](https://github.com/arudchayan/zonos3-mini-vibrant) · **Space:** [`zonos3-vibrant-podium`](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium) · **Dataset:** [`zonos3-vibrant-zac1`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1)  
 **Date:** December 27, 2026  
 **License:** Apache-2.0 (this release; upstream `Zyphra/ZONOS3-Mini` weights are Apache-2.0 and `Zyphra/ZONOS3` inference runtime is MIT-licensed)  
 **Primary Artifacts:** `v15-q4_0-exp-q8_0-mix.gguf` (`632.71 MiB`), `steer_v15.gguf` (`25,152 B`), `benchmarks/tag_steer_adapter.py`, `benchmarks/generate_release_figures.py`
@@ -159,7 +159,13 @@ Every seed completed `120/120` clips with **`0` empty/silent, `0` tag read-aloud
 
 *(Strict overall automated gate result: `overall_passed = false` on all 3 seeds; see Section 5 for full root-cause breakdown.)*
 
-### 4.6 Codec Round-Trip Ablation (`raw_vs_reencoded_eval.json`)
+### 4.6 Local Laptop Edge Pareto & VRAM A/B (`wave35_vram_ab.json`)
+
+![Figure 5: Laptop Edge Speed / Latency Pareto Frontier](assets/figures/fig5_edge_pareto.svg)
+
+On the RTX 3050 Laptop (4 GB) + i5-11400H, `V1.5+steer` (`632.71 MiB` + `25 KB`) occupies the interactive Pareto corner (**`0.22–0.26×` RTF p50** / **`128.25–143.12 ms` raw TTFA p50** on `eval-v1`, `n = 120`; **`0.26–0.29×`** / **`142.78–144.61 ms`** on `sweep36`, `n = 36`; **`0` playout stalls**, **`0` shared-VRAM spills**), well ahead of competing local TTS engines (`Ming3 Q8 ICL`: `0.74× / 333 ms / 2,215 MiB VRAM`; `Lure Turbo mB`: `0.84× / 940 ms / 2,819 MiB VRAM`; `Supertonic3 CPU`: `0.74× / 2,436 ms`; `TinySpeech CPU`: `1.44× / 893 ms / 273 stalls`). In the `sweep36` A/B test (`wave35_vram_ab.json`), toggling `VOICEAI_NO_STREAM_REUSE=0` vs `1` produced **`0.0 MiB` difference** in peak dedicated WDDM VRAM (`672.8 MiB` both arms, `26.0 MiB` shared, `spill = False`, `min_free ≥ 2,352 MiB`, `no_4608_fallback = True`).
+
+### 4.7 Codec Round-Trip Ablation (`raw_vs_reencoded_eval.json`)
 
 ![Figure 6: Codec Round-Trip Ablation — Raw Direct ZAC-1 Codes vs FLAC-to-ZAC-1 Round-Trip](assets/figures/fig6_raw_vs_reencoded.svg)
 
@@ -171,12 +177,6 @@ Re-encoding all **`8,422 / 8,422`** pilot corpus clips (`0` skipped, `0` frame-l
 - UTMOS22: `4.0011 → 4.0958` (`+0.0948`, 95% CI `[+0.0039, +0.1846]`, `p = 0.038`)
 
 Token churn is large and speaker similarity, tilt, and loss worsen, though 500-step MOS did not drop (`audiobox_aesthetics` was `null` before the `"path"` key fix).
-
-### 4.7 Local Laptop Edge Pareto & VRAM A/B (`wave35_vram_ab.json`)
-
-![Figure 5: Laptop Edge Speed / Latency Pareto Frontier](assets/figures/fig5_edge_pareto.svg)
-
-On the RTX 3050 Laptop (4 GB) + i5-11400H, `V1.5+steer` (`632.71 MiB` + `25 KB`) occupies the interactive Pareto corner (**`0.22–0.26×` RTF p50** / **`128.25–143.12 ms` raw TTFA p50** on `eval-v1`, `n = 120`; **`0.26–0.29×`** / **`142.78–144.61 ms`** on `sweep36`, `n = 36`; **`0` playout stalls**, **`0` shared-VRAM spills**), well ahead of competing local TTS engines (`Ming3 Q8 ICL`: `0.74× / 333 ms / 2,215 MiB VRAM`; `Lure Turbo mB`: `0.84× / 940 ms / 2,819 MiB VRAM`; `Supertonic3 CPU`: `0.74× / 2,436 ms`; `TinySpeech CPU`: `1.44× / 893 ms / 273 stalls`). In the `sweep36` A/B test (`wave35_vram_ab.json`), toggling `VOICEAI_NO_STREAM_REUSE=0` vs `1` produced **`0.0 MiB` difference** in peak dedicated WDDM VRAM (`672.8 MiB` both arms, `26.0 MiB` shared, `spill = False`, `min_free ≥ 2,352 MiB`, `no_4608_fallback = True`).
 
 ---
 
@@ -255,7 +255,8 @@ This work builds directly on Zyphra's open-source **ZONOS3-Mini** and **ZONOS3-S
   author       = {ZONOS3-Mini-Vibrant Contributors},
   year         = {2026},
   howpublished = {Technical Report, v1.5.0},
-  note         = {Built on Zyphra/ZONOS3-Mini (arXiv:2611.16525). Replace author/url upon public posting.}
+  url          = {https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant},
+  note         = {Built on Zyphra/ZONOS3-Mini (arXiv:2611.16525). Code: https://github.com/arudchayan/zonos3-mini-vibrant}
 }
 ```
 

@@ -89,11 +89,11 @@
   <circle cx="621.04" cy="133.60" r="6.20" fill="#0072B2" stroke="#0072B2" stroke-width="2.00"/>
   <text x="628.04" y="136.60" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="400" fill="#334155" text-anchor="start">s1</text>
   <circle cx="658.14" cy="233.06" r="6.20" fill="#FFFFFF" stroke="#E69F00" stroke-width="2.00"/>
-  <text x="666.14" y="228.06" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="600" fill="#B91C1C" text-anchor="start">s1 (WER 0.20)</text>
+  <text x="649.14" y="237.06" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="600" fill="#B91C1C" text-anchor="end">s1 (WER 0.20)</text>
   <circle cx="603.91" cy="263.40" r="6.20" fill="#009E73" stroke="#009E73" stroke-width="2.00"/>
   <text x="610.91" y="266.40" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="400" fill="#334155" text-anchor="start">s1</text>
   <circle cx="726.10" cy="194.69" r="6.20" fill="#FFFFFF" stroke="#D55E00" stroke-width="2.00"/>
-  <text x="734.10" y="189.69" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="600" fill="#B91C1C" text-anchor="start">s2 (WER 0.18)</text>
+  <text x="717.10" y="190.69" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="600" fill="#B91C1C" text-anchor="end">s2 (WER 0.18)</text>
   <circle cx="694.22" cy="267.81" r="6.20" fill="#CC79A7" stroke="#CC79A7" stroke-width="2.00"/>
   <text x="701.22" y="270.81" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="400" fill="#334155" text-anchor="start">s2</text>
   <circle cx="582.39" cy="178.84" r="6.20" fill="#0072B2" stroke="#0072B2" stroke-width="2.00"/>

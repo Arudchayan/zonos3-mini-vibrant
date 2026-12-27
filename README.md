@@ -7,7 +7,7 @@
 
 It targets edge / laptop voice agents (Dell G15, `i5-11400H`, `RTX 3050 4 GB`, `zonos3-server` `--batch 1`: `632.71 MiB` mixed-quant backbone, `~128–143 ms` raw TTFA p50, `0.22–0.26×` RTF p50, zero shared-VRAM spill).
 
-> **Quick links:** [Technical Paper (`PAPER.md`)](PAPER.md) · [Figures (`assets/figures/`)](assets/figures/) · [Standalone Adapter (`tag_steer_adapter.py`)](tag_steer_adapter.py) · [Checksums & Repro](repro/REPRODUCE.md) · [Dataset Card (`../hf_dataset_card/`)](hf_dataset_card/README.md) · [Podium Blind Space (`../hf_space_podium/`)](hf_space_podium/README.md) · [Reproducibility Guide (`../repro/REPRODUCE.md`)](repro/REPRODUCE.md)
+> **Quick links:** [Technical Paper (`PAPER.md`)](PAPER.md) · [Figures (`assets/figures/`)](assets/figures/) · [Standalone Adapter (`tag_steer_adapter.py`)](tag_steer_adapter.py) · [Checksums & Repro](repro/REPRODUCE.md) · [Dataset Card (`hf_dataset_card/`)](hf_dataset_card/README.md) · [Podium Blind Space (`hf_space_podium/`)](hf_space_podium/README.md)
 
 > **Hugging Face:** [Model (`ArudchayanMAN/ZONOS3-Mini-Vibrant`)](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant) · [Podium Space (`zonos3-vibrant-podium`)](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium) · [Dataset (`zonos3-vibrant-zac1`)](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1) · [Release Notes](RELEASE_NOTES.md)
 
@@ -50,6 +50,8 @@ Full checksums and local paths are in [`repro/SHA256SUMS.txt`](repro/SHA256SUMS.
 
 ### 1. Public Benchmarks — Single-Batch Head-to-Head vs 61B Teacher (`1,140/1,140` non-null)
 
+![Single-Batch Head-to-Head vs 61B Teacher](assets/figures/fig2_sota_61b_recovery.svg)
+
 Evaluated with `v15_mix` (`v15-q4_0-exp-q8_0-mix.gguf`), stock `Zyphra/ZONOS3-Mini`, and `Zyphra/ZONOS3-Small` (`q8`, `reference_cfg=1.35` across all 380 prompts, neutral, unsteered, zero oracle tags). All `1,140` clips (`380 × 3`) were scored in a single Modal L4 batch ([`v15_wave35_sota_61b_eval.json`](benchmarks/results/v15_wave35_sota_61b_eval.json), `NULL_CE=0`, `NULL_PQ=0`, `NULL_UTMOSv2=0`, `NULL_UTMOS22=0`).
 
 `% of 61B Gap Recovered = (v15_mix − stock) / (teacher_61b − stock)`, reported only where `teacher_61b` improves over `stock` by `≥ 0.002` WER, `≥ 0.005` WeSpk, or `≥ 0.02` MOS/Audiobox.
@@ -74,6 +76,8 @@ Evaluated with `v15_mix` (`v15-q4_0-exp-q8_0-mix.gguf`), stock `Zyphra/ZONOS3-Mi
 - **Teacher CFG note:** At `reference_cfg=1.35` (applied to all 380 prompts), `teacher_61b` achieves higher Seed-TTS EN `WeSpk` (`+0.0524`, `p=1.889e-20`) while scoring lower on MOS/Audiobox/WER — consistent with faithful cloning of noisier Common Voice reference acoustics versus `v15_mix`'s cleaner studio prior (not yet ablated at `reference_cfg=1.0`).
 
 ### 2. Local Edge Reliability Suite (`eval-v1`: 120 Unseen Prompts × 6 Voices, Dell G15 `RTX 3050 4 GB`, `--batch 1`)
+
+![Laptop Edge Speed / Latency Pareto](assets/figures/fig5_edge_pareto.svg)
 
 Unsteered baseline vs V1.5 (`compressor="relaxed"`, `silence_prefill=3`; `tagdec` = default tag decode temperature) and 3-seed steered runs (`steer_v15.gguf` + `steer_v15_wave3_cal.json`, `T=0.25`, `dose_scale=1.0`):
 
