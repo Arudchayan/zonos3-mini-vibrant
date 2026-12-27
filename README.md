@@ -19,10 +19,10 @@ It targets edge / laptop voice agents (Dell G15, `i5-11400H`, `RTX 3050 4 GB`, `
 |---|---:|---|---|
 | `v15-q4_0-exp-q8_0-mix.gguf` | `632.71 MiB` (`663,444,480 B`) | `334e47df5232…` | Primary edge GGUF (verified locally) |
 | `v15-q8_0.gguf` | `999.34 MiB` (`1,047,882,208 B`) | `1ac3cc188228…` | High-precision Q8_0 GGUF (verified locally) |
-| `steer_v15.gguf` | `25,152 B` | `432b18059146…` | 5-direction V1.5-native steering bundle (`L9.attn`, `source_index=19`) |
-| `steer_v15_wave3_cal.json` | `2,240 B` | `d6b0ecc0d499…` | Client-side `by_speaker` calibration (`T=0.25`, `dose_scale=1.0`) |
+| `steering/steer_v15.gguf` | `25,152 B` | `432b18059146…` | 5-direction V1.5-native steering bundle (`L9.attn`, `source_index=19`) |
+| `steering/steer_v15_wave3_cal.json` | `2,240 B` | `d6b0ecc0d499…` | Client-side `by_speaker` calibration (`T=0.25`, `dose_scale=1.0`) |
 | `tag_steer_adapter.py` | standalone stdlib | see [`repro/SHA256SUMS.txt`](repro/SHA256SUMS.txt) | Inline `[tag]` → `/v2/generate` adapter (zero internal deps) |
-| `v15-model.safetensors` | `1,690.26 MiB` | `07d9dfc61484…` | BF16 checkpoint (stored on remote training volume; pull before upload) |
+| `model.safetensors` | `1,690.26 MiB` | `07d9dfc61484…` | BF16 checkpoint (`params.json` included) |
 
 Full checksums and local paths are in [`repro/SHA256SUMS.txt`](repro/SHA256SUMS.txt).
 
@@ -130,7 +130,7 @@ zonos3-server \
   --backbone v15-q4_0-exp-q8_0-mix.gguf \
   --codec zac-keep2.gguf \
   --spk-encoder spk-encoder.gguf \
-  --steer steer_v15.gguf \
+  --steer steering/steer_v15.gguf \
   --host 127.0.0.1 --port 1919 \
   --batch 1
 ```
@@ -141,7 +141,7 @@ zonos3-server \
 import json
 from tag_steer_adapter import apply_tag_steering
 
-with open("steer_v15_wave3_cal.json", encoding="utf-8") as f:
+with open("steering/steer_v15_wave3_cal.json", encoding="utf-8") as f:
     cal = json.load(f)
 
 payload = {
