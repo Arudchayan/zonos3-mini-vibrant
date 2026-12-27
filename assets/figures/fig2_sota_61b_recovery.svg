@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="580" viewBox="0 0 1040 580" role="img" aria-labelledby="title desc">
+  <title id="title">Single-Batch Head-to-Head vs 61B Teacher on Public Benchmarks</title>
+  <desc id="desc">EmergentTTS-Eval (n=180/engine) and Seed-TTS-eval EN (n=200/engine) scored in a single Modal L4 batch across Stock Mini, V1.5-mix, and 61B Teacher.</desc>
+  <rect x="0.00" y="0.00" width="1040.00" height="580.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="1040.00" height="4.00" fill="#0072B2"/>
+  <text x="32.00" y="34.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0F172A" text-anchor="start">Figure 2 · Single-Batch Head-to-Head vs ZONOS3 61B Teacher on Public Benchmarks</text>
+  <text x="32.00" y="54.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start">1,140 clips scored together on Modal L4 (0 nulls). Zoomed dot tracks (scale shown per panel; not zero-based).</text>
+  <line x1="32.00" y1="548.00" x2="1008.00" y2="548.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="32.00" y="566.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#64748B" text-anchor="start">Source: v15_wave35_sota_61b_eval.json (Modal L4, 2227.2 s, $0.4949). †61B ran reference_cfg=1.35 across all 380 prompts. PQ ratio omitted (teacher−stock Δ=+0.0236, p=0.212 n.s.).</text>
+  <circle cx="38.00" cy="76.00" r="5.20" fill="#64748B"/>
+  <text x="48.00" y="80.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155" text-anchor="start">Stock Mini (~800M+)</text>
+  <circle cx="206.00" cy="76.00" r="5.20" fill="#0072B2"/>
+  <text x="216.00" y="80.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155" text-anchor="start">V1.5-mix (633 MiB)</text>
+  <circle cx="374.00" cy="76.00" r="5.20" fill="#D55E00"/>
+  <text x="384.00" y="80.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155" text-anchor="start">61B Teacher (q8)†</text>
+  <rect x="558.00" y="65.00" width="450.00" height="22.00" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="783.00" y="80.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#334155" text-anchor="middle">Badge: % of 61B gap recovered (omitted if no 61B gain or Δ n.s./tiny)</text>
+  <text x="36.00" y="108.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A" text-anchor="start">EmergentTTS-Eval (n=180 / engine, 6 ref voices)†</text>
+  <rect x="36.00" y="120.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="44.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">WER ↓</text>
+  <rect x="120.00" y="125.00" width="62.00" height="17.00" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.00" rx="3.00"/>
+  <text x="151.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#92400E" text-anchor="middle">11.0% rec.</text>
+  <line x1="48.00" y1="160.00" x2="132.00" y2="160.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="122.31" cy="160.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="182.00" y="163.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">0.1196</text>
+  <line x1="48.00" y1="192.00" x2="132.00" y2="192.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="115.17" cy="192.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="182.00" y="195.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">0.1161</text>
+  <line x1="48.00" y1="224.00" x2="132.00" y2="224.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="57.69" cy="224.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="182.00" y="227.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">0.0879</text>
+  <line x1="48.00" y1="250.00" x2="132.00" y2="250.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="48.00" y1="247.00" x2="48.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="132.00" y1="247.00" x2="132.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="48.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">0.083</text>
+  <text x="132.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">0.124</text>
+  <text x="112.00" y="272.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+  <rect x="200.00" y="120.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="208.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">WeSpk ↑</text>
+  <rect x="284.00" y="125.00" width="62.00" height="17.00" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.00" rx="3.00"/>
+  <text x="315.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#065F46" text-anchor="middle">39.2% rec.</text>
+  <line x1="212.00" y1="160.00" x2="296.00" y2="160.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="221.69" cy="160.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="346.00" y="163.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">0.7883</text>
+  <line x1="212.00" y1="192.00" x2="296.00" y2="192.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="247.04" cy="192.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="346.00" y="195.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">0.8406</text>
+  <line x1="212.00" y1="224.00" x2="296.00" y2="224.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="286.31" cy="224.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="346.00" y="227.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">0.9216</text>
+  <line x1="212.00" y1="250.00" x2="296.00" y2="250.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="212.00" y1="247.00" x2="212.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="296.00" y1="247.00" x2="296.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="212.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">0.77</text>
+  <text x="296.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">0.94</text>
+  <text x="276.00" y="272.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+  <rect x="364.00" y="120.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="372.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">UTMOSv2 ↑</text>
+  <rect x="444.00" y="125.00" width="66.00" height="17.00" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00" rx="3.00"/>
+  <text x="477.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="400" fill="#64748B" text-anchor="middle">no 61B gain</text>
+  <line x1="376.00" y1="160.00" x2="460.00" y2="160.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="424.90" cy="160.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="510.00" y="163.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">3.5584</text>
+  <line x1="376.00" y1="192.00" x2="460.00" y2="192.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="450.31" cy="192.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="510.00" y="195.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">3.6302</text>
+  <line x1="376.00" y1="224.00" x2="460.00" y2="224.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="385.69" cy="224.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="510.00" y="227.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">3.4476</text>
+  <line x1="376.00" y1="250.00" x2="460.00" y2="250.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="376.00" y1="247.00" x2="376.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="460.00" y1="247.00" x2="460.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="376.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">3.42</text>
+  <text x="460.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">3.66</text>
+  <text x="440.00" y="272.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+  <rect x="528.00" y="120.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="536.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">UTMOS22 ↑</text>
+  <rect x="608.00" y="125.00" width="66.00" height="17.00" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00" rx="3.00"/>
+  <text x="641.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="400" fill="#64748B" text-anchor="middle">Δ&lt;0.02</text>
+  <line x1="540.00" y1="160.00" x2="624.00" y2="160.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="560.26" cy="160.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="674.00" y="163.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">4.3532</text>
+  <line x1="540.00" y1="192.00" x2="624.00" y2="192.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="603.74" cy="192.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="674.00" y="195.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">4.3693</text>
+  <line x1="540.00" y1="224.00" x2="624.00" y2="224.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="563.23" cy="224.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="674.00" y="227.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">4.3543</text>
+  <line x1="540.00" y1="250.00" x2="624.00" y2="250.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="540.00" y1="247.00" x2="540.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="624.00" y1="247.00" x2="624.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="540.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">4.35</text>
+  <text x="624.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">4.38</text>
+  <text x="604.00" y="272.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+  <rect x="692.00" y="120.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="700.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">Audiobox CE ↑</text>
+  <rect x="776.00" y="125.00" width="62.00" height="17.00" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.00" rx="3.00"/>
+  <text x="807.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#065F46" text-anchor="middle">97.4% rec.</text>
+  <line x1="704.00" y1="160.00" x2="788.00" y2="160.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="713.69" cy="160.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="838.00" y="163.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">6.1981</text>
+  <line x1="704.00" y1="192.00" x2="788.00" y2="192.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="776.64" cy="192.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="838.00" y="195.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">6.2849</text>
+  <line x1="704.00" y1="224.00" x2="788.00" y2="224.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="778.31" cy="224.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="838.00" y="227.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">6.2872</text>
+  <line x1="704.00" y1="250.00" x2="788.00" y2="250.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="704.00" y1="247.00" x2="704.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="788.00" y1="247.00" x2="788.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="704.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">6.18</text>
+  <text x="788.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">6.30</text>
+  <text x="768.00" y="272.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+  <rect x="856.00" y="120.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="864.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">Audiobox PQ ↑</text>
+  <rect x="936.00" y="125.00" width="66.00" height="17.00" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00" rx="3.00"/>
+  <text x="969.00" y="137.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="400" fill="#64748B" text-anchor="middle">n/a (Δ n.s.)</text>
+  <line x1="868.00" y1="160.00" x2="952.00" y2="160.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="877.69" cy="160.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="1002.00" y="163.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">7.8418</text>
+  <line x1="868.00" y1="192.00" x2="952.00" y2="192.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="942.31" cy="192.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="1002.00" y="195.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">7.9384</text>
+  <line x1="868.00" y1="224.00" x2="952.00" y2="224.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="893.55" cy="224.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="1002.00" y="227.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">7.8655</text>
+  <line x1="868.00" y1="250.00" x2="952.00" y2="250.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="868.00" y1="247.00" x2="868.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="952.00" y1="247.00" x2="952.00" y2="253.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="868.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">7.83</text>
+  <text x="952.00" y="262.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">7.95</text>
+  <text x="932.00" y="272.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+  <text x="36.00" y="332.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A" text-anchor="start">Seed-TTS-eval EN (n=200 / engine, zero-shot Common Voice refs)†</text>
+  <rect x="36.00" y="344.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="44.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">WER ↓</text>
+  <rect x="116.00" y="349.00" width="66.00" height="17.00" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00" rx="3.00"/>
+  <text x="149.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="400" fill="#64748B" text-anchor="middle">no 61B gain</text>
+  <line x1="48.00" y1="384.00" x2="132.00" y2="384.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="90.00" cy="384.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="182.00" y="387.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">0.0178</text>
+  <line x1="48.00" y1="416.00" x2="132.00" y2="416.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="73.89" cy="416.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="182.00" y="419.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">0.0164</text>
+  <line x1="48.00" y1="448.00" x2="132.00" y2="448.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="106.11" cy="448.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="182.00" y="451.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">0.0192</text>
+  <line x1="48.00" y1="474.00" x2="132.00" y2="474.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="48.00" y1="471.00" x2="48.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="132.00" y1="471.00" x2="132.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="48.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">0.014</text>
+  <text x="132.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">0.021</text>
+  <text x="112.00" y="496.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+  <rect x="200.00" y="344.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="208.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">WeSpk ↑</text>
+  <rect x="284.00" y="349.00" width="62.00" height="17.00" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.00" rx="3.00"/>
+  <text x="315.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#92400E" text-anchor="middle">5.9% rec.</text>
+  <line x1="212.00" y1="384.00" x2="296.00" y2="384.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="221.69" cy="384.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="346.00" y="387.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">0.6871</text>
+  <line x1="212.00" y1="416.00" x2="296.00" y2="416.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="225.51" cy="416.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="346.00" y="419.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">0.6902</text>
+  <line x1="212.00" y1="448.00" x2="296.00" y2="448.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="286.31" cy="448.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="346.00" y="451.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">0.7395</text>
+  <line x1="212.00" y1="474.00" x2="296.00" y2="474.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="212.00" y1="471.00" x2="212.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="296.00" y1="471.00" x2="296.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="212.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">0.68</text>
+  <text x="296.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">0.75</text>
+  <text x="276.00" y="496.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+  <rect x="364.00" y="344.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="372.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">UTMOSv2 ↑</text>
+  <rect x="444.00" y="349.00" width="66.00" height="17.00" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00" rx="3.00"/>
+  <text x="477.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="400" fill="#64748B" text-anchor="middle">no 61B gain</text>
+  <line x1="376.00" y1="384.00" x2="460.00" y2="384.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="426.13" cy="384.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="510.00" y="387.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">3.2129</text>
+  <line x1="376.00" y1="416.00" x2="460.00" y2="416.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="450.31" cy="416.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="510.00" y="419.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">3.2867</text>
+  <line x1="376.00" y1="448.00" x2="460.00" y2="448.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="385.69" cy="448.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="510.00" y="451.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">3.0895</text>
+  <line x1="376.00" y1="474.00" x2="460.00" y2="474.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="376.00" y1="471.00" x2="376.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="460.00" y1="471.00" x2="460.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="376.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">3.06</text>
+  <text x="460.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">3.32</text>
+  <text x="440.00" y="496.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+  <rect x="528.00" y="344.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="536.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">UTMOS22 ↑</text>
+  <rect x="608.00" y="349.00" width="66.00" height="17.00" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00" rx="3.00"/>
+  <text x="641.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="400" fill="#64748B" text-anchor="middle">no 61B gain</text>
+  <line x1="540.00" y1="384.00" x2="624.00" y2="384.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="595.93" cy="384.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="674.00" y="387.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">4.0534</text>
+  <line x1="540.00" y1="416.00" x2="624.00" y2="416.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="614.31" cy="416.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="674.00" y="419.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">4.1452</text>
+  <line x1="540.00" y1="448.00" x2="624.00" y2="448.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="549.69" cy="448.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="674.00" y="451.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">3.8224</text>
+  <line x1="540.00" y1="474.00" x2="624.00" y2="474.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="540.00" y1="471.00" x2="540.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="624.00" y1="471.00" x2="624.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="540.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">3.77</text>
+  <text x="624.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">4.19</text>
+  <text x="604.00" y="496.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+  <rect x="692.00" y="344.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="700.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">Audiobox CE ↑</text>
+  <rect x="772.00" y="349.00" width="66.00" height="17.00" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00" rx="3.00"/>
+  <text x="805.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="400" fill="#64748B" text-anchor="middle">no 61B gain</text>
+  <line x1="704.00" y1="384.00" x2="788.00" y2="384.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="736.95" cy="384.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="838.00" y="387.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">5.5643</text>
+  <line x1="704.00" y1="416.00" x2="788.00" y2="416.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="778.31" cy="416.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="838.00" y="419.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">5.7548</text>
+  <line x1="704.00" y1="448.00" x2="788.00" y2="448.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="713.69" cy="448.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="838.00" y="451.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">5.4572</text>
+  <line x1="704.00" y1="474.00" x2="788.00" y2="474.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="704.00" y1="471.00" x2="704.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="788.00" y1="471.00" x2="788.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="704.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">5.41</text>
+  <text x="788.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">5.80</text>
+  <text x="768.00" y="496.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+  <rect x="856.00" y="344.00" width="152.00" height="154.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="864.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A" text-anchor="start">Audiobox PQ ↑</text>
+  <rect x="936.00" y="349.00" width="66.00" height="17.00" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00" rx="3.00"/>
+  <text x="969.00" y="361.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="400" fill="#64748B" text-anchor="middle">no 61B gain</text>
+  <line x1="868.00" y1="384.00" x2="952.00" y2="384.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="907.62" cy="384.00" r="4.80" fill="#64748B" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="1002.00" y="387.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#334155" text-anchor="end">6.6651</text>
+  <line x1="868.00" y1="416.00" x2="952.00" y2="416.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="942.31" cy="416.00" r="4.80" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="1002.00" y="419.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="700" fill="#0072B2" text-anchor="end">6.9150</text>
+  <line x1="868.00" y1="448.00" x2="952.00" y2="448.00" stroke="#E2E8F0" stroke-width="2.00"/>
+  <circle cx="877.69" cy="448.00" r="4.80" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.10"/>
+  <text x="1002.00" y="451.50" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" font-weight="600" fill="#D55E00" text-anchor="end">6.4495</text>
+  <line x1="868.00" y1="474.00" x2="952.00" y2="474.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="868.00" y1="471.00" x2="868.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <line x1="952.00" y1="471.00" x2="952.00" y2="477.00" stroke="#94A3B8" stroke-width="0.90"/>
+  <text x="868.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="start">6.38</text>
+  <text x="952.00" y="486.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="end">6.98</text>
+  <text x="932.00" y="496.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="400" fill="#64748B" text-anchor="middle">stock · v15 · 61B (zoomed)</text>
+</svg>

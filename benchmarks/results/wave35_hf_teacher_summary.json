@@ -1,0 +1,86 @@
+{
+  "schema": "voiceai.wave35_hf_teacher_summary/1",
+  "job_id": "6b3189a316600d2fc6eb99ce",
+  "status": "COMPLETED",
+  "status_message": null,
+  "flavor": "h200",
+  "max_wall_seconds": 900,
+  "h200_hourly_usd": 5.0,
+  "started_at": "2026-12-27T21:56:55.982000+00:00",
+  "finished_at": "2026-12-27T22:04:44.215000+00:00",
+  "elapsed_seconds": 468.2,
+  "est_coupon_usd": 0.6503,
+  "staging_repo": "<ZONOS3_STAGING_REPO>",
+  "staging_private": true,
+  "remote_artifacts": {
+    "inputs_tar": "sota_teacher/sota_inputs.tar",
+    "teacher_tar": "sota_teacher/sota_teacher_61b.tar",
+    "teacher_done": "sota_teacher/sota_teacher_61b.done.json",
+    "minimal_pairs_tar": "sota_teacher/minimal_pairs_v11.tar",
+    "minimal_pairs_done": "sota_teacher/minimal_pairs_v11.done.json"
+  },
+  "local_dir": "data/voice_lab/eval_v1_runs/sota_public/teacher_61b",
+  "pack_stats": {
+    "prompts_total": 380,
+    "emergent_tts_prompts": 180,
+    "seed_tts_en_prompts": 200,
+    "voiceai_refs": 4,
+    "seed_refs": 200,
+    "total_refs": 204,
+    "tar_bytes": 48814080
+  },
+  "teacher_done": {
+    "expected": 380,
+    "completed": 380,
+    "nonempty_wavs": 380,
+    "clean": 377,
+    "empties": 0,
+    "runaways": 3,
+    "errors": 0,
+    "retried": 0,
+    "sanitized_brackets": 0,
+    "failed_ids": [],
+    "audio_s_total": 3503.07,
+    "synth_elapsed_s": 137.4,
+    "synth_h_per_gpu_h": 25.49,
+    "total_elapsed_s": 440.8,
+    "remaining_wall_s": 459.2,
+    "tar_bytes": 309862400,
+    "instructions_mode": "none_neutral_apples_to_apples",
+    "reference_cfg": 1.35,
+    "pauses": true,
+    "precision": "q8"
+  },
+  "minimal_pairs_v11": {
+    "pairs_expected": 40,
+    "clips_expected": 80,
+    "completed": 80,
+    "clean": 80,
+    "empties": 0,
+    "errors": 0,
+    "codes": 80,
+    "audio_s_total": 396.13,
+    "synth_elapsed_s": 22.2,
+    "stopped_early_cap": false,
+    "total_elapsed_s": 463.4,
+    "remaining_wall_s": 436.6,
+    "tar_bytes": 13649920
+  },
+  "verification": {
+    "expected": 380,
+    "verified_nonempty": 380,
+    "count_by_suite": {
+      "emergent_tts": 180,
+      "seed_tts_en": 200
+    },
+    "duration_s_by_suite": {
+      "emergent_tts": 2661.13,
+      "seed_tts_en": 841.93
+    },
+    "missing_count": 0,
+    "missing_ids": [],
+    "bad_count": 0,
+    "bad_by_id": {}
+  },
+  "download_error": null
+}

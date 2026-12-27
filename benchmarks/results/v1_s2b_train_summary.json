@@ -1,0 +1,93 @@
+{
+  "schema": "voiceai.train_report/2",
+  "stage": "v1_s2b",
+  "ckpt_name": "v1_s2b_eoa_anneal_350",
+  "base_model": "/tmp/ckpts/v1_s2a/checkpoint",
+  "datasets": [
+    "v1_polish_eoa.pt"
+  ],
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "compute_capability": [
+    8,
+    0
+  ],
+  "steps_logged": 350,
+  "metrics_rows_total": 351,
+  "step0_val_loss": 3.6417,
+  "first_train_loss": 3.5983,
+  "last_train_loss": 3.4841,
+  "min_train_loss": 3.1606,
+  "best_val": {
+    "step": 50,
+    "train": 3.6673,
+    "val": 3.6413
+  },
+  "val_curve": [
+    {
+      "step": 0,
+      "train": null,
+      "val": 3.6417
+    },
+    {
+      "step": 50,
+      "train": 3.6673,
+      "val": 3.6413
+    },
+    {
+      "step": 100,
+      "train": 3.5999,
+      "val": 3.6429
+    },
+    {
+      "step": 150,
+      "train": 3.5992,
+      "val": 3.6419
+    },
+    {
+      "step": 200,
+      "train": 3.4821,
+      "val": 3.6414
+    },
+    {
+      "step": 250,
+      "train": 3.6906,
+      "val": 3.6414
+    },
+    {
+      "step": 300,
+      "train": 3.456,
+      "val": 3.642
+    },
+    {
+      "step": 350,
+      "train": 3.4841,
+      "val": 3.6417
+    }
+  ],
+  "grad_nonfinite_seen": false,
+  "model_pth_mb": 1690.28,
+  "train_elapsed_s": 776.5,
+  "est_a100_usd": 0.539,
+  "exports": {
+    "safetensors": {
+      "filename": "v1_s2b-model.safetensors",
+      "size_mb": 1690.26,
+      "sha256": "1fc57e9c7e94ddff51ee30c28488dc301ef1ed15ecea3a054fed1b26edb1add9",
+      "cloned_aliases": 0
+    },
+    "gguf_mix": {
+      "filename": "v1_s2b-q4_0-exp-q8_0-mix.gguf",
+      "outtype": "q4_0-exp-q8_0-mix",
+      "size_mb": 632.71,
+      "sha256": "af5da4eb0d4803e6a515224828f24ed8fd3c878954ca6acb55b9952442f65d68",
+      "elapsed_s": 20.3
+    },
+    "gguf_q8": {
+      "filename": "v1_s2b-q8_0.gguf",
+      "outtype": "q8_0",
+      "size_mb": 999.34,
+      "sha256": "6b2052eb892407012359309133804a35ef66f61499b605f4a78ab98069c5f255",
+      "elapsed_s": 20.3
+    }
+  }
+}

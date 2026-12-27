@@ -1,0 +1,178 @@
+{
+  "schema": "voiceai.v15_train_summary/2",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "compute_capability": [
+    8,
+    0
+  ],
+  "steps": 2400,
+  "grouped_deduped_val": true,
+  "include_real_human": true,
+  "synth_examples": 20414,
+  "real_examples": 2783,
+  "real_speakers": 216,
+  "real_share_pct": 12.0,
+  "condition_dropout": 0.85,
+  "grad_nonfinite_seen": false,
+  "best_val": {
+    "step": 2400,
+    "train": 4.2641,
+    "val": 4.1066
+  },
+  "val_curve": [
+    {
+      "step": 0,
+      "train": null,
+      "val": 5.1552
+    },
+    {
+      "step": 120,
+      "train": 4.6151,
+      "val": 4.5654
+    },
+    {
+      "step": 240,
+      "train": 4.3237,
+      "val": 4.3817
+    },
+    {
+      "step": 360,
+      "train": 4.5742,
+      "val": 4.305
+    },
+    {
+      "step": 480,
+      "train": 4.3372,
+      "val": 4.258
+    },
+    {
+      "step": 600,
+      "train": 4.1048,
+      "val": 4.227
+    },
+    {
+      "step": 720,
+      "train": 4.3301,
+      "val": 4.1988
+    },
+    {
+      "step": 840,
+      "train": 4.5515,
+      "val": 4.1783
+    },
+    {
+      "step": 960,
+      "train": 4.2479,
+      "val": 4.1611
+    },
+    {
+      "step": 1080,
+      "train": 4.138,
+      "val": 4.1457
+    },
+    {
+      "step": 1200,
+      "train": 4.343,
+      "val": 4.1317
+    },
+    {
+      "step": 1320,
+      "train": 3.9207,
+      "val": 4.1211
+    },
+    {
+      "step": 1440,
+      "train": 3.9989,
+      "val": 4.1204
+    },
+    {
+      "step": 1560,
+      "train": 3.9708,
+      "val": 4.1185
+    },
+    {
+      "step": 1680,
+      "train": 3.6557,
+      "val": 4.1154
+    },
+    {
+      "step": 1800,
+      "train": 4.0995,
+      "val": 4.112
+    },
+    {
+      "step": 1920,
+      "train": 3.986,
+      "val": 4.1097
+    },
+    {
+      "step": 2040,
+      "train": 3.5432,
+      "val": 4.108
+    },
+    {
+      "step": 2160,
+      "train": 3.6685,
+      "val": 4.107
+    },
+    {
+      "step": 2280,
+      "train": 4.0884,
+      "val": 4.1067
+    },
+    {
+      "step": 2400,
+      "train": 4.2641,
+      "val": 4.1066
+    }
+  ],
+  "train_elapsed_s": 3401.5,
+  "total_elapsed_s": 3529.7,
+  "est_a100_usd": 2.451,
+  "exports": {
+    "safetensors": {
+      "filename": "v15-model.safetensors",
+      "size_mb": 1690.26,
+      "sha256": "07d9dfc614843479bede2bada44e69d713c333aebab0b47441fd7f3e476777cb",
+      "cloned_aliases": 0
+    },
+    "gguf_mix": {
+      "filename": "v15-q4_0-exp-q8_0-mix.gguf",
+      "outtype": "q4_0-exp-q8_0-mix",
+      "size_mb": 632.71,
+      "sha256": "334e47df523239c0d859bb65cef6d64abfbf28caee4bcf85ce2e777ab93eb3bb"
+    },
+    "gguf_q8": {
+      "filename": "v15-q8_0.gguf",
+      "outtype": "q8_0",
+      "size_mb": 999.34,
+      "sha256": "1ac3cc188228ef8a0c86daf4673f77395e2dacbf7b4ea3a00782cc3b98903d68"
+    }
+  },
+  "intermediate_exports": {
+    "step_1200": {
+      "safetensors": {
+        "filename": "step_1200/v15-step1200-model.safetensors",
+        "size_mb": 1690.26,
+        "sha256": "3a50f5a0a075ea970dcf7ead6e74b459a38bd82c0c29703a4b55872a32ece694"
+      },
+      "gguf_mix": {
+        "filename": "step_1200/v15-step1200-q4_0-exp-q8_0-mix.gguf",
+        "size_mb": 632.71,
+        "sha256": "b9e416b9b48c234bab2b06b72ca616544da3bf952a2075a2a9ee9333f7de12fc"
+      }
+    },
+    "step_1800": {
+      "safetensors": {
+        "filename": "step_1800/v15-step1800-model.safetensors",
+        "size_mb": 1690.26,
+        "sha256": "f62c221f5d7f292a8341c0466cd4c26ff0d9c0146ce25beec612d18ecd909023"
+      },
+      "gguf_mix": {
+        "filename": "step_1800/v15-step1800-q4_0-exp-q8_0-mix.gguf",
+        "size_mb": 632.71,
+        "sha256": "ba8fe808d86057e6cf9c7d630b5857c50d80c9b529896739caf3141985884e3a"
+      }
+    }
+  }
+}

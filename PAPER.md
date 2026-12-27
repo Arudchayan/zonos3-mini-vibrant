@@ -1,0 +1,268 @@
+# Distilling Expressive 61B Speech Acting into a 633 MiB Edge Model via Raw Direct ZAC-1 Codes and Layer-9 Activation Steering
+
+**ZONOS3-Mini-Vibrant — Technical Report / Preprint Draft (`v1.5.0`)**  
+**Model:** `ArudchayanMAN/ZONOS3-Mini-Vibrant` · **GitHub:** `https://github.com/arudchayan/zonos3-mini-vibrant` · **Space:** `https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium` · **Dataset:** `https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1`  
+**Date:** December 27, 2026  
+**License:** Apache-2.0 (this release; upstream `Zyphra/ZONOS3-Mini` weights are Apache-2.0 and `Zyphra/ZONOS3` inference runtime is MIT-licensed)  
+**Primary Artifacts:** `v15-q4_0-exp-q8_0-mix.gguf` (`632.71 MiB`), `steer_v15.gguf` (`25,152 B`), `benchmarks/tag_steer_adapter.py`, `benchmarks/generate_release_figures.py`
+
+> **Note:** This draft reports all runs, null results, and limits from `benchmarks/results/`. The 24-card blind listening pilot has `n = 1` listener (the author), with expressive `Cue Hit?` unrated (`0/10`); a static HF Space is included to gather independent ratings.
+
+---
+
+## Abstract
+
+Expressive zero-shot text-to-speech (TTS) at high quality typically relies on large multi-billion-parameter teacher models that cannot run interactively on consumer laptops. We distill expressive acting, paralinguistic delivery, and unvoiced whispering from a **61B-class ZONOS3 Teacher** into **ZONOS3-Mini** (an 11-layer hybrid Gated DeltaNet + global attention latent-MoE model with ~100M active parameters per token, deployed as a **`632.71 MiB`** mixed `Q4_0/Q8_0` GGUF). Rather than re-encoding teacher waveforms back through the codec, we train directly on **raw un-delayed `int16[F,10]` ZAC-1 teacher codes** captured pre-vocoder. A matched 500-step causal control across `8,422` clips confirms that FLAC→ZAC-1 round-trip re-encoding changes **`75.41%`** of discrete codec tokens (`24.59%` overall agreement; `cb0 = 53.88%`, `cb8 = 11.73%`), yields a **`+0.360`** higher step-500 validation cross-entropy (`+0.0874` target-entropy offset already present at step 0), and shifts matched `sweep36` WeSpeaker similarity by **`−0.0195`** (95% CI `[−0.0444, +0.0027]`, `p = 0.529`).
+
+We train **V1.5-mix** for `2,400` Full-Muon steps (`$2.45` on A100-80GB) on a QC-filtered, anchor-swapped mixture of `20,414` synthetic teacher examples (`16,304` unique after deduplicating `4,110` upsampled repeats) and `2,783` CC-BY-4.0 real human speech examples (`12.0%` real share, `216` speakers), then fit a **`25 KB`** 5-direction speaker-centered Layer-9 activation-steering pack (`steer_v15.gguf`) directly in V1.5's own hidden space without rebuilding C++. On a single-batch Modal L4 evaluation (`1,140` clips, `0` nulls; teacher at `reference_cfg=1.35` across all 380 prompts), V1.5-mix improves over Stock Mini on **EmergentTTS-Eval (`n = 180`)** across WeSpeaker (`0.7883 → 0.8406`, **`39.23%`** of the 61B gap recovered, `p = 1.87×10⁻²⁹`), Audiobox CE (`6.1981 → 6.2849`, **`97.42%`** recovered, `p = 1.09×10⁻⁷`), Audiobox PQ (`7.8418 → 7.9384`, `+0.0730` above 61B, `p = 0.0128`), and UTMOSv2 (`3.5584 → 3.6302`, `p = 8.09×10⁻³`). On **Seed-TTS-eval EN (`n = 200`)**, V1.5-mix matches stock WER (`0.0164` vs `0.0178`) and raises Audiobox CE (`+0.1905`, `p = 1.93×10⁻¹⁶`) and PQ (`+0.2499`, `p = 2.96×10⁻⁹`), while recovering `5.92%` of the 61B WeSpeaker gap (`0.6871 → 0.6902` vs `0.7395` at `reference_cfg=1.35`). With `steer_v15.gguf` enabled at `--batch 1`, zero-shot unseen LibriSpeech whisper spectral tilt collapses by **`−18.20 dB`** vs neutral (`−3.55 dB` absolute). On an **RTX 3050 Laptop (4 GB VRAM) + i5-11400H**, V1.5+steer runs at **`0.22–0.26×` RTF p50**, **`128.25–143.12 ms` raw TTFA p50**, **`832.7–863.8 MiB` peak RSS**, and **`0` shared-VRAM spills**. In a single-rater (`n = 1`) 24-card blind podium test, `v15_steer_s1` beats Stock Mini **`13–2` (`9` ties, `p = 0.0074`)** and ties the 61B Teacher **`6–7` (`11` ties, `p = 1.00`, Clopper-Pearson 95% CI `[0.19, 0.75]`; inconclusive for equivalence)**.
+
+---
+
+## 1. Introduction & Problem Statement
+
+Interactive voice assistants running locally on consumer laptops balance three competing constraints:
+
+1. **Latency & throughput:** Conversational speech requires real-time factor `RTF ≤ 0.30×` and raw time-to-first-audio `TTFA ≤ 160 ms` so barge-in and clause streaming remain responsive under CPU/GPU contention.
+2. **Memory & VRAM coexistence:** On a 4 GB laptop GPU (NVIDIA RTX 3050 Laptop) shared with automatic speech recognition (ASR), TTS must fit cleanly alongside ASR without spilling into system RAM via WDDM shared memory.
+3. **Expressive fidelity & reliability:** Small stock models often sound flat on expressive prompts (`[whisper]`, `[sigh]`, `[laugh]`, dry irony), emit empty/silent audio or post-utterance babble on short acknowledgments (`"Okay, stop."`), and degrade under zero-shot voice cloning.
+
+Built on Zyphra's open-source **ZONOS3-Mini** architecture (`11` transformer layers mixing Gated DeltaNet layers with global attention in a `3:1` pattern, Full AttnRes residuals, latent MoE activating ~100M parameters per token, `10 × 4096` dual-codec **ZAC-1** tokens at `15 Hz`, and a causal multi-resolution iSTFT decoder at `44.1 kHz`), our goal is to transfer **expressive acting and delivery** from a **61B-class ZONOS3 Teacher** into a **`632.71 MiB`** mixed-quantized edge GGUF while eliminating short-utterance babble, preserving zero-shot generalization, and adding controllable steering with **zero C++ runtime changes**.
+
+### Core Contributions
+1. **Raw Direct ZAC-1 Distillation & Causal Round-Trip Proof:** We capture teacher codec streams directly pre-vocoder (`int16[F,10]`, un-delayed) and quantify the exact cost of FLAC→ZAC-1 re-encoding (`75.41%` token churn, `+0.360` step-500 val loss gap incl. `+0.0874` at step 0, `−0.0195` WeSpeaker on matched `sweep36`, n.s.).
+2. **ITN-Aware QC, Anchor-Swapped Packing & Real-Human Mixing:** Combining `73.41%`-yield ITN-aware synthetic QC, per-speaker capping on the 6 primary reference voices, 100% anchor swapping on expressive/`short_ack` slots, dead-silence tail trimming, and `12.0%` CC-BY-4.0 real human speech yields monotonic Full-Muon convergence with zero NaN/Inf events.
+3. **V1.5-Native 5-Direction `attn_out_9` Steering (`steer_v15.gguf`, `25 KB`):** Extracted directly from V1.5's own Layer-9 attention residual (`L9.attn`, `source_index = 19`) with orthogonalization against `delivery.whisper` and speaker-calibrated client doses, plus an audited inline-tag adapter (`benchmarks/tag_steer_adapter.py`).
+4. **Single-Batch 61B Comparison & Open Release Package:** We score Stock Mini, V1.5-mix, and the 61B Teacher together in one Modal L4 batch (`1,140` clips, `0` nulls), report all 3 seeds of the 120-prompt reliability suite including failures, release reproducible stdlib SVG generation, and package a `$0` multi-rater blind HF Space.
+
+---
+
+## 2. Method
+
+### 2.1 Raw Direct ZAC-1 Distillation
+
+ZONOS3 predicts `10` parallel audio codebook columns (`cb0..cb9`, vocabulary `4096`, `eoa_id = 4096`, `audio_pad_id = 4097`) paired with one SuperBPE text column using an inter-codebook shear delay (`cb_j` shifted by `j` frames). In standard audio-file distillation, teacher waveforms are decoded to PCM/FLAC and re-encoded back into discrete tokens by the student codec encoder. We instead tap the 61B teacher's **raw un-delayed `int16[F,10]` ZAC-1 codes** before vocoding and pack them directly into training `.pt` shards (with `normalized = false` so inline cues like `[whisper]`, `[sigh]`, and custom acting tags remain intact).
+
+### 2.2 Corpus Construction, QC, Deduplication & Grouped Split
+
+Training data combines three verified stages:
+
+- **Synthetic Teacher Shards (`v15_qc_report.json`):** `11` balanced shards (`26,250` raw clips, `276` registered anchors) synthesized with the 61B teacher (`q8`). An ITN-aware L40S GPU QC pass (`1,581.7 s`, `$0.791`) retained **`19,270 / 26,250` (`73.41%`, `28.1799` clean hours, `978` whispers)**, recovering `adversarial` yield from `13.69%` (V1 naive regex stripping) to **`56.62%` (`2,083 / 3,679`)**. Key rejections: `wer_exceeded` (`2,476`), `low_wespk` (`1,574`), `wer_exceeded_itn` (`1,546`), `too_long_short_ack` (`1,082`), and `short_ack_post_gap_babble` (`935`).
+- **Balanced Synthetic Pack (`v15_pack_report.json`):** Packing (`164.9 s`, `$0.082`) started from `16,304` unique base examples and produced **`20,414` training examples (`63.48 MiB`, `30.7147 h`, `272` speakers, `max_seq_len = 309`)**: the 6 primary reference voices capped at `366/spk` (`13.04%` share; `2,966` dropped), **`50.43%` expressive (`10,295`)**, **`11.95%` whisper (`2,439`)**, **`11,330` anchor swaps (`100%` on expressive & `short_ack`)**, **`6,310` tagged condition-clears**, and **`2,123` `short_ack` dead-silence tail trims**. Upsampling added `2,649` expressive and `1,461` whisper repeats (**`4,110` duplicates**, see Section 5.6).
+- **Real CC-BY-4.0 Human Speech (`v15_real_human_pack.json`):** Packed **`4,395` examples (`14.64 MiB`, `7.4257 h`, `218` speakers**: `4,200` LibriTTS-R / `215` speakers + `195` HiFi-TTS / `3` speakers, `2,590` anchor swaps, `$0.45` L4).
+- **Full-Muon Optimization (`v15_train_summary.json`, `distill/modal_v15_train_export.py`):** Trained on `NVIDIA A100 80GB PCIe` (`sm_80`) for **`2,400` steps** (`3,401.5 s` train / `3,529.7 s` total, **`$2.451`**) with `batch_size=16`, `grad_accum=1`, `warmup_steps=120`, `lr_scale=0.025`, `val_fraction=0.04`, `eval_every=120`, `seed=20261227`, `p_embedding=0.9`, `p_reference=0.0`, `qb_update=false`, a **grouped, deduplicated validation split**, **`12.0%` real human share** (`2,783` real examples from `216` real speakers + `20,414` synthetic examples), **`condition_dropout = 0.85`**, and **`grad_nonfinite_seen = false`**. Exports (binary `MiB`; raw JSON stores these under key `size_mb`): `v15-model.safetensors` (`1,690.26 MiB`, `0` cloned aliases), `v15-q4_0-exp-q8_0-mix.gguf` (`632.71 MiB`), and `v15-q8_0.gguf` (`999.34 MiB`), plus intermediate GGUF exports at steps `1,200` and `1,800`. Under `--outtype q4_0-exp-q8_0-mix` (`convert_gguf.py`), `Q4_0` applies to the `20` routed MoE `.experts.` tensors and `Q8_0` to the `26` GDN `in_proj` and attention `wq/wkv/wo/gater` tensors; embeddings, output head, norms, and 1D/conv tensors remain `F16`/`F32`.
+
+### 2.3 V1.5-Native 5-Direction `attn_out_9` Steering (`steer_v15.gguf`)
+
+Upstream `steer.gguf` vectors were fitted on `lm/mect_60k` rather than our distilled checkpoint. We extract a **V1.5-native** 5-direction pack directly from `v15-model.safetensors` on a Modal L4 (`131.38 s`, **`$0.0292`**, `steer_v15_report.json`):
+
+- **Deduplication & Extraction:** Deduplicated `20,414 → 16,304` unique examples (`4,110` duplicates removed), extracted `10,741` clips across **`263` qualifying speakers** (`≥ 2` neutral clips each) with tags stripped from text and unconditioned prompt rows (`speaker_row=no, condition_rows=3:unknown`).
+- **Residual Tap & Oracle Parity:** Targeted Layer-9 attention AttnRes source (`L9.attn`, `source_index = 19`, `dim = 1024`, neutral mean L2 norm `0.231655`). PyTorch vs `fla`/GDN parity passed on 5 probe clips (`max_abs_diff = 0.000359`, `min_cosine_sim = 0.99995`).
+- **Orthogonalization:** Raw `expressive.61b_acting` had cosine `0.91475` with `delivery.whisper`; we orthogonalized `expressive.61b_acting` against `delivery.whisper`, retaining `40.40%` of its raw L2 norm and `0.91608` split-half speaker cosine.
+- **Artifact:** `steer_v15.gguf` (`25,152` bytes, SHA-256 `432b180591463d15586f2c4151971a5d6b984f477e47f6e5c0f152175be0043b`).
+
+| Direction ID | Clips | Speakers | L2 Norm | % of `L9.attn` | Split-Half Spk Cos | Default Dose / Release |
+|---|---:|---:|---:|---:|---:|---|
+| `expressive.61b_acting` | `5,649` | `263` | `0.007248` | `3.13%` | `0.9161` *(orth.)* | `0.85` / `onset=3.0, ramp=1.0, hold=0.45` |
+| `delivery.whisper` | `780` | `236` | `0.058564` | `25.28%` | `0.9966` | `1.00` / `hold=1.0` *(exempt from release)* |
+| `delivery.urgent_shout` | `360` | `149` | `0.008514` | `3.68%` | `0.8806` | `1.00` *(disabled by default in v1.5.0)* |
+| `delivery.irony_warm` | `817` | `190` | `0.006802` | `2.94%` | `0.8677` | `0.90` / `onset=3.0, ramp=1.0, hold=0.45` |
+| `delivery.paralinguistic` | `1,655` | `257` | `0.016523` | `7.13%` | `0.9835` | `0.90` / `onset=0.8, ramp=0.4, hold=0.25` |
+
+### 2.4 Inline-Tag Steering Adapter (`benchmarks/tag_steer_adapter.py`)
+
+`build_tag_steering()` maps inline `[tag]` cues to `/v2/generate` `controls` with client-side per-speaker calibration (`steer_v15_wave3_cal.json`: uniform `T = 0.25`, `dose_scale = 1.0`, `by_speaker` whisper `{Savannah: 1.0, Imogen: 0.9, Cillian: 1.15, Wyatt: 1.25, Rupert: 0.9, Jett: 1.0}`) while strictly enforcing `generate.cpp:431,439` (`controls_cfg_scale` only under `speaker_mode="embedding"` and never combined with `speaker_cfg_scale != 1.0`). After the blind pilot, four adapter bugs were fixed:
+1. Bare `!` auto-steering now requires both `steer_exclamations=True` and `enable_urgent_shout=True` (both `False` by default).
+2. `delivery.urgent_shout` is skipped when `enable_urgent_shout=False` rather than remapped.
+3. Expanded `_IRONY_WARM_KW` (`tired`, `weary`, `exhausted`, `fatigued`, `drained`) above `_PARALING_KW` so `[tired exhale]` routes to `delivery.irony_warm`.
+4. Removed collinear `0.35 × expressive.61b_acting` co-injection (`controls = {primary: d}`).
+
+---
+
+## 3. Experimental Setup & Public Benchmarks
+
+- **Local Laptop Edge Harness:** Windows 11 Home · Intel Core i5-11400H (6C/12T) · 32 GB RAM · NVIDIA RTX 3050 Laptop (4096 MiB VRAM). All V1.5 runs use `zonos3-lean` (`--batch 1`, `VOICEAI_ZONOS3_SHORT_KV=1`, `compressor="relaxed"`, `silence_prefill_frames=3`, `gpu_decoder=True`, `T=0.25`).
+- **Single-Batch Remote GPU Scoring (Modal L4):** `Whisper large-v3-turbo` (WER), `WeSpeaker` ResNet34 cosine similarity, `UTMOSv2`, `UTMOS22` (`utmos22_strong`), and `Audiobox Aesthetics` (`CE` content enjoyment, `PQ` production quality). Scoring all competing engines inside a **single batch** eliminated run-to-run `UTMOSv2` drift (`−0.0135` to `+0.0447` observed across separate Modal scoring runs, while `WER/WeSpk/UTMOS22/CE/PQ` matched to `+0.0000`).
+- **Benchmark Suites:**
+  - **EmergentTTS-Eval (`n = 180`/engine):** 6 categories (`Emotions`, `Foreign Words`, `Paralinguistics`, `Pronunciation`, `Questions`, `Syntactic Complexity`) with 6 reference voices.
+  - **Seed-TTS-eval EN (`n = 200`/engine):** Zero-shot cloning from Common Voice English references with exact transcripts (`en/meta.lst`).
+  - **Reliability suite (`eval-v1`, `n = 120`/seed × 3 seeds):** 6 voices (`Savannah`, `Imogen`, `Jett`, `Cillian`, `Wyatt`, `Rupert`) covering `neutral`, `expressive`, `adversarial`, `literal_negative`, and `short_ack`, with dual ASR (`Parakeet` + `Whisper-Turbo`).
+  - **`real_human_20` (`n = 100`/engine):** 20 unseen CC-BY-4.0 LibriSpeech `test.clean` speakers × 5 slots (`neutral`, `expressive_sigh`, `expressive_whisper`, `short_ack`, `long_form`).
+  - **`sweep36` (`n = 36`):** Laptop edge Pareto & codec round-trip ablation subset.
+- **61B Teacher Public Reference (`wave35_hf_teacher_summary.json`):** Synthesized on HF Jobs H200 (`468.2 s`, **`$0.6503`** coupon): `380/380` non-empty WAVs (`3,503.07 s` audio, `25.49 h/GPU-h`, `q8`, `instructions_mode="none_neutral_apples_to_apples"`, `reference_cfg=1.35` across all 380 prompts, `pauses=true`, `0` empties, `0` errors).
+
+---
+
+## 4. Results
+
+### 4.1 Training Curves & Causal Loss Floor
+
+![Figure 1: Full-Muon Distillation Curves and Causal Target-Space Control](assets/figures/fig1_train_val_curve.svg)
+
+V1.5-mix decreases validation cross-entropy monotonically from **`5.1552` (step 0)** to **`4.1066` (step 2,400)** — a **`−1.0486`** reduction with zero divergence across all 20 eval checkpoints (`step 600: 4.2270`, `1,200: 4.1317`, `1,800: 4.1120`, `2,280: 4.1067`, `2,400: 4.1066`). In the matched 500-step A100-40GB causal control, raw direct ZAC-1 codes converge from `5.1182` to `4.1547` (`−0.9635`) while FLAC→ZAC-1 re-encoded codes move from `5.2056` to `4.5147` (`−0.6909`) — a **`+0.3600`** step-500 gap consisting of **`+0.0874` initial target-entropy offset at step 0** plus **`+0.2726` smaller drop during training**.
+
+### 4.2 Single-Batch Head-to-Head vs 61B Teacher (`v15_wave35_sota_61b_eval.json`)
+
+![Figure 2: Single-Batch Head-to-Head vs 61B Teacher on Public Benchmarks](assets/figures/fig2_sota_61b_recovery.svg)
+
+We define `% of 61B Teacher gap recovered = (v15_mix − stock) / (teacher_61b − stock)`, reported only where `teacher_61b` improves over `stock` by at least `0.002` (WER), `0.005` (WeSpk), or `0.02` (MOS/Audiobox):
+
+| Suite (`n`/engine) | Metric | `stock` | `v15_mix` | `teacher_61b` | `% of 61B Gap Recovered` | `v15_mix − stock` (95% CI, Wilcoxon `p`) | `v15_mix − teacher_61b` (95% CI, Wilcoxon `p`) |
+|---|---|---:|---:|---:|---:|---|---|
+| EmergentTTS (`180`) | WER (Whisper-Turbo) ↓ | `0.1196` | `0.1161` | `0.0879` | **`11.04%`** | `−0.0035` | `+0.0282` |
+| EmergentTTS (`180`) | WeSpk ↑ | `0.7883` | `0.8406` | `0.9216` | **`39.23%`** | `+0.0522` (`[+0.0471, +0.0574]`, `p=1.87e-29`) | `−0.0811` (`[−0.0901, −0.0721]`, `p=2.73e-31`) |
+| EmergentTTS (`180`) | UTMOSv2 ↑ | `3.5584` | **`3.6302`** | `3.4476` | *(omitted: 61B < stock)* | `+0.0718` (`[+0.0197, +0.1232]`, `p=8.09e-03`) | `+0.1826` (`[+0.1184, +0.2446]`, `p=1.17e-06`) |
+| EmergentTTS (`180`) | UTMOS22 ↑ | `4.3532` | `4.3693` | `4.3543` | *(omitted: Δ `+0.0011` < `0.02`)* | `+0.0162` (`[−0.0136, +0.0484]`, `p=0.181`) | `+0.0151` (`[−0.0086, +0.0366]`, `p=0.152`) |
+| EmergentTTS (`180`) | Audiobox CE ↑ | `6.1981` | `6.2849` | `6.2872` | **`97.42%`** | `+0.0868` (`[+0.0533, +0.1265]`, `p=1.09e-07`) | `−0.0023` (`[−0.0192, +0.0155]`, `p=0.221`) |
+| EmergentTTS (`180`) | Audiobox PQ ↑ | `7.8418` | **`7.9384`** | `7.8655` | `n/a (Δ n.s.)` | `+0.0966` (`[+0.0619, +0.1394]`, `p=7.91e-09`) | `+0.0730` (`[+0.0441, +0.1034]`, `p=0.0128`) |
+| Seed-TTS EN (`200`) | WER (Whisper-Turbo) ↓ | `0.0178` | **`0.0164`** | `0.0192` | *(omitted: 61B > stock)* | `−0.0014` | `−0.0028` |
+| Seed-TTS EN (`200`) | WeSpk ↑ | `0.6871` | `0.6902` | `0.7395` | **`5.92%`** | `+0.0031` (`[−0.0046, +0.0111]`, `p=0.437`) | `−0.0492` (`[−0.0571, −0.0406]`, `p=4.03e-22`) |
+| Seed-TTS EN (`200`) | UTMOSv2 ↑ | `3.2129` | **`3.2867`** | `3.0895` | *(omitted: 61B < stock)* | `+0.0738` (`[+0.0248, +0.1226]`, `p=2.65e-03`) | `+0.1972` (`[+0.1373, +0.2541]`, `p=4.79e-10`) |
+| Seed-TTS EN (`200`) | UTMOS22 ↑ | `4.0534` | **`4.1452`** | `3.8224` | *(omitted: 61B < stock)* | `+0.0918` (`[+0.0532, +0.1298]`, `p=1.47e-04`) | `+0.3228` (`[+0.2695, +0.3744]`, `p=9.85e-25`) |
+| Seed-TTS EN (`200`) | Audiobox CE ↑ | `5.5643` | **`5.7548`** | `5.4572` | *(omitted: 61B < stock)* | `+0.1905` (`[+0.1498, +0.2293]`, `p=1.93e-16`) | `+0.2975` (`[+0.2523, +0.3453]`, `p=4.82e-24`) |
+| Seed-TTS EN (`200`) | Audiobox PQ ↑ | `6.6651` | **`6.9150`** | `6.4495` | *(omitted: 61B < stock)* | `+0.2499` (`[+0.1678, +0.3263]`, `p=2.96e-09`) | `+0.4655` (`[+0.3869, +0.5452]`, `p=6.15e-21`) |
+
+*Notes: On EmergentTTS Audiobox PQ, `teacher_61b − stock = +0.0236` (`+0.0237` from rounded means, `p = 0.212`, n.s.), so any gap-recovery ratio is unstable and omitted; the direct delta is `v15_mix − teacher_61b = +0.0730` (`p = 0.0128`). Paired differences are computed from full-precision per-clip deltas and may differ by `±0.0001` from subtracting rounded table means (e.g., `0.8406 − 0.7883 = +0.0523` vs `+0.0522`). All reported Wilcoxon `p`-values are unadjusted across the 36 benchmark×metric×pair tests (Bonferroni `α = 0.00139`; headline gains at `p ≤ 1.9×10⁻⁷` survive, whereas EmergentTTS PQ `v15_mix − teacher_61b` `p = 0.0128` and codec-ablation UTMOS22 `p = 0.038` would not). Excluding the 3 teacher duration-ratio-flagged Pronunciation items (`em_101`, `em_108`, `em_117`, `n = 177`), every mean changes by `≤ 0.0022` (max diff: `stock.utmosv2` `3.5584 → 3.5606`, `v15_mix.utmos22` `4.3693 → 4.3672`).*
+
+Key EmergentTTS per-slot highlights: `Paralinguistics` recovers **`69.47%`** of WER gap (`0.2456 → 0.2060` vs `0.1886`), **`43.95%`** of WeSpk gap, **`73.44%`** of UTMOS22 gap, and **`96.38%`** of Audiobox CE gap (`5.9607 → 6.2059` vs `6.2151`). `Emotions` recovers **`30.93%`** of WER gap (`0.0687 → 0.0507` vs `0.0105`), **`38.46%`** of WeSpk gap, and surpasses 61B on CE (`6.4251` vs `6.4032`) and PQ (`7.9369` vs `7.8439`).
+
+### 4.3 Zero-Shot Whisper Steering (`v15_wave3_eval.json`)
+
+![Figure 3: Zero-Shot Whisper Steering and Per-Voice Diagnostics](assets/figures/fig3_whisper_steering.svg)
+
+On `real_human_20` (20 unseen CC-BY-4.0 LibriSpeech speakers), `steer_v15.gguf` shifts `expressive_whisper` spectral tilt from **`+14.65 dB` (neutral) down to `−3.55 dB` (`Δtilt = −18.20 dB`)**, versus `−9.46 dB` for unsteered `v15_mix` and `−1.20 dB` for `stock` (which rarely whispers). Aggregate `real_human_20` WER drops from `0.0295` (`13` duration-cap hits) on `stock` to `0.0036` (`v15_mix`) and **`0.0060`** (`v15_steer`, `0` cap hits). On `EmergentTTS-Eval` (`docs/EXPERIMENT_LOG.md:603`; mean diffs recomputed from `v15_wave3_eval.json` `sota_public.emergent_tts` — note `sota_public_paired.emergent_tts` stores `*_minus_stock`), the scored pre-fix run used the earlier adapter (`39` bare-`!` + `1` `em_101` IPv6 = `40/180` steered, **not** the shipped `0/180` adapter), so `140/180` clips are identical between arms (`utmosv2` has `n_nz = 179` from scorer non-determinism). Across all 180 clips: `wespk −0.0046 (p = 0.936)`, `utmosv2 −0.0091 (p = 0.896)`, `utmos22 −0.0053 (p = 0.3232)`, `ce −0.0059 (p = 0.347)`, `pq +0.0007 (p = 0.158)`. On the **40 changed clips alone**: `wespk −0.0208 (p = 0.936)`, `utmosv2 −0.1214 (p = 0.168)`, `utmos22 −0.0237 (p = 0.323)`, `ce −0.0267 (p = 0.354)`, `pq +0.0033 (p = 0.162)`.
+
+### 4.4 24-Card Blind Listening Pilot (`v15_wave3_podium_unblind.json`)
+
+![Figure 4: 24-Card Blind Listening Pilot](assets/figures/fig4_podium_blind.svg)
+
+Twenty-four shuffled 3-way podium cards (`seed = 20261227`, ties allowed; `1 = best`, `3 = worst`) were rated blind by a single author-rater (`n = 1`) and independently recomputed from raw `blind_key.json` + answers:
+
+| Engine | Mean Rank ↓ | Rank 1 / 2 / 3 | Solo Wins | Co-Wins | All-Ties |
+|---|---:|---:|---:|---:|---:|
+| `v1_teacher_61b_ceiling` | **`1.4583`** | `14 / 9 / 1` | `6` | `6` | `6` |
+| **`v15_steer_s1`** | **`1.5417`** | `14 / 7 / 3` | `5` | `6` | `6` |
+| `v1_base_stock_p3` | `2.3333` | `5 / 6 / 13` | `0` | `2` | `6` |
+
+- **`v15_steer_s1` vs `v1_base_stock_p3`:** **`13–2` (`9` ties, `binom_p = 0.007385`)** — Clopper-Pearson 95% CI on decisive win rate (`13/15`): **`[0.60, 0.98]`**. Expressive bucket alone: **`8–0` (`2` ties, `p = 0.007812`)**.
+- **`v15_steer_s1` vs `v1_teacher_61b_ceiling`:** **`6–7` (`11` ties, `binom_p = 1.000000`)** — Clopper-Pearson 95% CI on decisive win rate (`6/13`): **`[0.19, 0.75]`**. Short-ack bucket: `3–0` (`2` ties); expressive bucket: `3–5` (`2` ties); adversarial bucket: `0–2` (`1` tie).
+- **`v1_base_stock_p3` vs `v1_teacher_61b_ceiling`:** **`1–15` (`8` ties, `binom_p = 0.000519`)**.
+
+### 4.5 Three-Seed Reliability Suite (`v15_wave3_gate.json`)
+
+Every seed completed `120/120` clips with **`0` empty/silent, `0` tag read-alouds, `18/18` literal retention, and `0.0000` `short_ack` Whisper WER**:
+
+| Run (`n = 120`) | WER (P / W) | Locked Whisper (ΔLUFS) | Acoustic Whisper (DIAG) | `short_ack` EOS / WeSpk | Peak RSS / WDDM Ded VRAM (spill) | RTF p50 / TTFA raw p50 |
+|---|---:|---:|---:|---:|---:|---:|
+| `v15_steer_s1` | `0.0365 / 0.0398` | `2/5` *(FAIL)* | **`4/5`** *(PASS)* | `2/18` / `0.5431` *(FAIL)* | `847.7 / 479.0 MiB` (`False`) | `0.26× / 143.12 ms` |
+| `v15_steer_s2` | `0.0398 / 0.0315` | `2/5` *(FAIL)* | `3/5` *(FAIL)* | `2/18` / **`0.5837`** *(PASS)* | `832.7 / 357.4 MiB` (`False`) | `0.24× / 134.65 ms` |
+| `v15_steer_s3` | **`0.0315 / 0.0315`** | `3/5` *(FAIL)* | **`5/5`** *(PASS)* | **`3/18` *(FAIL)*** / `0.5618` | `863.8 / 582.1 MiB` *(FAIL, `False`)* | **`0.22× / 128.25 ms`** |
+
+*(Strict overall automated gate result: `overall_passed = false` on all 3 seeds; see Section 5 for full root-cause breakdown.)*
+
+### 4.6 Codec Round-Trip Ablation (`raw_vs_reencoded_eval.json`)
+
+![Figure 6: Codec Round-Trip Ablation — Raw Direct ZAC-1 Codes vs FLAC-to-ZAC-1 Round-Trip](assets/figures/fig6_raw_vs_reencoded.svg)
+
+Re-encoding all **`8,422 / 8,422`** pilot corpus clips (`0` skipped, `0` frame-length mismatches, `$0.224` L4) yields **`24.59%`** overall exact discrete token agreement (**`75.41%` churn**): `cb0 = 53.88%`, `cb1 = 40.82%`, `cb2 = 26.21%`, `cb3 = 25.92%`, `cb4 = 29.73%`, `cb5 = 16.66%`, `cb6 = 13.19%`, `cb7 = 12.18%`, `cb8 = 11.73%`, `cb9 = 15.62%`. Matched 500-step A100-40GB Full-Muon training (`pilot_reencoded_muon_v1`, `$0.758`) starts at `5.2056` vs `5.1182` raw (`+0.0874` step-0 offset) and ends at `4.5147` vs `4.1547` raw (`+0.3600` total gap; drop `−0.6909` vs `−0.9635`). On matched `sweep36` (`n = 36` paired, `$0.1121` L4), re-encoding yields:
+- Whisper-Turbo WER: `0.0532 → 0.0567` (`+0.0035`)
+- WeSpeaker: `0.7718 → 0.7523` (**`−0.0195`**, 95% CI `[−0.0444, +0.0027]`, `p = 0.529`)
+- Spectral tilt: `9.28 → 9.97 dB` (`+0.70 dB` flatter)
+- UTMOSv2: `3.2546 → 3.3249` (`+0.0703`, 95% CI `[−0.0606, +0.2045]`, `p = 0.405`)
+- UTMOS22: `4.0011 → 4.0958` (`+0.0948`, 95% CI `[+0.0039, +0.1846]`, `p = 0.038`)
+
+Token churn is large and speaker similarity, tilt, and loss worsen, though 500-step MOS did not drop (`audiobox_aesthetics` was `null` before the `"path"` key fix).
+
+### 4.7 Local Laptop Edge Pareto & VRAM A/B (`wave35_vram_ab.json`)
+
+![Figure 5: Laptop Edge Speed / Latency Pareto Frontier](assets/figures/fig5_edge_pareto.svg)
+
+On the RTX 3050 Laptop (4 GB) + i5-11400H, `V1.5+steer` (`632.71 MiB` + `25 KB`) occupies the interactive Pareto corner (**`0.22–0.26×` RTF p50** / **`128.25–143.12 ms` raw TTFA p50** on `eval-v1`, `n = 120`; **`0.26–0.29×`** / **`142.78–144.61 ms`** on `sweep36`, `n = 36`; **`0` playout stalls**, **`0` shared-VRAM spills**), well ahead of competing local TTS engines (`Ming3 Q8 ICL`: `0.74× / 333 ms / 2,215 MiB VRAM`; `Lure Turbo mB`: `0.84× / 940 ms / 2,819 MiB VRAM`; `Supertonic3 CPU`: `0.74× / 2,436 ms`; `TinySpeech CPU`: `1.44× / 893 ms / 273 stalls`). In the `sweep36` A/B test (`wave35_vram_ab.json`), toggling `VOICEAI_NO_STREAM_REUSE=0` vs `1` produced **`0.0 MiB` difference** in peak dedicated WDDM VRAM (`672.8 MiB` both arms, `26.0 MiB` shared, `spill = False`, `min_free ≥ 2,352 MiB`, `no_4608_fallback = True`).
+
+---
+
+## 5. Limitations
+
+1. **Single author-rater blind study (`n = 24`, wide CI):** The 24-card blind pilot has `n = 1` listener (the project author). The `6–7` comparison against the 61B Teacher has a Clopper-Pearson 95% CI of **`[0.19, 0.75]`** — compatible with moderate preference in either direction and inconclusive for equivalence. Larger multi-rater independent evaluation is required before claiming statistical human parity.
+2. **Expressive `Cue Hit?` unrated:** All `10/10` expressive podium cards have `cue_hit = null` (`yes = 0, partial = 0, no = 0, unrated = 10`). Listeners ranked overall quality rather than verifying explicit target-cue realization.
+3. **Seed-level automated gate failures (`s1`, `s2`, and `s3`):** None of the 3 reliability-suite seeds passed the strict combined gate. In particular, **`v15_steer_s3` hit `short_ack` EOS runaway `3/18`** (`jett_15` `1.267 s`, `cillian_17` `1.400 s`, `wyatt_15` `1.600 s` — all transcribed accurately with `WER = 0.0` but flagged for trailing duration), and `s3` WDDM peak dedicated VRAM reached **`582.1 MiB`** (exceeding the `< 500 MiB` gate though `spill = False`). `v15_steer_s1` missed `short_ack` WeSpk (`0.5431 < 0.55`).
+4. **Whisper-vs-Parakeet ASR split on `[whisper]` prompts & LUFS paradox:** On `v15_steer_s1` `wyatt_07`, **Whisper-Turbo scored `WER = 0.2000` while Parakeet scored `0.0000`**; on `v15_steer_s2` `savannah_07`, **Whisper scored `0.1818` while Parakeet scored `0.0000`**. Meanwhile, K-weighted ITU-R BS.1770 `ΔLUFS` emphasizes 1–4 kHz unvoiced sibilance, keeping `Cillian` (`ΔLUFS = +1.81 / −2.07 / +1.79 dB`) and `Wyatt` (`s3 ΔLUFS = −0.08 dB`) above the locked `−8 dB` LUFS gate even while spectral tilt collapses by `−19.3` to `−24.5 dB`.
+5. **`real_human_20` whisper WeSpk & MOS confound:** Because ResNet34 speaker encoders and perceptual MOS models rely on voiced harmonic structure, genuine unvoiced whispering lowers every score on `expressive_whisper`: WeSpk `stock 0.6881 → v15_mix 0.4389 → v15_steer 0.2141`, UTMOSv2 `3.2993 → 2.7394 → 2.3157`, Audiobox CE `5.6640 → 5.0893 → 4.4953`, and PQ `7.1505 → 6.5889 → 6.0838`. Aggregate `rh20` WeSpk falls accordingly (`0.6768 → 0.6143 → 0.5679`). On the remaining non-whisper slots, `short_ack` WeSpk drops `0.5396 → 0.4810` (`−0.0586`), making the 4-slot non-whisper mean `0.6740 → 0.6581 → 0.6563` (`−0.0177`), while the 3 longer non-whisper slots (`neutral`, `expressive_sigh`, `long_form`) stay flat (`0.7187 → 0.7171 → 0.7148`).
+6. **`4,110` duplicate training examples:** Expressive and whisper upsampling in `v15_synth_balanced.pt` produced `4,110` duplicate rows (`20,414` total vs `16,304` unique). Both `steer_v15.gguf` extraction and validation splits deduplicated these cleanly, but future v1.1 training should rely on unique clips (including the `40` matched minimal pairs already staged on `sota_teacher/minimal_pairs_v11.tar`).
+7. **`urgent_shout` / bare-`!` postmortem & `em_101` IPv6 edge case:** In the pre-fix adapter, `tag_steer_adapter.py` steered `39` bare-`!` prompts plus `1` IPv6 literal (EmergentTTS prompt `em_101`), totaling `40/180` prompts (`delivery.urgent_shout` + collinear `0.35 × expressive.61b_acting`) and misrouted `[tired exhale]` to `paralinguistic`. After fixes (`wave35_adapter_verify.json`), `bare_exclamation_steered = 0/180`, `urgent_shout_steered = 0/180`, `acting_co_injected = 0/180`, and all 4 verify cards hit `wer_p = wer_w = 0.0` (`wyatt_10 f0_iqr: 1.48 → 1.986 st`; `cillian_09` routed to `delivery.irony_warm: 0.9`). In that dry-run, **`1/180`** prompt (`em_101`) still triggered `expressive.61b_acting: 0.85` because the IPv6 literal **`[2001:0db8:85a3::8a2e:0370:7334]`** matched the original `_TAG_RE = r"\[([^\]]+)\]"`. The shipped `tag_steer_adapter.py` masks `https?://` URLs with equal-length spaces and rejects colon/digit/bracket literals, yielding **`0/180`** on EmergentTTS (generic plain-text alpha brackets like `[abc]` or `[Note]` still match `expressive.61b_acting`).
+8. **`672.8 MiB` `zonos3-lean` WDDM graph-cache growth:** Across `sweep36` (`wave35_vram_ab.json`), dedicated WDDM VRAM climbed from `227.2 MiB` (clip 1) to **`672.8 MiB`** (plateau) regardless of `VOICEAI_NO_STREAM_REUSE=0` vs `1` (`diff = 0.0 MiB`, `shared = 26.0 MiB`, `spill = False`). A bounded LRU/cap on cached decoder graphs is specified separately in `docs/SW_LATENCY_OPTIMIZATION_AUDIT.md`.
+9. **61B Teacher `reference_cfg = 1.35` across all 380 prompts:** The 61B teacher ran at `reference_cfg = 1.35` on the entire 380-clip batch (both EmergentTTS and Seed-TTS EN). On Seed-TTS-eval EN, it achieved higher `WeSpk` (`+0.0524`, `p = 1.89×10⁻²⁰`) on noisy Common Voice prompts while scoring **lower** than both `stock` and `v15_mix` on `UTMOSv2`, `UTMOS22`, `Audiobox CE`, `Audiobox PQ`, and `WER` — consistent with faithful cloning of noisy reference acoustics at `reference_cfg = 1.35`, not yet ablated at `reference_cfg = 1.0`.
+10. **Other documented gaps:** `audiobox_aesthetics` returned `null` in `raw_vs_reencoded_eval.json` (fixed before the main evaluation by changing tensor dict key `"wav"` → `"path"` and removing `|| echo` suppression); 3 EmergentTTS Pronunciation items (`em_101`, `em_108`, `em_117`) triggered teacher duration-ratio flags (`finish_reason="stop"`, sensitivity check max mean shift `≤ 0.0022`); `v1_s2b` EOA annealing regressed `short_ack` and was rejected; live-microphone multi-rater evaluation and non-English benchmarks remain future work.
+
+---
+
+## 6. Reproducibility & Verification
+
+### Verified Artifact Checksums
+- `v15-model.safetensors` (`1,690.26 MiB`): `07d9dfc614843479bede2bada44e69d713c333aebab0b47441fd7f3e476777cb`
+- `v15-q4_0-exp-q8_0-mix.gguf` (`632.71 MiB`): `334e47df523239c0d859bb65cef6d64abfbf28caee4bcf85ce2e777ab93eb3bb`
+- `v15-q8_0.gguf` (`999.34 MiB`): `1ac3cc188228ef8a0c86daf4673f77395e2dacbf7b4ea3a00782cc3b98903d68`
+- `steer_v15.gguf` (`25,152 B`): `432b180591463d15586f2c4151971a5d6b984f477e47f6e5c0f152175be0043b`
+
+*(Note: raw JSON `v15_train_summary.json` records these binary MiB values under key `size_mb`.)*
+
+### Offline Verification Commands
+```powershell
+# Regenerate all 6 release SVGs from raw JSONs (Python stdlib only, <1s)
+uv run python benchmarks/generate_release_figures.py
+
+# Re-verify automated 3-seed reliability & unsteered gate checks
+uv run python benchmarks/verify_v15_gate.py --gate-a-json benchmarks/results/v15_gate_a_eval.json
+
+# Run unit tests for evaluation & distillation pipeline
+uv run pytest tests/test_eval_v1.py tests/test_distill_pipeline.py -v
+```
+
+### Cloud Compute Cost Summary
+- V1.5 Synthetic QC (HF L40S): `$0.791` · Balanced Pack (HF L40S): `$0.082` · Real Human Pack (Modal L4): `$0.450`
+- V1.5 Full-Muon Training (Modal A100-80GB, `2,400` steps): **`$2.451`**
+- `steer_v15.gguf` Extraction (Modal L4): **`$0.0292`**
+- Codec round-trip re-encoding + 500-step Control + `sweep36` Eval (Modal L4/A100): `$0.224 + $0.758 + $0.1121`
+- Unsteered gate eval (`$0.4526`), steering delta eval (`$0.4168`), 61B H200 Teacher synthesis (`$0.6503` coupon), single-batch L4 comparison (`$0.4949`)
+
+---
+
+## 7. Acknowledgments & Credits
+
+This work builds directly on Zyphra's open-source **ZONOS3-Mini** and **ZONOS3-Small** releases (architecture, weights, ZAC-1 codec, GGUF/ggml inference runtime, and text-normalization tooling by **Gabriel Clark, Sofian Mejjoute, George Close, and Beren Millidge**):
+
+- **Repository:** [`https://github.com/Zyphra/ZONOS3`](https://github.com/Zyphra/ZONOS3)
+- **Model Weights:** [`https://huggingface.co/Zyphra/ZONOS3-Mini`](https://huggingface.co/Zyphra/ZONOS3-Mini)
+- **Technical Report (arXiv):** [`https://arxiv.org/abs/2611.16525`](https://arxiv.org/abs/2611.16525)
+- **Blog Post:** [`https://www.zyphra.com/our-work/zonos3-mini`](https://www.zyphra.com/our-work/zonos3-mini)
+
+### Cite Upstream ZONOS3-Mini (Verified from Upstream README)
+```bibtex
+@misc{zyphra2026zonos3mini,
+  title         = {{ZONOS3-Mini Technical Report}},
+  author        = {Gabriel Clark and Sofian Mejjoute and George Close and Beren Millidge},
+  year          = {2026},
+  eprint        = {2611.16525},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SD},
+  url           = {https://arxiv.org/abs/2611.16525},
+}
+```
+
+### Cite This Technical Report (Preprint Template)
+```bibtex
+@misc{voiceai2026zonos3miniv15,
+  title        = {Distilling Expressive 61B Speech Acting into a 633 MiB Edge Model via Raw Direct ZAC-1 Codes and Layer-9 Activation Steering},
+  author       = {ZONOS3-Mini-Vibrant Contributors},
+  year         = {2026},
+  howpublished = {Technical Report, v1.5.0},
+  note         = {Built on Zyphra/ZONOS3-Mini (arXiv:2611.16525). Replace author/url upon public posting.}
+}
+```
+
+---
+
+## 8. Licensing & Data Provenance
+
+- **This release** (distilled V1.5 documentation, figures, figure generator, steering adapter, and release metadata) is licensed under the **Apache License 2.0** (`Apache-2.0`).
+- **Upstream runtime:** `Zyphra/ZONOS3` runtime source code is licensed under the **MIT License** (`Copyright (c) 2026 Zyphra, Inc.`); verify third-party notices in upstream `NOTICE` and `third_party/licenses/`. (Upstream `Zyphra/ZONOS3-Mini` model weights are Apache-2.0.)
+- **Public speech datasets:** Real human training/evaluation clips draw exclusively from **CC-BY-4.0** corpora (`LibriTTS-R`, `LibriSpeech test.clean`, `HiFi-TTS`) and public evaluation suites (`EmergentTTS-Eval`, `Seed-TTS-eval EN`). No private user recordings are distributed with this release.

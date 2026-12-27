@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500" role="img" aria-labelledby="title desc">
+  <title id="title">Codec Round-Trip Ablation: Raw ZAC-1 Codes vs Re-encoded</title>
+  <desc id="desc">Per-codebook discrete token agreement across 8,422 pilot corpus clips (24.59% overall, 75.41% churn) and matched sweep36 paired waveform deltas with 95% CIs.</desc>
+  <rect x="0.00" y="0.00" width="980.00" height="500.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="980.00" height="4.00" fill="#0072B2"/>
+  <text x="32.00" y="34.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0F172A" text-anchor="start">Figure 6 · Codec Round-Trip Ablation: Raw ZAC-1 vs FLAC → ZAC-1</text>
+  <text x="32.00" y="54.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start">75.41% of discrete tokens change on re-encoding; WeSpk shifts −0.0195 (p=0.529, n.s.) and step-500 val loss is +0.360 higher (+0.087 at step 0).</text>
+  <line x1="32.00" y1="468.00" x2="948.00" y2="468.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="32.00" y="486.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#64748B" text-anchor="start">Sources: stage1_reencoded_control.json (n=8,422 clips, $0.224 L4), raw_vs_reencoded_eval.json (sweep36, n=36 paired, $0.1121 L4).</text>
+  <text x="68.00" y="88.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600" fill="#0F172A" text-anchor="start">A. Per-Codebook Token Agreement (overall 24.59%)</text>
+  <rect x="68.00" y="108.00" width="472.00" height="287.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00"/>
+  <line x1="68.00" y1="395.00" x2="540.00" y2="395.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="60.00" y="399.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#64748B" text-anchor="end">0%</text>
+  <line x1="68.00" y1="337.60" x2="540.00" y2="337.60" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="60.00" y="341.60" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#64748B" text-anchor="end">20%</text>
+  <line x1="68.00" y1="280.20" x2="540.00" y2="280.20" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="60.00" y="284.20" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#64748B" text-anchor="end">40%</text>
+  <line x1="68.00" y1="222.80" x2="540.00" y2="222.80" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="60.00" y="226.80" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#64748B" text-anchor="end">60%</text>
+  <line x1="68.00" y1="165.40" x2="540.00" y2="165.40" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="60.00" y="169.40" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#64748B" text-anchor="end">80%</text>
+  <line x1="68.00" y1="108.00" x2="540.00" y2="108.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="60.00" y="112.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#64748B" text-anchor="end">100%</text>
+  <text x="22.00" y="251.50" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="middle" transform="rotate(-90.0 22.00 251.50)">Exact Token Agreement (%)</text>
+  <line x1="68.00" y1="324.42" x2="540.00" y2="324.42" stroke="#D55E00" stroke-width="1.60" stroke-dasharray="5,3"/>
+  <text x="534.00" y="318.42" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#D55E00" text-anchor="end">overall mean: 24.59% (churn 75.41%)</text>
+  <rect x="75.00" y="240.36" width="33.20" height="154.64" fill="#0072B2" rx="3.00"/>
+  <text x="91.60" y="235.36" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#334155" text-anchor="middle">53.9%</text>
+  <text x="91.60" y="412.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="400" fill="#334155" text-anchor="middle">cb0</text>
+  <rect x="122.20" y="277.86" width="33.20" height="117.14" fill="#0072B2" rx="3.00"/>
+  <text x="138.80" y="272.86" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#334155" text-anchor="middle">40.8%</text>
+  <text x="138.80" y="412.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="400" fill="#334155" text-anchor="middle">cb1</text>
+  <rect x="169.40" y="319.78" width="33.20" height="75.22" fill="#56B4E9" rx="3.00"/>
+  <text x="186.00" y="314.78" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#334155" text-anchor="middle">26.2%</text>
+  <text x="186.00" y="412.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="400" fill="#334155" text-anchor="middle">cb2</text>
+  <rect x="216.60" y="320.62" width="33.20" height="74.38" fill="#56B4E9" rx="3.00"/>
+  <text x="233.20" y="315.62" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#334155" text-anchor="middle">25.9%</text>
+  <text x="233.20" y="412.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="400" fill="#334155" text-anchor="middle">cb3</text>
+  <rect x="263.80" y="309.68" width="33.20" height="85.32" fill="#56B4E9" rx="3.00"/>
+  <text x="280.40" y="304.68" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#334155" text-anchor="middle">29.7%</text>
+  <text x="280.40" y="412.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="400" fill="#334155" text-anchor="middle">cb4</text>
+  <rect x="311.00" y="347.17" width="33.20" height="47.83" fill="#CC79A7" rx="3.00"/>
+  <text x="327.60" y="342.17" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#334155" text-anchor="middle">16.7%</text>
+  <text x="327.60" y="412.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="400" fill="#334155" text-anchor="middle">cb5</text>
+  <rect x="358.20" y="357.14" width="33.20" height="37.86" fill="#CC79A7" rx="3.00"/>
+  <text x="374.80" y="352.14" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#334155" text-anchor="middle">13.2%</text>
+  <text x="374.80" y="412.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="400" fill="#334155" text-anchor="middle">cb6</text>
+  <rect x="405.40" y="360.06" width="33.20" height="34.94" fill="#CC79A7" rx="3.00"/>
+  <text x="422.00" y="355.06" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#334155" text-anchor="middle">12.2%</text>
+  <text x="422.00" y="412.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="400" fill="#334155" text-anchor="middle">cb7</text>
+  <rect x="452.60" y="361.32" width="33.20" height="33.68" fill="#CC79A7" rx="3.00"/>
+  <text x="469.20" y="356.32" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#334155" text-anchor="middle">11.7%</text>
+  <text x="469.20" y="412.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="400" fill="#334155" text-anchor="middle">cb8</text>
+  <rect x="499.80" y="350.16" width="33.20" height="44.84" fill="#CC79A7" rx="3.00"/>
+  <text x="516.40" y="345.16" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#334155" text-anchor="middle">15.6%</text>
+  <text x="516.40" y="412.00" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="400" fill="#334155" text-anchor="middle">cb9</text>
+  <text x="304.00" y="431.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#334155" text-anchor="middle">ZAC-1 Codebook Index (cb0 = coarse/semantic → cb9 = fine residual)</text>
+  <text x="586.00" y="88.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#0F172A" text-anchor="start">B. Paired sweep36 Delta (re-encoded − raw, 95% CI)</text>
+  <rect x="626.00" y="108.00" width="320.00" height="204.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00"/>
+  <line x1="720.12" y1="108.00" x2="720.12" y2="312.00" stroke="#334155" stroke-width="1.30" stroke-dasharray="4,3"/>
+  <line x1="626.00" y1="108.00" x2="626.00" y2="312.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="626.00" y="328.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="400" fill="#64748B" text-anchor="middle">-0.10</text>
+  <line x1="673.06" y1="108.00" x2="673.06" y2="312.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="673.06" y="328.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="400" fill="#64748B" text-anchor="middle">-0.05</text>
+  <line x1="720.12" y1="108.00" x2="720.12" y2="312.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="720.12" y="328.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="400" fill="#64748B" text-anchor="middle">0</text>
+  <line x1="767.18" y1="108.00" x2="767.18" y2="312.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="767.18" y="328.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="400" fill="#64748B" text-anchor="middle">+0.05</text>
+  <line x1="814.24" y1="108.00" x2="814.24" y2="312.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="814.24" y="328.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="400" fill="#64748B" text-anchor="middle">+0.10</text>
+  <line x1="861.29" y1="108.00" x2="861.29" y2="312.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="861.29" y="328.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="400" fill="#64748B" text-anchor="middle">+0.15</text>
+  <line x1="908.35" y1="108.00" x2="908.35" y2="312.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="908.35" y="328.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="400" fill="#64748B" text-anchor="middle">+0.20</text>
+  <line x1="678.33" y1="152.00" x2="722.66" y2="152.00" stroke="#D55E00" stroke-width="2.60"/>
+  <line x1="678.33" y1="146.00" x2="678.33" y2="158.00" stroke="#D55E00" stroke-width="2.00"/>
+  <line x1="722.66" y1="146.00" x2="722.66" y2="158.00" stroke="#D55E00" stroke-width="2.00"/>
+  <circle cx="701.76" cy="152.00" r="5.50" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.20"/>
+  <text x="618.00" y="156.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0F172A" text-anchor="end">WeSpk</text>
+  <text x="701.76" y="140.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#D55E00" text-anchor="middle">-0.0195 (p=0.529)</text>
+  <line x1="663.08" y1="208.00" x2="912.59" y2="208.00" stroke="#0072B2" stroke-width="2.60"/>
+  <line x1="663.08" y1="202.00" x2="663.08" y2="214.00" stroke="#0072B2" stroke-width="2.00"/>
+  <line x1="912.59" y1="202.00" x2="912.59" y2="214.00" stroke="#0072B2" stroke-width="2.00"/>
+  <circle cx="786.28" cy="208.00" r="5.50" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.20"/>
+  <text x="618.00" y="212.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0F172A" text-anchor="end">UTMOSv2</text>
+  <text x="786.28" y="196.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0072B2" text-anchor="middle">+0.0703 (p=0.405)</text>
+  <line x1="723.79" y1="264.00" x2="893.86" y2="264.00" stroke="#CC79A7" stroke-width="2.60"/>
+  <line x1="723.79" y1="258.00" x2="723.79" y2="270.00" stroke="#CC79A7" stroke-width="2.00"/>
+  <line x1="893.86" y1="258.00" x2="893.86" y2="270.00" stroke="#CC79A7" stroke-width="2.00"/>
+  <circle cx="809.34" cy="264.00" r="5.50" fill="#CC79A7" stroke="#FFFFFF" stroke-width="1.20"/>
+  <text x="618.00" y="268.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0F172A" text-anchor="end">UTMOS22</text>
+  <text x="809.34" y="252.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#CC79A7" text-anchor="middle">+0.0948 (p=0.038)</text>
+  <rect x="586.00" y="336.00" width="360.00" height="102.00" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00" rx="4.00"/>
+  <text x="598.00" y="355.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0F172A" text-anchor="start">Additional Matched Control Scalars (500 steps)</text>
+  <text x="598.00" y="374.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#334155" text-anchor="start">• Val loss: 4.5147 vs 4.1547 raw (+0.360; +0.087 at step 0)</text>
+  <text x="598.00" y="390.50" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#334155" text-anchor="start">• Whisper WER: 0.0532 raw → 0.0567 re-enc</text>
+  <text x="598.00" y="407.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#334155" text-anchor="start">• Spectral tilt: 9.28 → 9.97 dB (+0.70 flatter)</text>
+  <text x="598.00" y="423.50" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#334155" text-anchor="start">• Audiobox CE/PQ: null (before &#x27;path&#x27; key fix)</text>
+</svg>

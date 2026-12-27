@@ -1,0 +1,28 @@
+# Stage 1A Pilot: Rank-32 LoRA on all linear/MoE/head layers (AdamW + LoRA+).
+# Designed for non-Hopper GPUs (A100/L4) — avoids Hopper FLA Triton GDN backward bug.
+# Per Zyphra/ZONOS3_finetuning ablation: own-clip MECT embedding only (p_reference=0.0).
+finetune_method = "lora"
+lora_optimizer = "adamw"
+lora_targets = "all"
+lora_rank = 32
+lora_alpha = 32.0
+lora_dropout = 0.0
+lora_lr = 0.0001
+lora_plus_ratio = 4.0
+lora_weight_decay = 0.0
+steps = 600
+batch_size = 4
+grad_accum = 2
+warmup_steps = 30
+val_fraction = 0.08
+eval_every = 50
+save_every = 150
+seed = 20261226
+split_seed = 20261226
+p_embedding = 0.9
+p_reference = 0.0
+embedding_other_clip = 0.0
+condition_dropout = 0.2
+qb_update = false
+compile = true
+export_merged = true

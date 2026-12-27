@@ -1,0 +1,15 @@
+{
+  "schema": "voiceai.pack_report/1",
+  "run_id": "stage1_pilot_v1",
+  "pt_path": "/vol/processed/stage1_pilot_v1.pt",
+  "pt_size_mb": 26.71,
+  "examples": 8422,
+  "skipped": {},
+  "hours": 12.5258,
+  "speakers": 30,
+  "max_seq_len": 205,
+  "direct_codes": true,
+  "normalized": false,
+  "elapsed_s": 1868.7,
+  "est_l4_usd": 0.415
+}

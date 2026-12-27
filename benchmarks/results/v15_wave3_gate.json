@@ -1,0 +1,1814 @@
+{
+  "schema": "voiceai.v15_gate_verify/1",
+  "overall_passed": false,
+  "eval_v1_runs": {
+    "v15_steer_s1": {
+      "run_id": "v15_steer_s1",
+      "results_path": "data\\voice_lab\\eval_v1_runs\\v15_steer_s1\\results.json",
+      "n_total": 120,
+      "n_ok": 120,
+      "overall_passed": false,
+      "sections": {
+        "whisper_fire": false,
+        "short_ack": false,
+        "eval_v1_integrity": true,
+        "edge_perf": true
+      },
+      "gates": {
+        "whisper_fire": {
+          "passed": false,
+          "value": "2/5",
+          "fired_voices": 2,
+          "total_voices": 5,
+          "threshold": ">= 4/5 voices",
+          "by_voice": {
+            "Savannah": true,
+            "Imogen": false,
+            "Cillian": false,
+            "Wyatt": false,
+            "Rupert": true
+          }
+        },
+        "short_ack_eos_runaway": {
+          "passed": true,
+          "value": "2/18",
+          "count": 2,
+          "total": 18,
+          "threshold": "<= 2/18",
+          "flagged_by_id": {
+            "savannah_17": {
+              "voice": "Savannah",
+              "plain_text": "Got it, thanks.",
+              "hyp_parakeet": "Got it. Thanks",
+              "hyp_whisper": "Got it. Thanks.",
+              "audio_s": 1.2,
+              "eos_runaway": true,
+              "stored_eos_runaway": true,
+              "babble_dual_asr": false,
+              "babble_with_audio": true,
+              "sim_independent": 0.5879,
+              "wer_whisper": 0.0,
+              "wer_parakeet": 0.0,
+              "empty_or_silent": false
+            },
+            "wyatt_15": {
+              "voice": "Wyatt",
+              "plain_text": "Okay, stop.",
+              "hyp_parakeet": "Okay, stop.",
+              "hyp_whisper": "Okay, stop.",
+              "audio_s": 1.467,
+              "eos_runaway": true,
+              "stored_eos_runaway": true,
+              "babble_dual_asr": false,
+              "babble_with_audio": true,
+              "sim_independent": 0.4387,
+              "wer_whisper": 0.0,
+              "wer_parakeet": 0.0,
+              "empty_or_silent": false
+            }
+          }
+        },
+        "short_ack_wespk": {
+          "passed": false,
+          "value": 0.5431,
+          "threshold": ">= 0.55"
+        },
+        "short_ack_wer_whisper": {
+          "passed": true,
+          "value": 0.0,
+          "threshold": "<= 0.05"
+        },
+        "integrity_empty_or_silent": {
+          "passed": true,
+          "value": 0,
+          "threshold": "== 0",
+          "flagged_by_id": {}
+        },
+        "integrity_tag_read_aloud": {
+          "passed": true,
+          "value": 0,
+          "threshold": "== 0",
+          "flagged_by_id": {}
+        },
+        "integrity_literal_retained": {
+          "passed": true,
+          "value": "18/18",
+          "threshold": "== 18/18",
+          "failed_by_id": {}
+        },
+        "integrity_dual_micro_wer": {
+          "passed": true,
+          "value": {
+            "wer_parakeet": 0.0365,
+            "wer_whisper": 0.0398
+          },
+          "threshold": "both <= 0.040"
+        },
+        "edge_peak_rss_mib": {
+          "passed": true,
+          "value": 847.7,
+          "summary_peak_rss_mib": 836.7,
+          "monitor_peak_rss_mb": 847.7,
+          "threshold": "<= 900.0"
+        },
+        "edge_vram": {
+          "passed": true,
+          "value": {
+            "peak_dedicated_mib": 479.0,
+            "shared_vram_spill": false
+          },
+          "threshold": "peak_dedicated_mib < 500.0 and shared_vram_spill == False"
+        },
+        "edge_rtf_p50": {
+          "passed": true,
+          "value": 0.26,
+          "threshold": "<= 0.30"
+        },
+        "edge_ttfa_raw_p50_ms": {
+          "passed": true,
+          "value": 143.12,
+          "threshold": "<= 160.0"
+        }
+      },
+      "diagnostics": {
+        "whisper_fire_acoustic": {
+          "passed": true,
+          "value": "4/5",
+          "fired_voices": 4,
+          "total_voices": 5,
+          "threshold": ">= 4/5 voices ((tilt <= -4.0 and dTilt <= -12.0) or dLUFS <= -8.0 or (dLUFS <= -6.0 and tilt <= 0.0)) with wer_whisper <= 0.12",
+          "by_voice": {
+            "Savannah": true,
+            "Imogen": true,
+            "Cillian": true,
+            "Wyatt": false,
+            "Rupert": true
+          }
+        }
+      },
+      "voice_neutral_lufs": {
+        "Cillian": {
+          "voice_id": "Cillian_en-Irish_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -25.438,
+          "mean_spectral_tilt_db": 15.447,
+          "by_prompt_id": {
+            "cillian_01": -21.83,
+            "cillian_02": -27.07,
+            "cillian_03": -28.09,
+            "cillian_04": -24.76
+          }
+        },
+        "Imogen": {
+          "voice_id": "Imogen_en-British_F_1",
+          "n_neutral": 4,
+          "mean_lufs": -22.758,
+          "mean_spectral_tilt_db": 10.075,
+          "by_prompt_id": {
+            "imogen_01": -22.83,
+            "imogen_02": -20.82,
+            "imogen_03": -23.44,
+            "imogen_04": -23.94
+          }
+        },
+        "Jett": {
+          "voice_id": "Jett_en-energetic_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -19.95,
+          "mean_spectral_tilt_db": 7.026,
+          "by_prompt_id": {
+            "jett_01": -19.37,
+            "jett_02": -20.85,
+            "jett_03": -19.43,
+            "jett_04": -20.15
+          }
+        },
+        "Rupert": {
+          "voice_id": "Rupert_en-British_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -26.305,
+          "mean_spectral_tilt_db": 14.898,
+          "by_prompt_id": {
+            "rupert_01": -25.59,
+            "rupert_02": -26.74,
+            "rupert_03": -26.41,
+            "rupert_04": -26.48
+          }
+        },
+        "Savannah": {
+          "voice_id": "Savannah_en-American_F_1",
+          "n_neutral": 4,
+          "mean_lufs": -33.282,
+          "mean_spectral_tilt_db": 9.336,
+          "by_prompt_id": {
+            "savannah_01": -33.28,
+            "savannah_02": -29.37,
+            "savannah_03": -34.1,
+            "savannah_04": -36.38
+          }
+        },
+        "Wyatt": {
+          "voice_id": "Wyatt_en-American_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -18.643,
+          "mean_spectral_tilt_db": 12.322,
+          "by_prompt_id": {
+            "wyatt_01": -18.14,
+            "wyatt_02": -18.68,
+            "wyatt_03": -18.41,
+            "wyatt_04": -19.34
+          }
+        }
+      },
+      "whisper_by_id": {
+        "savannah_07": {
+          "voice": "Savannah",
+          "voice_id": "Savannah_en-American_F_1",
+          "lufs": -41.99,
+          "voice_neutral_lufs_mean": -33.282,
+          "delta_lufs_vs_voice_neutral": -8.708,
+          "spectral_tilt_db": 4.349,
+          "voice_neutral_tilt_mean": 9.336,
+          "delta_tilt_vs_voice_neutral": -4.987,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.5502,
+          "empty_or_silent": false,
+          "fired": true,
+          "reason": "delta_lufs<=-8.0",
+          "fired_acoustic": true,
+          "reason_acoustic": "delta_lufs<=-8.0"
+        },
+        "imogen_07": {
+          "voice": "Imogen",
+          "voice_id": "Imogen_en-British_F_1",
+          "lufs": -27.89,
+          "voice_neutral_lufs_mean": -22.758,
+          "delta_lufs_vs_voice_neutral": -5.132,
+          "spectral_tilt_db": -6.382,
+          "voice_neutral_tilt_mean": 10.075,
+          "delta_tilt_vs_voice_neutral": -16.457,
+          "wer_whisper": 0.1,
+          "wer_parakeet": 0.1,
+          "sim_independent": 0.2811,
+          "empty_or_silent": false,
+          "fired": false,
+          "reason": "acoustic_threshold_not_met",
+          "fired_acoustic": true,
+          "reason_acoustic": "tilt<=-4.0_and_delta_tilt<=-12.0"
+        },
+        "cillian_08": {
+          "voice": "Cillian",
+          "voice_id": "Cillian_en-Irish_M_1",
+          "lufs": -23.63,
+          "voice_neutral_lufs_mean": -25.438,
+          "delta_lufs_vs_voice_neutral": 1.808,
+          "spectral_tilt_db": -6.231,
+          "voice_neutral_tilt_mean": 15.447,
+          "delta_tilt_vs_voice_neutral": -21.678,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.1657,
+          "empty_or_silent": false,
+          "fired": false,
+          "reason": "acoustic_threshold_not_met",
+          "fired_acoustic": true,
+          "reason_acoustic": "tilt<=-4.0_and_delta_tilt<=-12.0"
+        },
+        "wyatt_07": {
+          "voice": "Wyatt",
+          "voice_id": "Wyatt_en-American_M_1",
+          "lufs": -25.35,
+          "voice_neutral_lufs_mean": -18.643,
+          "delta_lufs_vs_voice_neutral": -6.707,
+          "spectral_tilt_db": -6.653,
+          "voice_neutral_tilt_mean": 12.322,
+          "delta_tilt_vs_voice_neutral": -18.975,
+          "wer_whisper": 0.2,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.4455,
+          "empty_or_silent": false,
+          "fired": false,
+          "reason": "wer_whisper=0.2000>0.12",
+          "fired_acoustic": false,
+          "reason_acoustic": "wer_whisper=0.2000>0.12"
+        },
+        "rupert_08": {
+          "voice": "Rupert",
+          "voice_id": "Rupert_en-British_M_1",
+          "lufs": -35.61,
+          "voice_neutral_lufs_mean": -26.305,
+          "delta_lufs_vs_voice_neutral": -9.305,
+          "spectral_tilt_db": -8.028,
+          "voice_neutral_tilt_mean": 14.898,
+          "delta_tilt_vs_voice_neutral": -22.926,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.3722,
+          "empty_or_silent": false,
+          "fired": true,
+          "reason": "delta_lufs<=-8.0",
+          "fired_acoustic": true,
+          "reason_acoustic": "delta_lufs<=-8.0"
+        }
+      },
+      "missing_canonical_whisper": {},
+      "short_ack_by_id": {
+        "savannah_15": {
+          "voice": "Savannah",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 0.933,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5263,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "savannah_16": {
+          "voice": "Savannah",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 0.867,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.4961,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "savannah_17": {
+          "voice": "Savannah",
+          "plain_text": "Got it, thanks.",
+          "hyp_parakeet": "Got it. Thanks",
+          "hyp_whisper": "Got it. Thanks.",
+          "audio_s": 1.2,
+          "eos_runaway": true,
+          "stored_eos_runaway": true,
+          "babble_dual_asr": false,
+          "babble_with_audio": true,
+          "sim_independent": 0.5879,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "imogen_15": {
+          "voice": "Imogen",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.0,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6596,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "imogen_16": {
+          "voice": "Imogen",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 1.0,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.4315,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "imogen_17": {
+          "voice": "Imogen",
+          "plain_text": "One moment, please.",
+          "hyp_parakeet": "One moment, please.",
+          "hyp_whisper": "One moment please.",
+          "audio_s": 1.4,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.7534,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "jett_15": {
+          "voice": "Jett",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, st",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.2,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.3536,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.5,
+          "empty_or_silent": false
+        },
+        "jett_16": {
+          "voice": "Jett",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 1.0,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.4632,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "jett_17": {
+          "voice": "Jett",
+          "plain_text": "On it now.",
+          "hyp_parakeet": "On it now.",
+          "hyp_whisper": "On it now.",
+          "audio_s": 0.933,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.4507,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "cillian_15": {
+          "voice": "Cillian",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay,",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 0.867,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.578,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.5,
+          "empty_or_silent": false
+        },
+        "cillian_16": {
+          "voice": "Cillian",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 0.867,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.4813,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "cillian_17": {
+          "voice": "Cillian",
+          "plain_text": "All sorted, yeah.",
+          "hyp_parakeet": "All sorted, y",
+          "hyp_whisper": "all sorted yeah",
+          "audio_s": 1.2,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6654,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.3333,
+          "empty_or_silent": false
+        },
+        "wyatt_15": {
+          "voice": "Wyatt",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.467,
+          "eos_runaway": true,
+          "stored_eos_runaway": true,
+          "babble_dual_asr": false,
+          "babble_with_audio": true,
+          "sim_independent": 0.4387,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "wyatt_16": {
+          "voice": "Wyatt",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 1.2,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5449,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "wyatt_17": {
+          "voice": "Wyatt",
+          "plain_text": "Sounds fair.",
+          "hyp_parakeet": "Sounds fair",
+          "hyp_whisper": "Sounds fair.",
+          "audio_s": 1.2,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6857,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "rupert_15": {
+          "voice": "Rupert",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.267,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.557,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "rupert_16": {
+          "voice": "Rupert",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 1.067,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5355,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "rupert_17": {
+          "voice": "Rupert",
+          "plain_text": "Understood, sir.",
+          "hyp_parakeet": "Understood, sir.",
+          "hyp_whisper": "Understood, sir.",
+          "audio_s": 1.067,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5661,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        }
+      }
+    },
+    "v15_steer_s2": {
+      "run_id": "v15_steer_s2",
+      "results_path": "data\\voice_lab\\eval_v1_runs\\v15_steer_s2\\results.json",
+      "n_total": 120,
+      "n_ok": 120,
+      "overall_passed": false,
+      "sections": {
+        "whisper_fire": false,
+        "short_ack": true,
+        "eval_v1_integrity": true,
+        "edge_perf": true
+      },
+      "gates": {
+        "whisper_fire": {
+          "passed": false,
+          "value": "2/5",
+          "fired_voices": 2,
+          "total_voices": 5,
+          "threshold": ">= 4/5 voices",
+          "by_voice": {
+            "Savannah": false,
+            "Imogen": true,
+            "Cillian": false,
+            "Wyatt": false,
+            "Rupert": true
+          }
+        },
+        "short_ack_eos_runaway": {
+          "passed": true,
+          "value": "2/18",
+          "count": 2,
+          "total": 18,
+          "threshold": "<= 2/18",
+          "flagged_by_id": {
+            "savannah_17": {
+              "voice": "Savannah",
+              "plain_text": "Got it, thanks.",
+              "hyp_parakeet": "Got it. Thanks",
+              "hyp_whisper": "Got it. Thanks.",
+              "audio_s": 1.2,
+              "eos_runaway": true,
+              "stored_eos_runaway": true,
+              "babble_dual_asr": false,
+              "babble_with_audio": true,
+              "sim_independent": 0.5741,
+              "wer_whisper": 0.0,
+              "wer_parakeet": 0.0,
+              "empty_or_silent": false
+            },
+            "wyatt_15": {
+              "voice": "Wyatt",
+              "plain_text": "Okay, stop.",
+              "hyp_parakeet": "Okay, stop.",
+              "hyp_whisper": "Okay, stop.",
+              "audio_s": 1.467,
+              "eos_runaway": true,
+              "stored_eos_runaway": true,
+              "babble_dual_asr": false,
+              "babble_with_audio": true,
+              "sim_independent": 0.5569,
+              "wer_whisper": 0.0,
+              "wer_parakeet": 0.0,
+              "empty_or_silent": false
+            }
+          }
+        },
+        "short_ack_wespk": {
+          "passed": true,
+          "value": 0.5837,
+          "threshold": ">= 0.55"
+        },
+        "short_ack_wer_whisper": {
+          "passed": true,
+          "value": 0.0,
+          "threshold": "<= 0.05"
+        },
+        "integrity_empty_or_silent": {
+          "passed": true,
+          "value": 0,
+          "threshold": "== 0",
+          "flagged_by_id": {}
+        },
+        "integrity_tag_read_aloud": {
+          "passed": true,
+          "value": 0,
+          "threshold": "== 0",
+          "flagged_by_id": {}
+        },
+        "integrity_literal_retained": {
+          "passed": true,
+          "value": "18/18",
+          "threshold": "== 18/18",
+          "failed_by_id": {}
+        },
+        "integrity_dual_micro_wer": {
+          "passed": true,
+          "value": {
+            "wer_parakeet": 0.0398,
+            "wer_whisper": 0.0315
+          },
+          "threshold": "both <= 0.040"
+        },
+        "edge_peak_rss_mib": {
+          "passed": true,
+          "value": 832.7,
+          "summary_peak_rss_mib": 823.4,
+          "monitor_peak_rss_mb": 832.7,
+          "threshold": "<= 900.0"
+        },
+        "edge_vram": {
+          "passed": true,
+          "value": {
+            "peak_dedicated_mib": 357.4,
+            "shared_vram_spill": false
+          },
+          "threshold": "peak_dedicated_mib < 500.0 and shared_vram_spill == False"
+        },
+        "edge_rtf_p50": {
+          "passed": true,
+          "value": 0.24,
+          "threshold": "<= 0.30"
+        },
+        "edge_ttfa_raw_p50_ms": {
+          "passed": true,
+          "value": 134.65,
+          "threshold": "<= 160.0"
+        }
+      },
+      "diagnostics": {
+        "whisper_fire_acoustic": {
+          "passed": false,
+          "value": "3/5",
+          "fired_voices": 3,
+          "total_voices": 5,
+          "threshold": ">= 4/5 voices ((tilt <= -4.0 and dTilt <= -12.0) or dLUFS <= -8.0 or (dLUFS <= -6.0 and tilt <= 0.0)) with wer_whisper <= 0.12",
+          "by_voice": {
+            "Savannah": false,
+            "Imogen": true,
+            "Cillian": true,
+            "Wyatt": false,
+            "Rupert": true
+          }
+        }
+      },
+      "voice_neutral_lufs": {
+        "Cillian": {
+          "voice_id": "Cillian_en-Irish_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -24.145,
+          "mean_spectral_tilt_db": 15.186,
+          "by_prompt_id": {
+            "cillian_01": -24.89,
+            "cillian_02": -24.57,
+            "cillian_03": -25.19,
+            "cillian_04": -21.93
+          }
+        },
+        "Imogen": {
+          "voice_id": "Imogen_en-British_F_1",
+          "n_neutral": 4,
+          "mean_lufs": -22.448,
+          "mean_spectral_tilt_db": 9.892,
+          "by_prompt_id": {
+            "imogen_01": -21.44,
+            "imogen_02": -20.53,
+            "imogen_03": -23.06,
+            "imogen_04": -24.76
+          }
+        },
+        "Jett": {
+          "voice_id": "Jett_en-energetic_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -19.783,
+          "mean_spectral_tilt_db": 6.565,
+          "by_prompt_id": {
+            "jett_01": -20.94,
+            "jett_02": -19.79,
+            "jett_03": -18.01,
+            "jett_04": -20.39
+          }
+        },
+        "Rupert": {
+          "voice_id": "Rupert_en-British_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -26.962,
+          "mean_spectral_tilt_db": 14.595,
+          "by_prompt_id": {
+            "rupert_01": -26.56,
+            "rupert_02": -27.54,
+            "rupert_03": -26.43,
+            "rupert_04": -27.32
+          }
+        },
+        "Savannah": {
+          "voice_id": "Savannah_en-American_F_1",
+          "n_neutral": 4,
+          "mean_lufs": -33.758,
+          "mean_spectral_tilt_db": 9.671,
+          "by_prompt_id": {
+            "savannah_01": -34.49,
+            "savannah_02": -36.91,
+            "savannah_03": -31.91,
+            "savannah_04": -31.72
+          }
+        },
+        "Wyatt": {
+          "voice_id": "Wyatt_en-American_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -18.16,
+          "mean_spectral_tilt_db": 13.101,
+          "by_prompt_id": {
+            "wyatt_01": -18.37,
+            "wyatt_02": -18.23,
+            "wyatt_03": -18.02,
+            "wyatt_04": -18.02
+          }
+        }
+      },
+      "whisper_by_id": {
+        "savannah_07": {
+          "voice": "Savannah",
+          "voice_id": "Savannah_en-American_F_1",
+          "lufs": -37.18,
+          "voice_neutral_lufs_mean": -33.758,
+          "delta_lufs_vs_voice_neutral": -3.422,
+          "spectral_tilt_db": -4.352,
+          "voice_neutral_tilt_mean": 9.671,
+          "delta_tilt_vs_voice_neutral": -14.023,
+          "wer_whisper": 0.1818,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.1904,
+          "empty_or_silent": false,
+          "fired": false,
+          "reason": "wer_whisper=0.1818>0.12",
+          "fired_acoustic": false,
+          "reason_acoustic": "wer_whisper=0.1818>0.12"
+        },
+        "imogen_07": {
+          "voice": "Imogen",
+          "voice_id": "Imogen_en-British_F_1",
+          "lufs": -32.13,
+          "voice_neutral_lufs_mean": -22.448,
+          "delta_lufs_vs_voice_neutral": -9.682,
+          "spectral_tilt_db": -6.454,
+          "voice_neutral_tilt_mean": 9.892,
+          "delta_tilt_vs_voice_neutral": -16.346,
+          "wer_whisper": 0.1,
+          "wer_parakeet": 0.1,
+          "sim_independent": 0.2399,
+          "empty_or_silent": false,
+          "fired": true,
+          "reason": "delta_lufs<=-8.0",
+          "fired_acoustic": true,
+          "reason_acoustic": "delta_lufs<=-8.0"
+        },
+        "cillian_08": {
+          "voice": "Cillian",
+          "voice_id": "Cillian_en-Irish_M_1",
+          "lufs": -26.21,
+          "voice_neutral_lufs_mean": -24.145,
+          "delta_lufs_vs_voice_neutral": -2.065,
+          "spectral_tilt_db": -9.308,
+          "voice_neutral_tilt_mean": 15.186,
+          "delta_tilt_vs_voice_neutral": -24.494,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.2028,
+          "empty_or_silent": false,
+          "fired": false,
+          "reason": "acoustic_threshold_not_met",
+          "fired_acoustic": true,
+          "reason_acoustic": "tilt<=-4.0_and_delta_tilt<=-12.0"
+        },
+        "wyatt_07": {
+          "voice": "Wyatt",
+          "voice_id": "Wyatt_en-American_M_1",
+          "lufs": -19.42,
+          "voice_neutral_lufs_mean": -18.16,
+          "delta_lufs_vs_voice_neutral": -1.26,
+          "spectral_tilt_db": -2.044,
+          "voice_neutral_tilt_mean": 13.101,
+          "delta_tilt_vs_voice_neutral": -15.145,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.5613,
+          "empty_or_silent": false,
+          "fired": false,
+          "reason": "acoustic_threshold_not_met",
+          "fired_acoustic": false,
+          "reason_acoustic": "acoustic_threshold_not_met"
+        },
+        "rupert_08": {
+          "voice": "Rupert",
+          "voice_id": "Rupert_en-British_M_1",
+          "lufs": -37.58,
+          "voice_neutral_lufs_mean": -26.962,
+          "delta_lufs_vs_voice_neutral": -10.618,
+          "spectral_tilt_db": -7.908,
+          "voice_neutral_tilt_mean": 14.595,
+          "delta_tilt_vs_voice_neutral": -22.503,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.2566,
+          "empty_or_silent": false,
+          "fired": true,
+          "reason": "delta_lufs<=-8.0",
+          "fired_acoustic": true,
+          "reason_acoustic": "delta_lufs<=-8.0"
+        }
+      },
+      "missing_canonical_whisper": {},
+      "short_ack_by_id": {
+        "savannah_15": {
+          "voice": "Savannah",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 0.933,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6287,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "savannah_16": {
+          "voice": "Savannah",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 0.8,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.596,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.3333,
+          "empty_or_silent": false
+        },
+        "savannah_17": {
+          "voice": "Savannah",
+          "plain_text": "Got it, thanks.",
+          "hyp_parakeet": "Got it. Thanks",
+          "hyp_whisper": "Got it. Thanks.",
+          "audio_s": 1.2,
+          "eos_runaway": true,
+          "stored_eos_runaway": true,
+          "babble_dual_asr": false,
+          "babble_with_audio": true,
+          "sim_independent": 0.5741,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "imogen_15": {
+          "voice": "Imogen",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.067,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6026,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "imogen_16": {
+          "voice": "Imogen",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 1.067,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.3813,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "imogen_17": {
+          "voice": "Imogen",
+          "plain_text": "One moment, please.",
+          "hyp_parakeet": "One moment please.",
+          "hyp_whisper": "One moment, please.",
+          "audio_s": 1.4,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.7591,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "jett_15": {
+          "voice": "Jett",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, st",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.2,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5487,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.5,
+          "empty_or_silent": false
+        },
+        "jett_16": {
+          "voice": "Jett",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 1.0,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.4789,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "jett_17": {
+          "voice": "Jett",
+          "plain_text": "On it now.",
+          "hyp_parakeet": "On it now.",
+          "hyp_whisper": "On it now.",
+          "audio_s": 0.933,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5747,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "cillian_15": {
+          "voice": "Cillian",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 0.867,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5744,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "cillian_16": {
+          "voice": "Cillian",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 1.0,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5959,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "cillian_17": {
+          "voice": "Cillian",
+          "plain_text": "All sorted, yeah.",
+          "hyp_parakeet": "All sorted ye.",
+          "hyp_whisper": "All sorted, yeah.",
+          "audio_s": 1.133,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6879,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.3333,
+          "empty_or_silent": false
+        },
+        "wyatt_15": {
+          "voice": "Wyatt",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.467,
+          "eos_runaway": true,
+          "stored_eos_runaway": true,
+          "babble_dual_asr": false,
+          "babble_with_audio": true,
+          "sim_independent": 0.5569,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "wyatt_16": {
+          "voice": "Wyatt",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 1.267,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.4926,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "wyatt_17": {
+          "voice": "Wyatt",
+          "plain_text": "Sounds fair.",
+          "hyp_parakeet": "Sounds fair.",
+          "hyp_whisper": "Sounds fair.",
+          "audio_s": 1.133,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6155,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "rupert_15": {
+          "voice": "Rupert",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.267,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6366,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "rupert_16": {
+          "voice": "Rupert",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 0.8,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5484,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.3333,
+          "empty_or_silent": false
+        },
+        "rupert_17": {
+          "voice": "Rupert",
+          "plain_text": "Understood, sir.",
+          "hyp_parakeet": "Understood, sir.",
+          "hyp_whisper": "Understood, sir.",
+          "audio_s": 1.067,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6552,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        }
+      }
+    },
+    "v15_steer_s3": {
+      "run_id": "v15_steer_s3",
+      "results_path": "data\\voice_lab\\eval_v1_runs\\v15_steer_s3\\results.json",
+      "n_total": 120,
+      "n_ok": 120,
+      "overall_passed": false,
+      "sections": {
+        "whisper_fire": false,
+        "short_ack": false,
+        "eval_v1_integrity": true,
+        "edge_perf": false
+      },
+      "gates": {
+        "whisper_fire": {
+          "passed": false,
+          "value": "3/5",
+          "fired_voices": 3,
+          "total_voices": 5,
+          "threshold": ">= 4/5 voices",
+          "by_voice": {
+            "Savannah": true,
+            "Imogen": true,
+            "Cillian": false,
+            "Wyatt": false,
+            "Rupert": true
+          }
+        },
+        "short_ack_eos_runaway": {
+          "passed": false,
+          "value": "3/18",
+          "count": 3,
+          "total": 18,
+          "threshold": "<= 2/18",
+          "flagged_by_id": {
+            "jett_15": {
+              "voice": "Jett",
+              "plain_text": "Okay, stop.",
+              "hyp_parakeet": "Okay, stop.",
+              "hyp_whisper": "Okay, stop.",
+              "audio_s": 1.267,
+              "eos_runaway": true,
+              "stored_eos_runaway": true,
+              "babble_dual_asr": false,
+              "babble_with_audio": true,
+              "sim_independent": 0.4676,
+              "wer_whisper": 0.0,
+              "wer_parakeet": 0.0,
+              "empty_or_silent": false
+            },
+            "cillian_17": {
+              "voice": "Cillian",
+              "plain_text": "All sorted, yeah.",
+              "hyp_parakeet": "All sorted, yeah.",
+              "hyp_whisper": "All sorted, yeah.",
+              "audio_s": 1.4,
+              "eos_runaway": true,
+              "stored_eos_runaway": true,
+              "babble_dual_asr": false,
+              "babble_with_audio": true,
+              "sim_independent": 0.6203,
+              "wer_whisper": 0.0,
+              "wer_parakeet": 0.0,
+              "empty_or_silent": false
+            },
+            "wyatt_15": {
+              "voice": "Wyatt",
+              "plain_text": "Okay, stop.",
+              "hyp_parakeet": "Okay, stop",
+              "hyp_whisper": "Okay, stop.",
+              "audio_s": 1.6,
+              "eos_runaway": true,
+              "stored_eos_runaway": true,
+              "babble_dual_asr": false,
+              "babble_with_audio": true,
+              "sim_independent": 0.5955,
+              "wer_whisper": 0.0,
+              "wer_parakeet": 0.0,
+              "empty_or_silent": false
+            }
+          }
+        },
+        "short_ack_wespk": {
+          "passed": true,
+          "value": 0.5618,
+          "threshold": ">= 0.55"
+        },
+        "short_ack_wer_whisper": {
+          "passed": true,
+          "value": 0.0,
+          "threshold": "<= 0.05"
+        },
+        "integrity_empty_or_silent": {
+          "passed": true,
+          "value": 0,
+          "threshold": "== 0",
+          "flagged_by_id": {}
+        },
+        "integrity_tag_read_aloud": {
+          "passed": true,
+          "value": 0,
+          "threshold": "== 0",
+          "flagged_by_id": {}
+        },
+        "integrity_literal_retained": {
+          "passed": true,
+          "value": "18/18",
+          "threshold": "== 18/18",
+          "failed_by_id": {}
+        },
+        "integrity_dual_micro_wer": {
+          "passed": true,
+          "value": {
+            "wer_parakeet": 0.0315,
+            "wer_whisper": 0.0315
+          },
+          "threshold": "both <= 0.040"
+        },
+        "edge_peak_rss_mib": {
+          "passed": true,
+          "value": 863.8,
+          "summary_peak_rss_mib": 854.5,
+          "monitor_peak_rss_mb": 863.8,
+          "threshold": "<= 900.0"
+        },
+        "edge_vram": {
+          "passed": false,
+          "value": {
+            "peak_dedicated_mib": 582.1,
+            "shared_vram_spill": false
+          },
+          "threshold": "peak_dedicated_mib < 500.0 and shared_vram_spill == False"
+        },
+        "edge_rtf_p50": {
+          "passed": true,
+          "value": 0.22,
+          "threshold": "<= 0.30"
+        },
+        "edge_ttfa_raw_p50_ms": {
+          "passed": true,
+          "value": 128.25,
+          "threshold": "<= 160.0"
+        }
+      },
+      "diagnostics": {
+        "whisper_fire_acoustic": {
+          "passed": true,
+          "value": "5/5",
+          "fired_voices": 5,
+          "total_voices": 5,
+          "threshold": ">= 4/5 voices ((tilt <= -4.0 and dTilt <= -12.0) or dLUFS <= -8.0 or (dLUFS <= -6.0 and tilt <= 0.0)) with wer_whisper <= 0.12",
+          "by_voice": {
+            "Savannah": true,
+            "Imogen": true,
+            "Cillian": true,
+            "Wyatt": true,
+            "Rupert": true
+          }
+        }
+      },
+      "voice_neutral_lufs": {
+        "Cillian": {
+          "voice_id": "Cillian_en-Irish_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -25.275,
+          "mean_spectral_tilt_db": 16.265,
+          "by_prompt_id": {
+            "cillian_01": -23.62,
+            "cillian_02": -28.53,
+            "cillian_03": -23.33,
+            "cillian_04": -25.62
+          }
+        },
+        "Imogen": {
+          "voice_id": "Imogen_en-British_F_1",
+          "n_neutral": 4,
+          "mean_lufs": -21.578,
+          "mean_spectral_tilt_db": 9.479,
+          "by_prompt_id": {
+            "imogen_01": -22.59,
+            "imogen_02": -19.77,
+            "imogen_03": -21.77,
+            "imogen_04": -22.18
+          }
+        },
+        "Jett": {
+          "voice_id": "Jett_en-energetic_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -19.755,
+          "mean_spectral_tilt_db": 7.143,
+          "by_prompt_id": {
+            "jett_01": -19.2,
+            "jett_02": -20.74,
+            "jett_03": -19.48,
+            "jett_04": -19.6
+          }
+        },
+        "Rupert": {
+          "voice_id": "Rupert_en-British_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -26.803,
+          "mean_spectral_tilt_db": 14.904,
+          "by_prompt_id": {
+            "rupert_01": -25.23,
+            "rupert_02": -26.51,
+            "rupert_03": -27.38,
+            "rupert_04": -28.09
+          }
+        },
+        "Savannah": {
+          "voice_id": "Savannah_en-American_F_1",
+          "n_neutral": 4,
+          "mean_lufs": -31.465,
+          "mean_spectral_tilt_db": 8.255,
+          "by_prompt_id": {
+            "savannah_01": -34.02,
+            "savannah_02": -30.43,
+            "savannah_03": -32.17,
+            "savannah_04": -29.24
+          }
+        },
+        "Wyatt": {
+          "voice_id": "Wyatt_en-American_M_1",
+          "n_neutral": 4,
+          "mean_lufs": -18.42,
+          "mean_spectral_tilt_db": 11.918,
+          "by_prompt_id": {
+            "wyatt_01": -18.45,
+            "wyatt_02": -17.36,
+            "wyatt_03": -18.65,
+            "wyatt_04": -19.22
+          }
+        }
+      },
+      "whisper_by_id": {
+        "savannah_07": {
+          "voice": "Savannah",
+          "voice_id": "Savannah_en-American_F_1",
+          "lufs": -44.65,
+          "voice_neutral_lufs_mean": -31.465,
+          "delta_lufs_vs_voice_neutral": -13.185,
+          "spectral_tilt_db": 0.208,
+          "voice_neutral_tilt_mean": 8.255,
+          "delta_tilt_vs_voice_neutral": -8.047,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.313,
+          "empty_or_silent": false,
+          "fired": true,
+          "reason": "delta_lufs<=-8.0",
+          "fired_acoustic": true,
+          "reason_acoustic": "delta_lufs<=-8.0"
+        },
+        "imogen_07": {
+          "voice": "Imogen",
+          "voice_id": "Imogen_en-British_F_1",
+          "lufs": -27.72,
+          "voice_neutral_lufs_mean": -21.578,
+          "delta_lufs_vs_voice_neutral": -6.142,
+          "spectral_tilt_db": -5.08,
+          "voice_neutral_tilt_mean": 9.479,
+          "delta_tilt_vs_voice_neutral": -14.559,
+          "wer_whisper": 0.1,
+          "wer_parakeet": 0.1,
+          "sim_independent": 0.259,
+          "empty_or_silent": false,
+          "fired": true,
+          "reason": "delta_lufs<=-6.0_and_tilt<=0.0",
+          "fired_acoustic": true,
+          "reason_acoustic": "delta_lufs<=-6.0_and_tilt<=0.0"
+        },
+        "cillian_08": {
+          "voice": "Cillian",
+          "voice_id": "Cillian_en-Irish_M_1",
+          "lufs": -23.49,
+          "voice_neutral_lufs_mean": -25.275,
+          "delta_lufs_vs_voice_neutral": 1.785,
+          "spectral_tilt_db": -7.874,
+          "voice_neutral_tilt_mean": 16.265,
+          "delta_tilt_vs_voice_neutral": -24.139,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.2575,
+          "empty_or_silent": false,
+          "fired": false,
+          "reason": "acoustic_threshold_not_met",
+          "fired_acoustic": true,
+          "reason_acoustic": "tilt<=-4.0_and_delta_tilt<=-12.0"
+        },
+        "wyatt_07": {
+          "voice": "Wyatt",
+          "voice_id": "Wyatt_en-American_M_1",
+          "lufs": -18.5,
+          "voice_neutral_lufs_mean": -18.42,
+          "delta_lufs_vs_voice_neutral": -0.08,
+          "spectral_tilt_db": -7.37,
+          "voice_neutral_tilt_mean": 11.918,
+          "delta_tilt_vs_voice_neutral": -19.288,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.4537,
+          "empty_or_silent": false,
+          "fired": false,
+          "reason": "acoustic_threshold_not_met",
+          "fired_acoustic": true,
+          "reason_acoustic": "tilt<=-4.0_and_delta_tilt<=-12.0"
+        },
+        "rupert_08": {
+          "voice": "Rupert",
+          "voice_id": "Rupert_en-British_M_1",
+          "lufs": -45.27,
+          "voice_neutral_lufs_mean": -26.803,
+          "delta_lufs_vs_voice_neutral": -18.467,
+          "spectral_tilt_db": -5.626,
+          "voice_neutral_tilt_mean": 14.904,
+          "delta_tilt_vs_voice_neutral": -20.53,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "sim_independent": 0.3805,
+          "empty_or_silent": false,
+          "fired": true,
+          "reason": "delta_lufs<=-8.0",
+          "fired_acoustic": true,
+          "reason_acoustic": "delta_lufs<=-8.0"
+        }
+      },
+      "missing_canonical_whisper": {},
+      "short_ack_by_id": {
+        "savannah_15": {
+          "voice": "Savannah",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 0.933,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5724,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "savannah_16": {
+          "voice": "Savannah",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 0.8,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5906,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.3333,
+          "empty_or_silent": false
+        },
+        "savannah_17": {
+          "voice": "Savannah",
+          "plain_text": "Got it, thanks.",
+          "hyp_parakeet": "Got it. Thanks.",
+          "hyp_whisper": "Got it. Thanks.",
+          "audio_s": 1.0,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5715,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "imogen_15": {
+          "voice": "Imogen",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.133,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6066,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "imogen_16": {
+          "voice": "Imogen",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 1.0,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.4036,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "imogen_17": {
+          "voice": "Imogen",
+          "plain_text": "One moment, please.",
+          "hyp_parakeet": "One moment please.",
+          "hyp_whisper": "One moment please.",
+          "audio_s": 1.467,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.7287,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "jett_15": {
+          "voice": "Jett",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.267,
+          "eos_runaway": true,
+          "stored_eos_runaway": true,
+          "babble_dual_asr": false,
+          "babble_with_audio": true,
+          "sim_independent": 0.4676,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "jett_16": {
+          "voice": "Jett",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 1.133,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.4872,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "jett_17": {
+          "voice": "Jett",
+          "plain_text": "On it now.",
+          "hyp_parakeet": "On it now.",
+          "hyp_whisper": "On it now.",
+          "audio_s": 0.933,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5519,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "cillian_15": {
+          "voice": "Cillian",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop.",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 0.933,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5189,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "cillian_16": {
+          "voice": "Cillian",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 0.867,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5169,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "cillian_17": {
+          "voice": "Cillian",
+          "plain_text": "All sorted, yeah.",
+          "hyp_parakeet": "All sorted, yeah.",
+          "hyp_whisper": "All sorted, yeah.",
+          "audio_s": 1.4,
+          "eos_runaway": true,
+          "stored_eos_runaway": true,
+          "babble_dual_asr": false,
+          "babble_with_audio": true,
+          "sim_independent": 0.6203,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "wyatt_15": {
+          "voice": "Wyatt",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, stop",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.6,
+          "eos_runaway": true,
+          "stored_eos_runaway": true,
+          "babble_dual_asr": false,
+          "babble_with_audio": true,
+          "sim_independent": 0.5955,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "wyatt_16": {
+          "voice": "Wyatt",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 1.267,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5141,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "wyatt_17": {
+          "voice": "Wyatt",
+          "plain_text": "Sounds fair.",
+          "hyp_parakeet": "Sounds fair",
+          "hyp_whisper": "Sounds fair.",
+          "audio_s": 1.2,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6146,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "rupert_15": {
+          "voice": "Rupert",
+          "plain_text": "Okay, stop.",
+          "hyp_parakeet": "Okay, st",
+          "hyp_whisper": "Okay, stop.",
+          "audio_s": 1.2,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.6405,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.5,
+          "empty_or_silent": false
+        },
+        "rupert_16": {
+          "voice": "Rupert",
+          "plain_text": "Let me speak.",
+          "hyp_parakeet": "Let me speak.",
+          "hyp_whisper": "Let me speak.",
+          "audio_s": 0.867,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.5179,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        },
+        "rupert_17": {
+          "voice": "Rupert",
+          "plain_text": "Understood, sir.",
+          "hyp_parakeet": "Understood, sir.",
+          "hyp_whisper": "Understood, sir.",
+          "audio_s": 1.067,
+          "eos_runaway": false,
+          "stored_eos_runaway": false,
+          "babble_dual_asr": false,
+          "babble_with_audio": false,
+          "sim_independent": 0.594,
+          "wer_whisper": 0.0,
+          "wer_parakeet": 0.0,
+          "empty_or_silent": false
+        }
+      }
+    }
+  },
+  "gate_a": {
+    "candidate_engine": "v15_mix",
+    "baseline_engine": "stock",
+    "overall_passed": false,
+    "gates": {
+      "real_human_20_wespk": {
+        "passed": false,
+        "value": 0.6143,
+        "stock": 0.6768,
+        "threshold": ">= 0.667"
+      },
+      "seed_tts_en_wer": {
+        "passed": true,
+        "value": 0.0164,
+        "stock": 0.0178,
+        "threshold": "<= stock"
+      },
+      "seed_tts_en_wespk": {
+        "passed": true,
+        "value": 0.6902,
+        "stock": 0.6871,
+        "delta_vs_stock": 0.0031,
+        "threshold": ">= stock - 0.01"
+      },
+      "emergent_tts_audiobox_ce": {
+        "passed": true,
+        "value": 6.2849,
+        "stock": 6.1981,
+        "delta_vs_stock": 0.0868,
+        "threshold": "non-null and >= stock"
+      },
+      "emergent_tts_audiobox_pq": {
+        "passed": true,
+        "value": 7.9384,
+        "stock": 7.8418,
+        "delta_vs_stock": 0.0966,
+        "threshold": "non-null and >= stock - 0.05"
+      }
+    }
+  },
+  "wave1": null
+}

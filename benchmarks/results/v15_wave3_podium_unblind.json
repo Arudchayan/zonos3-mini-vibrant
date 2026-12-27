@@ -1,0 +1,1192 @@
+{
+  "schema": "voiceai.blind_podium_unblind/1",
+  "title": "ZONOS3-Mini V1.5 Wave 3 Podium Blind Deck (24 cards)",
+  "seed": 20261227,
+  "bank_version": "585171d74f4189cb806a357f785df6ef4a4796183751cde089f0b43763c600e3",
+  "runs": [
+    "v1_base_stock_p3",
+    "v15_steer_s1",
+    "v1_teacher_61b_ceiling"
+  ],
+  "n_groups": 24,
+  "n_answered": 24,
+  "n_unanswered": 0,
+  "mean_rank": {
+    "v1_base_stock_p3": 2.3333,
+    "v15_steer_s1": 1.5417,
+    "v1_teacher_61b_ceiling": 1.4583
+  },
+  "engines": {
+    "v1_base_stock_p3": {
+      "mean_rank": 2.3333,
+      "n_ranked": 24,
+      "rank_counts": {
+        "1": 5,
+        "2": 6,
+        "3": 13
+      },
+      "solo_wins": 0,
+      "co_wins": 2,
+      "all_ties": 6
+    },
+    "v15_steer_s1": {
+      "mean_rank": 1.5417,
+      "n_ranked": 24,
+      "rank_counts": {
+        "1": 14,
+        "2": 7,
+        "3": 3
+      },
+      "solo_wins": 5,
+      "co_wins": 6,
+      "all_ties": 6
+    },
+    "v1_teacher_61b_ceiling": {
+      "mean_rank": 1.4583,
+      "n_ranked": 24,
+      "rank_counts": {
+        "1": 14,
+        "2": 9,
+        "3": 1
+      },
+      "solo_wins": 6,
+      "co_wins": 6,
+      "all_ties": 6
+    }
+  },
+  "pairwise": {
+    "v1_base_stock_p3_vs_v15_steer_s1": {
+      "engine_a": "v1_base_stock_p3",
+      "engine_b": "v15_steer_s1",
+      "wins_a": 2,
+      "wins_b": 13,
+      "ties": 9,
+      "n_total": 24,
+      "n_decisive": 15,
+      "win_rate_a_decisive": 0.1333,
+      "binom_p": 0.007385
+    },
+    "v1_base_stock_p3_vs_v1_teacher_61b_ceiling": {
+      "engine_a": "v1_base_stock_p3",
+      "engine_b": "v1_teacher_61b_ceiling",
+      "wins_a": 1,
+      "wins_b": 15,
+      "ties": 8,
+      "n_total": 24,
+      "n_decisive": 16,
+      "win_rate_a_decisive": 0.0625,
+      "binom_p": 0.000519
+    },
+    "v15_steer_s1_vs_v1_teacher_61b_ceiling": {
+      "engine_a": "v15_steer_s1",
+      "engine_b": "v1_teacher_61b_ceiling",
+      "wins_a": 6,
+      "wins_b": 7,
+      "ties": 11,
+      "n_total": 24,
+      "n_decisive": 13,
+      "win_rate_a_decisive": 0.4615,
+      "binom_p": 1.0
+    }
+  },
+  "by_bucket": {
+    "adversarial": {
+      "n_groups": 3,
+      "n_answered": 3,
+      "mean_rank": {
+        "v1_base_stock_p3": 1.6667,
+        "v15_steer_s1": 2.3333,
+        "v1_teacher_61b_ceiling": 1.3333
+      },
+      "engines": {
+        "v1_base_stock_p3": {
+          "mean_rank": 1.6667,
+          "n_ranked": 3,
+          "rank_counts": {
+            "1": 1,
+            "2": 2
+          },
+          "solo_wins": 0,
+          "co_wins": 1,
+          "all_ties": 1
+        },
+        "v15_steer_s1": {
+          "mean_rank": 2.3333,
+          "n_ranked": 3,
+          "rank_counts": {
+            "2": 2,
+            "3": 1
+          },
+          "solo_wins": 0,
+          "co_wins": 0,
+          "all_ties": 1
+        },
+        "v1_teacher_61b_ceiling": {
+          "mean_rank": 1.3333,
+          "n_ranked": 3,
+          "rank_counts": {
+            "1": 2,
+            "2": 1
+          },
+          "solo_wins": 1,
+          "co_wins": 1,
+          "all_ties": 1
+        }
+      },
+      "pairwise": {
+        "v1_base_stock_p3_vs_v15_steer_s1": {
+          "engine_a": "v1_base_stock_p3",
+          "engine_b": "v15_steer_s1",
+          "wins_a": 2,
+          "wins_b": 0,
+          "ties": 1,
+          "n_total": 3,
+          "n_decisive": 2,
+          "win_rate_a_decisive": 1.0,
+          "binom_p": 0.5
+        },
+        "v1_base_stock_p3_vs_v1_teacher_61b_ceiling": {
+          "engine_a": "v1_base_stock_p3",
+          "engine_b": "v1_teacher_61b_ceiling",
+          "wins_a": 0,
+          "wins_b": 1,
+          "ties": 2,
+          "n_total": 3,
+          "n_decisive": 1,
+          "win_rate_a_decisive": 0.0,
+          "binom_p": 1.0
+        },
+        "v15_steer_s1_vs_v1_teacher_61b_ceiling": {
+          "engine_a": "v15_steer_s1",
+          "engine_b": "v1_teacher_61b_ceiling",
+          "wins_a": 0,
+          "wins_b": 2,
+          "ties": 1,
+          "n_total": 3,
+          "n_decisive": 2,
+          "win_rate_a_decisive": 0.0,
+          "binom_p": 0.5
+        }
+      }
+    },
+    "expressive": {
+      "n_groups": 10,
+      "n_answered": 10,
+      "mean_rank": {
+        "v1_base_stock_p3": 3.0,
+        "v15_steer_s1": 1.7,
+        "v1_teacher_61b_ceiling": 1.4
+      },
+      "engines": {
+        "v1_base_stock_p3": {
+          "mean_rank": 3.0,
+          "n_ranked": 10,
+          "rank_counts": {
+            "3": 10
+          },
+          "solo_wins": 0,
+          "co_wins": 0,
+          "all_ties": 0
+        },
+        "v15_steer_s1": {
+          "mean_rank": 1.7,
+          "n_ranked": 10,
+          "rank_counts": {
+            "1": 5,
+            "2": 3,
+            "3": 2
+          },
+          "solo_wins": 3,
+          "co_wins": 2,
+          "all_ties": 0
+        },
+        "v1_teacher_61b_ceiling": {
+          "mean_rank": 1.4,
+          "n_ranked": 10,
+          "rank_counts": {
+            "1": 6,
+            "2": 4
+          },
+          "solo_wins": 5,
+          "co_wins": 2,
+          "all_ties": 0
+        }
+      },
+      "pairwise": {
+        "v1_base_stock_p3_vs_v15_steer_s1": {
+          "engine_a": "v1_base_stock_p3",
+          "engine_b": "v15_steer_s1",
+          "wins_a": 0,
+          "wins_b": 8,
+          "ties": 2,
+          "n_total": 10,
+          "n_decisive": 8,
+          "win_rate_a_decisive": 0.0,
+          "binom_p": 0.007812
+        },
+        "v1_base_stock_p3_vs_v1_teacher_61b_ceiling": {
+          "engine_a": "v1_base_stock_p3",
+          "engine_b": "v1_teacher_61b_ceiling",
+          "wins_a": 0,
+          "wins_b": 10,
+          "ties": 0,
+          "n_total": 10,
+          "n_decisive": 10,
+          "win_rate_a_decisive": 0.0,
+          "binom_p": 0.001953
+        },
+        "v15_steer_s1_vs_v1_teacher_61b_ceiling": {
+          "engine_a": "v15_steer_s1",
+          "engine_b": "v1_teacher_61b_ceiling",
+          "wins_a": 3,
+          "wins_b": 5,
+          "ties": 2,
+          "n_total": 10,
+          "n_decisive": 8,
+          "win_rate_a_decisive": 0.375,
+          "binom_p": 0.726562
+        }
+      }
+    },
+    "literal_negative": {
+      "n_groups": 2,
+      "n_answered": 2,
+      "mean_rank": {
+        "v1_base_stock_p3": 2.0,
+        "v15_steer_s1": 1.5,
+        "v1_teacher_61b_ceiling": 1.5
+      },
+      "engines": {
+        "v1_base_stock_p3": {
+          "mean_rank": 2.0,
+          "n_ranked": 2,
+          "rank_counts": {
+            "2": 2
+          },
+          "solo_wins": 0,
+          "co_wins": 0,
+          "all_ties": 1
+        },
+        "v15_steer_s1": {
+          "mean_rank": 1.5,
+          "n_ranked": 2,
+          "rank_counts": {
+            "1": 1,
+            "2": 1
+          },
+          "solo_wins": 0,
+          "co_wins": 1,
+          "all_ties": 1
+        },
+        "v1_teacher_61b_ceiling": {
+          "mean_rank": 1.5,
+          "n_ranked": 2,
+          "rank_counts": {
+            "1": 1,
+            "2": 1
+          },
+          "solo_wins": 0,
+          "co_wins": 1,
+          "all_ties": 1
+        }
+      },
+      "pairwise": {
+        "v1_base_stock_p3_vs_v15_steer_s1": {
+          "engine_a": "v1_base_stock_p3",
+          "engine_b": "v15_steer_s1",
+          "wins_a": 0,
+          "wins_b": 1,
+          "ties": 1,
+          "n_total": 2,
+          "n_decisive": 1,
+          "win_rate_a_decisive": 0.0,
+          "binom_p": 1.0
+        },
+        "v1_base_stock_p3_vs_v1_teacher_61b_ceiling": {
+          "engine_a": "v1_base_stock_p3",
+          "engine_b": "v1_teacher_61b_ceiling",
+          "wins_a": 0,
+          "wins_b": 1,
+          "ties": 1,
+          "n_total": 2,
+          "n_decisive": 1,
+          "win_rate_a_decisive": 0.0,
+          "binom_p": 1.0
+        },
+        "v15_steer_s1_vs_v1_teacher_61b_ceiling": {
+          "engine_a": "v15_steer_s1",
+          "engine_b": "v1_teacher_61b_ceiling",
+          "wins_a": 0,
+          "wins_b": 0,
+          "ties": 2,
+          "n_total": 2,
+          "n_decisive": 0,
+          "win_rate_a_decisive": null,
+          "binom_p": null
+        }
+      }
+    },
+    "neutral": {
+      "n_groups": 4,
+      "n_answered": 4,
+      "mean_rank": {
+        "v1_base_stock_p3": 2.25,
+        "v15_steer_s1": 1.25,
+        "v1_teacher_61b_ceiling": 1.25
+      },
+      "engines": {
+        "v1_base_stock_p3": {
+          "mean_rank": 2.25,
+          "n_ranked": 4,
+          "rank_counts": {
+            "1": 1,
+            "2": 1,
+            "3": 2
+          },
+          "solo_wins": 0,
+          "co_wins": 0,
+          "all_ties": 2
+        },
+        "v15_steer_s1": {
+          "mean_rank": 1.25,
+          "n_ranked": 4,
+          "rank_counts": {
+            "1": 3,
+            "2": 1
+          },
+          "solo_wins": 0,
+          "co_wins": 2,
+          "all_ties": 2
+        },
+        "v1_teacher_61b_ceiling": {
+          "mean_rank": 1.25,
+          "n_ranked": 4,
+          "rank_counts": {
+            "1": 3,
+            "2": 1
+          },
+          "solo_wins": 0,
+          "co_wins": 2,
+          "all_ties": 2
+        }
+      },
+      "pairwise": {
+        "v1_base_stock_p3_vs_v15_steer_s1": {
+          "engine_a": "v1_base_stock_p3",
+          "engine_b": "v15_steer_s1",
+          "wins_a": 0,
+          "wins_b": 2,
+          "ties": 2,
+          "n_total": 4,
+          "n_decisive": 2,
+          "win_rate_a_decisive": 0.0,
+          "binom_p": 0.5
+        },
+        "v1_base_stock_p3_vs_v1_teacher_61b_ceiling": {
+          "engine_a": "v1_base_stock_p3",
+          "engine_b": "v1_teacher_61b_ceiling",
+          "wins_a": 0,
+          "wins_b": 2,
+          "ties": 2,
+          "n_total": 4,
+          "n_decisive": 2,
+          "win_rate_a_decisive": 0.0,
+          "binom_p": 0.5
+        },
+        "v15_steer_s1_vs_v1_teacher_61b_ceiling": {
+          "engine_a": "v15_steer_s1",
+          "engine_b": "v1_teacher_61b_ceiling",
+          "wins_a": 0,
+          "wins_b": 0,
+          "ties": 4,
+          "n_total": 4,
+          "n_decisive": 0,
+          "win_rate_a_decisive": null,
+          "binom_p": null
+        }
+      }
+    },
+    "short_ack": {
+      "n_groups": 5,
+      "n_answered": 5,
+      "mean_rank": {
+        "v1_base_stock_p3": 1.6,
+        "v15_steer_s1": 1.0,
+        "v1_teacher_61b_ceiling": 1.8
+      },
+      "engines": {
+        "v1_base_stock_p3": {
+          "mean_rank": 1.6,
+          "n_ranked": 5,
+          "rank_counts": {
+            "1": 3,
+            "2": 1,
+            "3": 1
+          },
+          "solo_wins": 0,
+          "co_wins": 1,
+          "all_ties": 2
+        },
+        "v15_steer_s1": {
+          "mean_rank": 1.0,
+          "n_ranked": 5,
+          "rank_counts": {
+            "1": 5
+          },
+          "solo_wins": 2,
+          "co_wins": 1,
+          "all_ties": 2
+        },
+        "v1_teacher_61b_ceiling": {
+          "mean_rank": 1.8,
+          "n_ranked": 5,
+          "rank_counts": {
+            "1": 2,
+            "2": 2,
+            "3": 1
+          },
+          "solo_wins": 0,
+          "co_wins": 0,
+          "all_ties": 2
+        }
+      },
+      "pairwise": {
+        "v1_base_stock_p3_vs_v15_steer_s1": {
+          "engine_a": "v1_base_stock_p3",
+          "engine_b": "v15_steer_s1",
+          "wins_a": 0,
+          "wins_b": 2,
+          "ties": 3,
+          "n_total": 5,
+          "n_decisive": 2,
+          "win_rate_a_decisive": 0.0,
+          "binom_p": 0.5
+        },
+        "v1_base_stock_p3_vs_v1_teacher_61b_ceiling": {
+          "engine_a": "v1_base_stock_p3",
+          "engine_b": "v1_teacher_61b_ceiling",
+          "wins_a": 1,
+          "wins_b": 1,
+          "ties": 3,
+          "n_total": 5,
+          "n_decisive": 2,
+          "win_rate_a_decisive": 0.5,
+          "binom_p": 1.0
+        },
+        "v15_steer_s1_vs_v1_teacher_61b_ceiling": {
+          "engine_a": "v15_steer_s1",
+          "engine_b": "v1_teacher_61b_ceiling",
+          "wins_a": 3,
+          "wins_b": 0,
+          "ties": 2,
+          "n_total": 5,
+          "n_decisive": 3,
+          "win_rate_a_decisive": 1.0,
+          "binom_p": 0.25
+        }
+      }
+    }
+  },
+  "cue_hit": {
+    "n_expressive_total": 10,
+    "n_expressive_rated": 0,
+    "counts": {
+      "yes": 0,
+      "partial": 0,
+      "no": 0,
+      "unrated": 10
+    },
+    "hit_rate_yes": null,
+    "hit_rate_yes_or_partial": null,
+    "by_top_engine": {
+      "v1_base_stock_p3": {
+        "yes": 0,
+        "partial": 0,
+        "no": 0,
+        "unrated": 0
+      },
+      "v15_steer_s1": {
+        "yes": 0,
+        "partial": 0,
+        "no": 0,
+        "unrated": 5
+      },
+      "v1_teacher_61b_ceiling": {
+        "yes": 0,
+        "partial": 0,
+        "no": 0,
+        "unrated": 7
+      }
+    },
+    "by_prompt_id": {
+      "savannah_07": {
+        "bucket": "expressive",
+        "cue_hit": null,
+        "top_engines": [
+          "v1_teacher_61b_ceiling"
+        ],
+        "all_tied": false,
+        "ranks_by_engine": {
+          "v15_steer_s1": 2.0,
+          "v1_base_stock_p3": 3.0,
+          "v1_teacher_61b_ceiling": 1.0
+        }
+      },
+      "imogen_07": {
+        "bucket": "expressive",
+        "cue_hit": null,
+        "top_engines": [
+          "v15_steer_s1",
+          "v1_teacher_61b_ceiling"
+        ],
+        "all_tied": false,
+        "ranks_by_engine": {
+          "v1_teacher_61b_ceiling": 1.0,
+          "v15_steer_s1": 1.0,
+          "v1_base_stock_p3": 3.0
+        }
+      },
+      "cillian_08": {
+        "bucket": "expressive",
+        "cue_hit": null,
+        "top_engines": [
+          "v15_steer_s1"
+        ],
+        "all_tied": false,
+        "ranks_by_engine": {
+          "v15_steer_s1": 1.0,
+          "v1_teacher_61b_ceiling": 2.0,
+          "v1_base_stock_p3": 3.0
+        }
+      },
+      "wyatt_07": {
+        "bucket": "expressive",
+        "cue_hit": null,
+        "top_engines": [
+          "v15_steer_s1"
+        ],
+        "all_tied": false,
+        "ranks_by_engine": {
+          "v1_base_stock_p3": 3.0,
+          "v1_teacher_61b_ceiling": 2.0,
+          "v15_steer_s1": 1.0
+        }
+      },
+      "rupert_08": {
+        "bucket": "expressive",
+        "cue_hit": null,
+        "top_engines": [
+          "v1_teacher_61b_ceiling"
+        ],
+        "all_tied": false,
+        "ranks_by_engine": {
+          "v1_teacher_61b_ceiling": 1.0,
+          "v1_base_stock_p3": 3.0,
+          "v15_steer_s1": 2.0
+        }
+      },
+      "savannah_06": {
+        "bucket": "expressive",
+        "cue_hit": null,
+        "top_engines": [
+          "v1_teacher_61b_ceiling"
+        ],
+        "all_tied": false,
+        "ranks_by_engine": {
+          "v15_steer_s1": 2.0,
+          "v1_base_stock_p3": 3.0,
+          "v1_teacher_61b_ceiling": 1.0
+        }
+      },
+      "imogen_08": {
+        "bucket": "expressive",
+        "cue_hit": null,
+        "top_engines": [
+          "v15_steer_s1"
+        ],
+        "all_tied": false,
+        "ranks_by_engine": {
+          "v1_base_stock_p3": 3.0,
+          "v15_steer_s1": 1.0,
+          "v1_teacher_61b_ceiling": 2.0
+        }
+      },
+      "wyatt_10": {
+        "bucket": "expressive",
+        "cue_hit": null,
+        "top_engines": [
+          "v1_teacher_61b_ceiling"
+        ],
+        "all_tied": false,
+        "ranks_by_engine": {
+          "v1_teacher_61b_ceiling": 2.0,
+          "v1_base_stock_p3": 3.0,
+          "v15_steer_s1": 3.0
+        }
+      },
+      "rupert_09": {
+        "bucket": "expressive",
+        "cue_hit": null,
+        "top_engines": [
+          "v15_steer_s1",
+          "v1_teacher_61b_ceiling"
+        ],
+        "all_tied": false,
+        "ranks_by_engine": {
+          "v1_base_stock_p3": 3.0,
+          "v15_steer_s1": 1.0,
+          "v1_teacher_61b_ceiling": 1.0
+        }
+      },
+      "cillian_09": {
+        "bucket": "expressive",
+        "cue_hit": null,
+        "top_engines": [
+          "v1_teacher_61b_ceiling"
+        ],
+        "all_tied": false,
+        "ranks_by_engine": {
+          "v1_teacher_61b_ceiling": 1.0,
+          "v15_steer_s1": 3.0,
+          "v1_base_stock_p3": 3.0
+        }
+      }
+    }
+  },
+  "by_prompt_id": {
+    "savannah_07": {
+      "group": 1,
+      "prompt_id": "savannah_07",
+      "bucket": "expressive",
+      "answered": true,
+      "ranks_by_engine": {
+        "v15_steer_s1": 2.0,
+        "v1_base_stock_p3": 3.0,
+        "v1_teacher_61b_ceiling": 1.0
+      },
+      "top_engines": [
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v15_steer_s1": [],
+        "v1_base_stock_p3": [],
+        "v1_teacher_61b_ceiling": []
+      }
+    },
+    "imogen_07": {
+      "group": 2,
+      "prompt_id": "imogen_07",
+      "bucket": "expressive",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_teacher_61b_ceiling": 1.0,
+        "v15_steer_s1": 1.0,
+        "v1_base_stock_p3": 3.0
+      },
+      "top_engines": [
+        "v15_steer_s1",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_teacher_61b_ceiling": [],
+        "v15_steer_s1": [],
+        "v1_base_stock_p3": []
+      }
+    },
+    "cillian_08": {
+      "group": 3,
+      "prompt_id": "cillian_08",
+      "bucket": "expressive",
+      "answered": true,
+      "ranks_by_engine": {
+        "v15_steer_s1": 1.0,
+        "v1_teacher_61b_ceiling": 2.0,
+        "v1_base_stock_p3": 3.0
+      },
+      "top_engines": [
+        "v15_steer_s1"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v15_steer_s1": [],
+        "v1_teacher_61b_ceiling": [],
+        "v1_base_stock_p3": []
+      }
+    },
+    "wyatt_07": {
+      "group": 4,
+      "prompt_id": "wyatt_07",
+      "bucket": "expressive",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_base_stock_p3": 3.0,
+        "v1_teacher_61b_ceiling": 2.0,
+        "v15_steer_s1": 1.0
+      },
+      "top_engines": [
+        "v15_steer_s1"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_base_stock_p3": [],
+        "v1_teacher_61b_ceiling": [],
+        "v15_steer_s1": []
+      }
+    },
+    "rupert_08": {
+      "group": 5,
+      "prompt_id": "rupert_08",
+      "bucket": "expressive",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_teacher_61b_ceiling": 1.0,
+        "v1_base_stock_p3": 3.0,
+        "v15_steer_s1": 2.0
+      },
+      "top_engines": [
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_teacher_61b_ceiling": [],
+        "v1_base_stock_p3": [],
+        "v15_steer_s1": []
+      }
+    },
+    "savannah_06": {
+      "group": 6,
+      "prompt_id": "savannah_06",
+      "bucket": "expressive",
+      "answered": true,
+      "ranks_by_engine": {
+        "v15_steer_s1": 2.0,
+        "v1_base_stock_p3": 3.0,
+        "v1_teacher_61b_ceiling": 1.0
+      },
+      "top_engines": [
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v15_steer_s1": [],
+        "v1_base_stock_p3": [],
+        "v1_teacher_61b_ceiling": []
+      }
+    },
+    "imogen_08": {
+      "group": 7,
+      "prompt_id": "imogen_08",
+      "bucket": "expressive",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_base_stock_p3": 3.0,
+        "v15_steer_s1": 1.0,
+        "v1_teacher_61b_ceiling": 2.0
+      },
+      "top_engines": [
+        "v15_steer_s1"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_base_stock_p3": [],
+        "v15_steer_s1": [],
+        "v1_teacher_61b_ceiling": []
+      }
+    },
+    "wyatt_10": {
+      "group": 8,
+      "prompt_id": "wyatt_10",
+      "bucket": "expressive",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_teacher_61b_ceiling": 2.0,
+        "v1_base_stock_p3": 3.0,
+        "v15_steer_s1": 3.0
+      },
+      "top_engines": [
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_teacher_61b_ceiling": [],
+        "v1_base_stock_p3": [],
+        "v15_steer_s1": []
+      }
+    },
+    "rupert_09": {
+      "group": 9,
+      "prompt_id": "rupert_09",
+      "bucket": "expressive",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_base_stock_p3": 3.0,
+        "v15_steer_s1": 1.0,
+        "v1_teacher_61b_ceiling": 1.0
+      },
+      "top_engines": [
+        "v15_steer_s1",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_base_stock_p3": [],
+        "v15_steer_s1": [],
+        "v1_teacher_61b_ceiling": []
+      }
+    },
+    "cillian_09": {
+      "group": 10,
+      "prompt_id": "cillian_09",
+      "bucket": "expressive",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_teacher_61b_ceiling": 1.0,
+        "v15_steer_s1": 3.0,
+        "v1_base_stock_p3": 3.0
+      },
+      "top_engines": [
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_teacher_61b_ceiling": [],
+        "v15_steer_s1": [],
+        "v1_base_stock_p3": []
+      }
+    },
+    "cillian_16": {
+      "group": 11,
+      "prompt_id": "cillian_16",
+      "bucket": "short_ack",
+      "answered": true,
+      "ranks_by_engine": {
+        "v15_steer_s1": 1.0,
+        "v1_base_stock_p3": 1.0,
+        "v1_teacher_61b_ceiling": 3.0
+      },
+      "top_engines": [
+        "v1_base_stock_p3",
+        "v15_steer_s1"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v15_steer_s1": [],
+        "v1_base_stock_p3": [],
+        "v1_teacher_61b_ceiling": []
+      }
+    },
+    "jett_16": {
+      "group": 12,
+      "prompt_id": "jett_16",
+      "bucket": "short_ack",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_base_stock_p3": 1.0,
+        "v1_teacher_61b_ceiling": 1.0,
+        "v15_steer_s1": 1.0
+      },
+      "top_engines": [
+        "v1_base_stock_p3",
+        "v15_steer_s1",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": true,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_base_stock_p3": [
+          "voice_drift"
+        ],
+        "v1_teacher_61b_ceiling": [],
+        "v15_steer_s1": []
+      }
+    },
+    "wyatt_15": {
+      "group": 13,
+      "prompt_id": "wyatt_15",
+      "bucket": "short_ack",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_base_stock_p3": 3.0,
+        "v1_teacher_61b_ceiling": 2.0,
+        "v15_steer_s1": 1.0
+      },
+      "top_engines": [
+        "v15_steer_s1"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_base_stock_p3": [],
+        "v1_teacher_61b_ceiling": [],
+        "v15_steer_s1": []
+      }
+    },
+    "savannah_17": {
+      "group": 14,
+      "prompt_id": "savannah_17",
+      "bucket": "short_ack",
+      "answered": true,
+      "ranks_by_engine": {
+        "v15_steer_s1": 1.0,
+        "v1_teacher_61b_ceiling": 2.0,
+        "v1_base_stock_p3": 2.0
+      },
+      "top_engines": [
+        "v15_steer_s1"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v15_steer_s1": [],
+        "v1_teacher_61b_ceiling": [],
+        "v1_base_stock_p3": [
+          "voice_drift",
+          "clipped_breath"
+        ]
+      }
+    },
+    "imogen_15": {
+      "group": 15,
+      "prompt_id": "imogen_15",
+      "bucket": "short_ack",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_teacher_61b_ceiling": 1.0,
+        "v1_base_stock_p3": 1.0,
+        "v15_steer_s1": 1.0
+      },
+      "top_engines": [
+        "v1_base_stock_p3",
+        "v15_steer_s1",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": true,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_teacher_61b_ceiling": [],
+        "v1_base_stock_p3": [],
+        "v15_steer_s1": []
+      }
+    },
+    "savannah_01": {
+      "group": 16,
+      "prompt_id": "savannah_01",
+      "bucket": "neutral",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_base_stock_p3": 3.0,
+        "v1_teacher_61b_ceiling": 1.0,
+        "v15_steer_s1": 1.0
+      },
+      "top_engines": [
+        "v15_steer_s1",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_base_stock_p3": [],
+        "v1_teacher_61b_ceiling": [],
+        "v15_steer_s1": []
+      }
+    },
+    "imogen_01": {
+      "group": 17,
+      "prompt_id": "imogen_01",
+      "bucket": "neutral",
+      "answered": true,
+      "ranks_by_engine": {
+        "v15_steer_s1": 1.0,
+        "v1_base_stock_p3": 3.0,
+        "v1_teacher_61b_ceiling": 1.0
+      },
+      "top_engines": [
+        "v15_steer_s1",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v15_steer_s1": [],
+        "v1_base_stock_p3": [],
+        "v1_teacher_61b_ceiling": []
+      }
+    },
+    "cillian_01": {
+      "group": 18,
+      "prompt_id": "cillian_01",
+      "bucket": "neutral",
+      "answered": true,
+      "ranks_by_engine": {
+        "v15_steer_s1": 2.0,
+        "v1_base_stock_p3": 2.0,
+        "v1_teacher_61b_ceiling": 2.0
+      },
+      "top_engines": [
+        "v1_base_stock_p3",
+        "v15_steer_s1",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": true,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v15_steer_s1": [],
+        "v1_base_stock_p3": [],
+        "v1_teacher_61b_ceiling": []
+      }
+    },
+    "rupert_01": {
+      "group": 19,
+      "prompt_id": "rupert_01",
+      "bucket": "neutral",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_base_stock_p3": 1.0,
+        "v1_teacher_61b_ceiling": 1.0,
+        "v15_steer_s1": 1.0
+      },
+      "top_engines": [
+        "v1_base_stock_p3",
+        "v15_steer_s1",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": true,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_base_stock_p3": [],
+        "v1_teacher_61b_ceiling": [],
+        "v15_steer_s1": []
+      }
+    },
+    "savannah_11": {
+      "group": 20,
+      "prompt_id": "savannah_11",
+      "bucket": "adversarial",
+      "answered": true,
+      "ranks_by_engine": {
+        "v15_steer_s1": 2.0,
+        "v1_base_stock_p3": 1.0,
+        "v1_teacher_61b_ceiling": 1.0
+      },
+      "top_engines": [
+        "v1_base_stock_p3",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v15_steer_s1": [],
+        "v1_base_stock_p3": [],
+        "v1_teacher_61b_ceiling": []
+      }
+    },
+    "jett_12": {
+      "group": 21,
+      "prompt_id": "jett_12",
+      "bucket": "adversarial",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_teacher_61b_ceiling": 1.0,
+        "v15_steer_s1": 3.0,
+        "v1_base_stock_p3": 2.0
+      },
+      "top_engines": [
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_teacher_61b_ceiling": [],
+        "v15_steer_s1": [],
+        "v1_base_stock_p3": []
+      }
+    },
+    "wyatt_13": {
+      "group": 22,
+      "prompt_id": "wyatt_13",
+      "bucket": "adversarial",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_teacher_61b_ceiling": 2.0,
+        "v1_base_stock_p3": 2.0,
+        "v15_steer_s1": 2.0
+      },
+      "top_engines": [
+        "v1_base_stock_p3",
+        "v15_steer_s1",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": true,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_teacher_61b_ceiling": [],
+        "v1_base_stock_p3": [
+          "dropped_word",
+          "voice_drift"
+        ],
+        "v15_steer_s1": [
+          "dropped_word",
+          "voice_drift"
+        ]
+      }
+    },
+    "rupert_18": {
+      "group": 23,
+      "prompt_id": "rupert_18",
+      "bucket": "literal_negative",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_base_stock_p3": 2.0,
+        "v15_steer_s1": 1.0,
+        "v1_teacher_61b_ceiling": 1.0
+      },
+      "top_engines": [
+        "v15_steer_s1",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": false,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_base_stock_p3": [],
+        "v15_steer_s1": [],
+        "v1_teacher_61b_ceiling": []
+      }
+    },
+    "savannah_20": {
+      "group": 24,
+      "prompt_id": "savannah_20",
+      "bucket": "literal_negative",
+      "answered": true,
+      "ranks_by_engine": {
+        "v1_teacher_61b_ceiling": 2.0,
+        "v1_base_stock_p3": 2.0,
+        "v15_steer_s1": 2.0
+      },
+      "top_engines": [
+        "v1_base_stock_p3",
+        "v15_steer_s1",
+        "v1_teacher_61b_ceiling"
+      ],
+      "all_tied": true,
+      "cue_hit": null,
+      "defects_by_engine": {
+        "v1_teacher_61b_ceiling": [],
+        "v1_base_stock_p3": [],
+        "v15_steer_s1": []
+      }
+    }
+  }
+}

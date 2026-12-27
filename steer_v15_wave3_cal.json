@@ -1,0 +1,84 @@
+{
+  "schema": "voiceai.steer_v15_cal/1",
+  "timestamp_utc": "2026-12-27T20:02:43.835578+00:00",
+  "source_report": "benchmarks/results/steer_v15_report.json",
+  "selection_note": "coordinator_locked_wave3_#82",
+  "recommended_dose_scale": 1.0,
+  "recommended_temperature": 0.25,
+  "recommended_expressive_temperature": null,
+  "calibrations": {
+    "expressive": {
+      "global_default": 0.85,
+      "default": {
+        "61b_acting": 0.85
+      },
+      "by_speaker": {
+        "Savannah_en-American_F_1": {
+          "61b_acting": 0.85
+        },
+        "Imogen_en-British_F_1": {
+          "61b_acting": 0.85
+        },
+        "Jett_en-energetic_M_1": {
+          "61b_acting": 0.8
+        },
+        "Cillian_en-Irish_M_1": {
+          "61b_acting": 0.9
+        },
+        "Wyatt_en-American_M_1": {
+          "61b_acting": 0.95
+        },
+        "Rupert_en-British_M_1": {
+          "61b_acting": 0.9
+        }
+      }
+    },
+    "delivery": {
+      "global_default": 1.0,
+      "default": {
+        "whisper": 1.0,
+        "urgent_shout": 1.0,
+        "irony_warm": 0.9,
+        "paralinguistic": 0.9
+      },
+      "by_speaker": {
+        "Savannah_en-American_F_1": {
+          "whisper": 1.0,
+          "urgent_shout": 1.0,
+          "irony_warm": 0.9,
+          "paralinguistic": 0.9
+        },
+        "Imogen_en-British_F_1": {
+          "whisper": 0.9,
+          "urgent_shout": 1.0,
+          "irony_warm": 0.95,
+          "paralinguistic": 0.9
+        },
+        "Jett_en-energetic_M_1": {
+          "whisper": 1.0,
+          "urgent_shout": 0.9,
+          "irony_warm": 0.85,
+          "paralinguistic": 0.85
+        },
+        "Cillian_en-Irish_M_1": {
+          "whisper": 1.15,
+          "urgent_shout": 1.05,
+          "irony_warm": 0.9,
+          "paralinguistic": 0.95
+        },
+        "Wyatt_en-American_M_1": {
+          "whisper": 1.25,
+          "urgent_shout": 1.1,
+          "irony_warm": 0.9,
+          "paralinguistic": 1.0
+        },
+        "Rupert_en-British_M_1": {
+          "whisper": 0.9,
+          "urgent_shout": 1.0,
+          "irony_warm": 0.95,
+          "paralinguistic": 0.95
+        }
+      }
+    }
+  }
+}

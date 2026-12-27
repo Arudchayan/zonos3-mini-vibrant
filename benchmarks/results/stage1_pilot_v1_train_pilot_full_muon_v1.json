@@ -1,0 +1,90 @@
+{
+  "schema": "voiceai.train_report/1",
+  "run_id": "stage1_pilot_v1",
+  "ckpt_name": "pilot_full_muon_v1",
+  "run_dir": "/vol/checkpoints/pilot_full_muon_v1",
+  "out_dir": "/vol/checkpoints/pilot_full_muon_v1/checkpoint",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "compute_capability": [
+    8,
+    0
+  ],
+  "steps_logged": 500,
+  "metrics_rows_total": 501,
+  "step0_val_loss": 5.1182,
+  "first_train_loss": 5.0677,
+  "last_train_loss": 4.2942,
+  "min_train_loss": 3.8842,
+  "best_val": {
+    "step": 500,
+    "train": 4.2942,
+    "val": 4.1547
+  },
+  "val_curve": [
+    {
+      "step": 0,
+      "train": null,
+      "val": 5.1182
+    },
+    {
+      "step": 50,
+      "train": 4.7954,
+      "val": 4.7297
+    },
+    {
+      "step": 100,
+      "train": 4.49,
+      "val": 4.4447
+    },
+    {
+      "step": 150,
+      "train": 4.3283,
+      "val": 4.324
+    },
+    {
+      "step": 200,
+      "train": 4.1791,
+      "val": 4.2575
+    },
+    {
+      "step": 250,
+      "train": 4.0776,
+      "val": 4.2142
+    },
+    {
+      "step": 300,
+      "train": 4.2989,
+      "val": 4.186
+    },
+    {
+      "step": 350,
+      "train": 4.1227,
+      "val": 4.1688
+    },
+    {
+      "step": 400,
+      "train": 4.145,
+      "val": 4.1593
+    },
+    {
+      "step": 450,
+      "train": 4.0901,
+      "val": 4.1555
+    },
+    {
+      "step": 500,
+      "train": 4.2942,
+      "val": 4.1547
+    }
+  ],
+  "grad_nonfinite_seen": false,
+  "artifacts": {
+    "model_pth": true,
+    "model_pth_mb": 1690.28,
+    "params_json": true,
+    "tokenizer_dir": false,
+    "adapter_model_pt": false
+  },
+  "elapsed_s": 1363.0,
+  "est_a100_usd": 0.795
+}

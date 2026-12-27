@@ -1,0 +1,36 @@
+{
+  "schema": "voiceai.v15_pack_report/2",
+  "pt_filename": "v15_synth_balanced.pt",
+  "size_mb": 63.48,
+  "base_examples": 16304,
+  "final_examples": 20414,
+  "voiceai_cap_stats": {
+    "kept": 2196,
+    "dropped": 2966,
+    "per_spk_cap": 366
+  },
+  "voiceai_share_pct": 13.04,
+  "expressive_share_pct": 50.43,
+  "whisper_share_pct": 11.95,
+  "speakers": 272,
+  "hours": 30.7147,
+  "max_seq_len": 309,
+  "anchor_swaps": 11330,
+  "anchor_swap_expressive_short": 1.0,
+  "tagged_conditions_cleared": 6310,
+  "short_ack_clips_trimmed": 2123,
+  "short_ack_upsampled_added": 0,
+  "expressive_upsampled_added": 2649,
+  "whisper_upsampled_added": 1461,
+  "whisper_total_examples": 2439,
+  "bucket_counts": {
+    "adversarial": 1954,
+    "expressive": 10295,
+    "literal_negative": 2414,
+    "neutral": 2686,
+    "short_ack": 3065
+  },
+  "skipped": {},
+  "elapsed_s": 164.9,
+  "est_l40s_usd": 0.082
+}

@@ -1,0 +1,339 @@
+{
+  "schema": "voiceai.steer_v15_report/1",
+  "timestamp_utc": "2026-12-27T16:29:31Z",
+  "gpu": "NVIDIA L4 (sm_89)",
+  "use_fla_gdn": true,
+  "oracle_parity": {
+    "n_probe_clips": 5,
+    "max_abs_diff": 0.000359,
+    "min_cosine_sim": 0.99995,
+    "passed": true
+  },
+  "source_checkpoint": "/vol/checkpoints/v15/v15-model.safetensors",
+  "source_dataset": "/vol/processed/v15_synth_balanced.pt",
+  "prompt_conditioning": "speaker_row=no,condition_rows=3:unknown",
+  "tags_stripped_from_text": true,
+  "center": "speaker",
+  "space": "attnres_source",
+  "source_index": 19,
+  "source_name": "L9.attn",
+  "dim": 1024,
+  "dataset_summary": {
+    "raw_examples": 20414,
+    "deduped_unique_examples": 16304,
+    "duplicates_removed": 4110,
+    "clips_extracted": 10741,
+    "qualifying_speakers_ge2_neutral": 263,
+    "neutral_attn_out_9_mean_l2_norm": 0.231655,
+    "candidate_class_counts": {
+      "delivery.irony_warm": 824,
+      "delivery.paralinguistic": 1678,
+      "delivery.urgent_shout": 362,
+      "delivery.whisper": 814,
+      "expressive.61b_acting": 5721,
+      "neutral": 5100
+    }
+  },
+  "directions": {
+    "expressive.61b_acting": {
+      "n_clips": 5649,
+      "n_speakers": 263,
+      "n_neutral_clips_total": 5092,
+      "l2_norm": 0.007248,
+      "rms": 0.000227,
+      "relative_shift_pct_of_attn_out_9": 3.129,
+      "speaker_vs_clip_weighted_cos": 0.959,
+      "split_half_speaker_cos": 0.99092,
+      "top_matched_cues": {
+        "[whisper]": 978,
+        "[laugh]": 590,
+        "[sigh]": 530,
+        "[chuckle]": 457,
+        "[gasp]": 394,
+        "[breath]": 317,
+        "[hesitant, pausing to think]": 200,
+        "[low, serious warning]": 195,
+        "[breathless, just arrived]": 184,
+        "[patient, explaining gently]": 41,
+        "[sarcastic, slow drawl]": 40,
+        "[hopeful, lifting energy]": 40
+      },
+      "raw_l2_norm_before_whisper_orth": 0.017939,
+      "raw_cos_with_whisper_before_orth": 0.91475,
+      "orthogonalized_against": "delivery.whisper",
+      "norm_kept_after_orthogonalisation": 0.40403,
+      "split_half_speaker_cos_orthogonalized": 0.91608
+    },
+    "delivery.whisper": {
+      "n_clips": 780,
+      "n_speakers": 236,
+      "n_neutral_clips_total": 4470,
+      "l2_norm": 0.058564,
+      "rms": 0.00183,
+      "relative_shift_pct_of_attn_out_9": 25.281,
+      "speaker_vs_clip_weighted_cos": 0.99877,
+      "split_half_speaker_cos": 0.99662,
+      "top_matched_cues": {
+        "[whisper]": 773,
+        "[careful, delicate whisper]": 24,
+        "[alert, warning whisper]": 17
+      }
+    },
+    "delivery.urgent_shout": {
+      "n_clips": 360,
+      "n_speakers": 149,
+      "n_neutral_clips_total": 4316,
+      "l2_norm": 0.008514,
+      "rms": 0.000266,
+      "relative_shift_pct_of_attn_out_9": 3.675,
+      "speaker_vs_clip_weighted_cos": 0.96669,
+      "split_half_speaker_cos": 0.88059,
+      "top_matched_cues": {
+        "[frustrated, holding back]": 38,
+        "[impatient, quick beat]": 37,
+        "[sincere, earnest plea]": 35,
+        "[excited, leaning forward]": 30,
+        "[crisp, focused urgency]": 29,
+        "[sharp, commanding call]": 28,
+        "[sudden realization]": 28,
+        "[brisk, upbeat briefing]": 25,
+        "[blunt, no-nonsense]": 25,
+        "[determined, locked in]": 23,
+        "[fast, rushing slightly]": 22,
+        "[low, serious warning]": 22
+      }
+    },
+    "delivery.irony_warm": {
+      "n_clips": 817,
+      "n_speakers": 190,
+      "n_neutral_clips_total": 4758,
+      "l2_norm": 0.006802,
+      "rms": 0.000213,
+      "relative_shift_pct_of_attn_out_9": 2.936,
+      "speaker_vs_clip_weighted_cos": 0.85069,
+      "split_half_speaker_cos": 0.8677,
+      "top_matched_cues": {
+        "[patient, explaining gently]": 41,
+        "[sarcastic, slow drawl]": 40,
+        "[relieved, letting go]": 39,
+        "[candid, offhand aside]": 37,
+        "[wry, understated humor]": 35,
+        "[gentle, comforting tone]": 34,
+        "[calm, matter-of-fact]": 33,
+        "[tender, softly smiling]": 33,
+        "[nostalgic, warm smile]": 33,
+        "[soothing, slow exhale]": 33,
+        "[empathetic, soft check-in]": 31,
+        "[warm, playful chuckle]": 31
+      }
+    },
+    "delivery.paralinguistic": {
+      "n_clips": 1655,
+      "n_speakers": 257,
+      "n_neutral_clips_total": 5067,
+      "l2_norm": 0.016523,
+      "rms": 0.000516,
+      "relative_shift_pct_of_attn_out_9": 7.133,
+      "speaker_vs_clip_weighted_cos": 0.98126,
+      "split_half_speaker_cos": 0.98351,
+      "top_matched_cues": {
+        "[chuckle]": 457,
+        "[laugh]": 429,
+        "[sigh]": 398,
+        "[gasp]": 394
+      }
+    }
+  },
+  "pairwise_cosine_matrix": {
+    "expressive.61b_acting": {
+      "expressive.61b_acting": 1.0,
+      "delivery.whisper": 0.0,
+      "delivery.urgent_shout": 0.28487,
+      "delivery.irony_warm": 0.63192,
+      "delivery.paralinguistic": 0.86618
+    },
+    "delivery.whisper": {
+      "expressive.61b_acting": 0.0,
+      "delivery.whisper": 1.0,
+      "delivery.urgent_shout": -0.1865,
+      "delivery.irony_warm": -0.19776,
+      "delivery.paralinguistic": 0.26059
+    },
+    "delivery.urgent_shout": {
+      "expressive.61b_acting": 0.28487,
+      "delivery.whisper": -0.1865,
+      "delivery.urgent_shout": 1.0,
+      "delivery.irony_warm": 0.5231,
+      "delivery.paralinguistic": 0.02486
+    },
+    "delivery.irony_warm": {
+      "expressive.61b_acting": 0.63192,
+      "delivery.whisper": -0.19776,
+      "delivery.urgent_shout": 0.5231,
+      "delivery.irony_warm": 1.0,
+      "delivery.paralinguistic": 0.25025
+    },
+    "delivery.paralinguistic": {
+      "expressive.61b_acting": 0.86618,
+      "delivery.whisper": 0.26059,
+      "delivery.urgent_shout": 0.02486,
+      "delivery.irony_warm": 0.25025,
+      "delivery.paralinguistic": 1.0
+    }
+  },
+  "voiceai_empirical_projections": {
+    "expressive.61b_acting": {
+      "Cillian_en-Irish_M_1": 1.6645,
+      "Imogen_en-British_F_1": 1.2012,
+      "Jett_en-energetic_M_1": 1.7675,
+      "Rupert_en-British_M_1": 1.6992,
+      "Savannah_en-American_F_1": 1.4615,
+      "Wyatt_en-American_M_1": 0.6947
+    },
+    "delivery.whisper": {
+      "Cillian_en-Irish_M_1": 1.282,
+      "Imogen_en-British_F_1": 1.3323,
+      "Jett_en-energetic_M_1": 1.3197,
+      "Rupert_en-British_M_1": 1.5624,
+      "Savannah_en-American_F_1": 1.7699,
+      "Wyatt_en-American_M_1": 0.5245
+    },
+    "delivery.urgent_shout": {
+      "Cillian_en-Irish_M_1": 1.1247,
+      "Imogen_en-British_F_1": 1.4187,
+      "Jett_en-energetic_M_1": 1.1127,
+      "Rupert_en-British_M_1": 1.3688,
+      "Savannah_en-American_F_1": 0.4149,
+      "Wyatt_en-American_M_1": 1.6381
+    },
+    "delivery.irony_warm": {
+      "Cillian_en-Irish_M_1": 0.9495,
+      "Imogen_en-British_F_1": 0.7906,
+      "Jett_en-energetic_M_1": 1.1913,
+      "Rupert_en-British_M_1": 1.1028,
+      "Savannah_en-American_F_1": 0.9657,
+      "Wyatt_en-American_M_1": 0.2317
+    },
+    "delivery.paralinguistic": {
+      "Cillian_en-Irish_M_1": 1.284,
+      "Imogen_en-British_F_1": 1.2462,
+      "Jett_en-energetic_M_1": 1.4704,
+      "Rupert_en-British_M_1": 1.2096,
+      "Savannah_en-American_F_1": 1.6827,
+      "Wyatt_en-American_M_1": 1.0898
+    }
+  },
+  "steer_release": {
+    "onset_seconds": 3.5,
+    "ramp_seconds": 1.0,
+    "hold": 0.4,
+    "exempt": [
+      "delivery.whisper"
+    ]
+  },
+  "calibrations": {
+    "expressive": {
+      "global_default": 0.85,
+      "default": {
+        "61b_acting": 0.85
+      },
+      "by_speaker": {
+        "Savannah_en-American_F_1": {
+          "61b_acting": 0.85
+        },
+        "Imogen_en-British_F_1": {
+          "61b_acting": 0.85
+        },
+        "Jett_en-energetic_M_1": {
+          "61b_acting": 0.8
+        },
+        "Cillian_en-Irish_M_1": {
+          "61b_acting": 0.9
+        },
+        "Wyatt_en-American_M_1": {
+          "61b_acting": 0.95
+        },
+        "Rupert_en-British_M_1": {
+          "61b_acting": 0.9
+        }
+      }
+    },
+    "delivery": {
+      "global_default": 1.0,
+      "default": {
+        "whisper": 1.0,
+        "urgent_shout": 1.0,
+        "irony_warm": 0.9,
+        "paralinguistic": 0.9
+      },
+      "by_speaker": {
+        "Savannah_en-American_F_1": {
+          "whisper": 0.95,
+          "urgent_shout": 1.0,
+          "irony_warm": 0.9,
+          "paralinguistic": 0.9
+        },
+        "Imogen_en-British_F_1": {
+          "whisper": 1.0,
+          "urgent_shout": 1.0,
+          "irony_warm": 0.95,
+          "paralinguistic": 0.9
+        },
+        "Jett_en-energetic_M_1": {
+          "whisper": 1.05,
+          "urgent_shout": 0.9,
+          "irony_warm": 0.85,
+          "paralinguistic": 0.85
+        },
+        "Cillian_en-Irish_M_1": {
+          "whisper": 1.15,
+          "urgent_shout": 1.05,
+          "irony_warm": 0.9,
+          "paralinguistic": 0.95
+        },
+        "Wyatt_en-American_M_1": {
+          "whisper": 1.25,
+          "urgent_shout": 1.1,
+          "irony_warm": 0.9,
+          "paralinguistic": 1.0
+        },
+        "Rupert_en-British_M_1": {
+          "whisper": 1.1,
+          "urgent_shout": 1.0,
+          "irony_warm": 0.95,
+          "paralinguistic": 0.95
+        }
+      }
+    }
+  },
+  "controls_document_keys": [
+    "delivery.irony_warm",
+    "delivery.paralinguistic",
+    "delivery.urgent_shout",
+    "delivery.whisper",
+    "expressive.61b_acting"
+  ],
+  "gguf": {
+    "volume_path": "/vol/checkpoints/v15/steer_v15.gguf",
+    "bytes": 25152,
+    "sha256": "432b180591463d15586f2c4151971a5d6b984f477e47f6e5c0f152175be0043b",
+    "direction_ids": [
+      "expressive.61b_acting",
+      "delivery.whisper",
+      "delivery.urgent_shout",
+      "delivery.irony_warm",
+      "delivery.paralinguistic"
+    ],
+    "set_sources": [
+      19,
+      19
+    ],
+    "hidden_size": 1024,
+    "n_tensors": 5
+  },
+  "timing_s": {
+    "extraction_s": 72.1,
+    "total_s": 131.38
+  },
+  "est_modal_l4_usd": 0.0292
+}

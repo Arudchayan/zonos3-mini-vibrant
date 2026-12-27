@@ -1,0 +1,20 @@
+# Stage 2 V1 Production: Full-model Muon scaled for 90-120 clean hours (~2500-3000 steps).
+# Run on HF A100 or Modal A100 (NEVER Hopper FLA Triton without TileLang).
+finetune_method = "full"
+steps = 2500
+batch_size = 4
+grad_accum = 4
+warmup_steps = 100
+lr_scale = 0.02
+val_fraction = 0.05
+eval_every = 100
+save_every = 500
+seed = 20261226
+split_seed = 20261226
+p_embedding = 0.9
+p_reference = 0.0
+embedding_other_clip = 0.0
+condition_dropout = 0.2
+qb_update = false
+compile = true
+export_merged = true

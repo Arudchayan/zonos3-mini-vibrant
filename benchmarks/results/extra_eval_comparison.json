@@ -1,0 +1,144 @@
+{
+  "schema": "voiceai.extra_eval/1",
+  "elapsed_s": 399.6,
+  "est_l4_usd": 0.0888,
+  "real_human_20": {
+    "stock": {
+      "n": 100,
+      "wer_whisper_turbo": 0.0295,
+      "wespk_mean": 0.6768,
+      "utmosv2_mean": 3.1356,
+      "utmos22_mean": 4.1385,
+      "rms_dr_db": 22.124,
+      "spectral_tilt_db": 21.1766,
+      "f0_iqr_st": 3.2254,
+      "breath_floor_norm": 0.287,
+      "by_slot": {
+        "expressive_sigh": {
+          "n": 20,
+          "wer": 0.0067,
+          "wespk": 0.7154,
+          "utmosv2": 3.207,
+          "utmos22": 4.2078,
+          "rms_dr_db": 23.528,
+          "spectral_tilt_db": 20.3192,
+          "f0_iqr_st": 2.6375,
+          "breath_floor_norm": 0.3247
+        },
+        "expressive_whisper": {
+          "n": 20,
+          "wer": 0.0,
+          "wespk": 0.6881,
+          "utmosv2": 3.2923,
+          "utmos22": 4.301,
+          "rms_dr_db": 21.3704,
+          "spectral_tilt_db": 21.2203,
+          "f0_iqr_st": 3.1667,
+          "breath_floor_norm": 0.3125
+        },
+        "long_form": {
+          "n": 20,
+          "wer": 0.0308,
+          "wespk": 0.7312,
+          "utmosv2": 3.2074,
+          "utmos22": 4.0676,
+          "rms_dr_db": 22.88,
+          "spectral_tilt_db": 21.68,
+          "f0_iqr_st": 3.4721,
+          "breath_floor_norm": 0.3032
+        },
+        "neutral": {
+          "n": 20,
+          "wer": 0.0033,
+          "wespk": 0.7096,
+          "utmosv2": 3.3059,
+          "utmos22": 4.297,
+          "rms_dr_db": 21.4964,
+          "spectral_tilt_db": 21.2948,
+          "f0_iqr_st": 3.8035,
+          "breath_floor_norm": 0.3208
+        },
+        "short_ack": {
+          "n": 20,
+          "wer": 0.55,
+          "wespk": 0.5396,
+          "utmosv2": 2.6652,
+          "utmos22": 3.8193,
+          "rms_dr_db": 21.345,
+          "spectral_tilt_db": 21.3684,
+          "f0_iqr_st": 3.0473,
+          "breath_floor_norm": 0.174
+        }
+      }
+    },
+    "v1_s2a": {
+      "n": 100,
+      "wer_whisper_turbo": 0.0012,
+      "wespk_mean": 0.6479,
+      "utmosv2_mean": 3.4289,
+      "utmos22_mean": 4.2857,
+      "rms_dr_db": 21.0778,
+      "spectral_tilt_db": 23.9589,
+      "f0_iqr_st": 3.3657,
+      "breath_floor_norm": 0.2638,
+      "by_slot": {
+        "expressive_sigh": {
+          "n": 20,
+          "wer": 0.0,
+          "wespk": 0.6976,
+          "utmosv2": 3.5869,
+          "utmos22": 4.2489,
+          "rms_dr_db": 23.6701,
+          "spectral_tilt_db": 22.3561,
+          "f0_iqr_st": 2.7653,
+          "breath_floor_norm": 0.3173
+        },
+        "expressive_whisper": {
+          "n": 20,
+          "wer": 0.0,
+          "wespk": 0.6614,
+          "utmosv2": 3.5347,
+          "utmos22": 4.3085,
+          "rms_dr_db": 20.2161,
+          "spectral_tilt_db": 23.8438,
+          "f0_iqr_st": 2.8231,
+          "breath_floor_norm": 0.276
+        },
+        "long_form": {
+          "n": 20,
+          "wer": 0.0,
+          "wespk": 0.703,
+          "utmosv2": 3.6328,
+          "utmos22": 4.4374,
+          "rms_dr_db": 21.6112,
+          "spectral_tilt_db": 25.164,
+          "f0_iqr_st": 3.2584,
+          "breath_floor_norm": 0.2642
+        },
+        "neutral": {
+          "n": 20,
+          "wer": 0.0,
+          "wespk": 0.6755,
+          "utmosv2": 3.4973,
+          "utmos22": 4.4185,
+          "rms_dr_db": 21.103,
+          "spectral_tilt_db": 24.0204,
+          "f0_iqr_st": 3.5746,
+          "breath_floor_norm": 0.2885
+        },
+        "short_ack": {
+          "n": 20,
+          "wer": 0.05,
+          "wespk": 0.5017,
+          "utmosv2": 2.8928,
+          "utmos22": 4.0153,
+          "rms_dr_db": 18.7887,
+          "spectral_tilt_db": 24.41,
+          "f0_iqr_st": 4.4073,
+          "breath_floor_norm": 0.1732
+        }
+      }
+    }
+  },
+  "reencoded_sw36": {}
+}

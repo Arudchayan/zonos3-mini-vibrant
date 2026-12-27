@@ -1,0 +1,103 @@
+{
+  "schema": "voiceai.train_report/1",
+  "run_id": "stage1_pilot_v1",
+  "ckpt_name": "pilot_lora_all_v1",
+  "modal_app_id": "ap-WJ0uSSjULkfVAn3GK6ANuK",
+  "run_dir": "/vol/checkpoints/pilot_lora_all_v1",
+  "out_dir": "/vol/checkpoints/pilot_lora_all_v1/checkpoint",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "compute_capability": [
+    8,
+    0
+  ],
+  "steps_logged": 600,
+  "metrics_rows_total": 601,
+  "step0_val_loss": 5.1181,
+  "first_train_loss": 5.0196,
+  "last_train_loss": 4.3355,
+  "min_train_loss": 3.6943,
+  "best_val": {
+    "step": 600,
+    "train": 4.3355,
+    "val": 4.1364
+  },
+  "val_curve": [
+    {
+      "step": 0,
+      "train": null,
+      "val": 5.1181
+    },
+    {
+      "step": 50,
+      "train": 4.6011,
+      "val": 4.4411
+    },
+    {
+      "step": 100,
+      "train": 4.3375,
+      "val": 4.347
+    },
+    {
+      "step": 150,
+      "train": 4.3866,
+      "val": 4.2951
+    },
+    {
+      "step": 200,
+      "train": 4.1357,
+      "val": 4.2568
+    },
+    {
+      "step": 250,
+      "train": 4.1324,
+      "val": 4.2256
+    },
+    {
+      "step": 300,
+      "train": 4.3502,
+      "val": 4.1981
+    },
+    {
+      "step": 350,
+      "train": 4.0513,
+      "val": 4.1776
+    },
+    {
+      "step": 400,
+      "train": 4.0352,
+      "val": 4.1593
+    },
+    {
+      "step": 450,
+      "train": 4.2955,
+      "val": 4.1459
+    },
+    {
+      "step": 500,
+      "train": 4.0732,
+      "val": 4.1384
+    },
+    {
+      "step": 550,
+      "train": 4.1195,
+      "val": 4.1365
+    },
+    {
+      "step": 600,
+      "train": 4.3355,
+      "val": 4.1364
+    }
+  ],
+  "max_grad_norm": 2.188,
+  "grad_nonfinite_seen": false,
+  "artifacts": {
+    "model_pth": true,
+    "model_pth_mb": 1690.28,
+    "params_json": true,
+    "tokenizer_dir": false,
+    "adapter_model_pt": true
+  },
+  "elapsed_s": 2010.0,
+  "est_a100_usd": 1.172,
+  "note": "Saved & committed cleanly on Modal Volume; post-save assert relaxed because ZONOS3-Mini embeds tokenizer path rather than creating checkpoint/tokenizer/."
+}

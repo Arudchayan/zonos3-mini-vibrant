@@ -1,0 +1,1562 @@
+{
+  "schema": "voiceai.wave35_adapter_verify/1",
+  "timestamp_utc": "2026-12-27T21:58:12.378030+00:00",
+  "config": {
+    "backbone_gguf": "E:\\C-overflow\\voiceai-bench\\models\\zonos3-mini\\distill\\v15-q4_0-exp-q8_0-mix.gguf",
+    "steer_gguf": "E:\\C-overflow\\voiceai-bench\\models\\zonos3-mini\\distill\\steer_v15.gguf",
+    "steer_calibration": "E:\\Repos\\VoiceAIDecison\\benchmarks\\results\\steer_v15_wave3_cal.json",
+    "batch": 1,
+    "voiceai_zonos3_short_kv": "1",
+    "compressor": "relaxed",
+    "silence_prefill_frames": 3,
+    "gpu_decoder": true,
+    "temperature": 0.25,
+    "expressive_temperature": null,
+    "seed_offset": 0,
+    "speaker_cfg_scale": null,
+    "controls_cfg_scale": null
+  },
+  "emergent_tts_dry_run_summary": {
+    "n_prompts": 180,
+    "bare_exclamation_steered": 0,
+    "total_steered": 1,
+    "urgent_shout_steered": 0,
+    "acting_co_injected": 0,
+    "pass_zero_bare_excl": true
+  },
+  "cards": {
+    "savannah_11": {
+      "voice": "Savannah_en-American_F_1",
+      "bucket": "adversarial",
+      "text": "Step back! The kettle just boiled over onto the counter!",
+      "plain_text": "Step back! The kettle just boiled over onto the counter!",
+      "wav_path": "data/voice_lab/eval_v1_runs/wave35_adapter_verify/savannah_11.wav",
+      "empty_or_silent": false,
+      "error": null,
+      "audio_s": 3.2,
+      "ttfa_raw_ms": 127.97,
+      "applied_controls": {},
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      },
+      "wer_parakeet": 0.0,
+      "wer_whisper": 0.0,
+      "hyp_parakeet": "Step back. The kettle just boiled over onto the counter",
+      "hyp_whisper": "Step back. The kettle just boiled over onto the counter.",
+      "sim_independent": 0.7731,
+      "old_sim_independent": 0.8134,
+      "f0_iqr_st": 7.02,
+      "old_f0_iqr_st": 8.926,
+      "f0_iqr_st_delta": -1.906,
+      "lufs": -25.01,
+      "old_lufs": -28.81,
+      "spectral_tilt_db": 7.892,
+      "old_spectral_tilt_db": 7.032,
+      "rms_dynamic_range_db": 24.379,
+      "old_rms_dynamic_range_db": 23.497
+    },
+    "jett_12": {
+      "voice": "Jett_en-energetic_M_1",
+      "bucket": "adversarial",
+      "text": "Go, go, grab the blue rope before the kayak drifts out!",
+      "plain_text": "Go, go, grab the blue rope before the kayak drifts out!",
+      "wav_path": "data/voice_lab/eval_v1_runs/wave35_adapter_verify/jett_12.wav",
+      "empty_or_silent": false,
+      "error": null,
+      "audio_s": 3.8,
+      "ttfa_raw_ms": 127.72,
+      "applied_controls": {},
+      "old_controls": {
+        "delivery.urgent_shout": 0.9,
+        "expressive.61b_acting": 0.28
+      },
+      "wer_parakeet": 0.0,
+      "wer_whisper": 0.0,
+      "hyp_parakeet": "Go, go, grab the blue rope, before the kayak drifts out.",
+      "hyp_whisper": "Go, go, grab the blue rope before the kayak drifts out.",
+      "sim_independent": 0.7737,
+      "old_sim_independent": 0.7918,
+      "f0_iqr_st": 7.362,
+      "old_f0_iqr_st": 6.617,
+      "f0_iqr_st_delta": 0.745,
+      "lufs": -22.16,
+      "old_lufs": -21.86,
+      "spectral_tilt_db": 10.005,
+      "old_spectral_tilt_db": 10.584,
+      "rms_dynamic_range_db": 20.645,
+      "old_rms_dynamic_range_db": 20.12
+    },
+    "wyatt_10": {
+      "voice": "Wyatt_en-American_M_1",
+      "bucket": "expressive",
+      "text": "[firm urgent shout] Back away! That branch is about to snap loose!",
+      "plain_text": "Back away! That branch is about to snap loose!",
+      "wav_path": "data/voice_lab/eval_v1_runs/wave35_adapter_verify/wyatt_10.wav",
+      "empty_or_silent": false,
+      "error": null,
+      "audio_s": 4.0,
+      "ttfa_raw_ms": 187.07,
+      "applied_controls": {},
+      "old_controls": {
+        "delivery.urgent_shout": 1.1,
+        "expressive.61b_acting": 0.3325
+      },
+      "wer_parakeet": 0.0,
+      "wer_whisper": 0.0,
+      "hyp_parakeet": "Back away. That branch is about to snap loose",
+      "hyp_whisper": "Back away. That branch is about to snap loose.",
+      "sim_independent": 0.8021,
+      "old_sim_independent": 0.8465,
+      "f0_iqr_st": 1.986,
+      "old_f0_iqr_st": 1.48,
+      "f0_iqr_st_delta": 0.506,
+      "lufs": -18.52,
+      "old_lufs": -19.54,
+      "spectral_tilt_db": 11.844,
+      "old_spectral_tilt_db": 12.778,
+      "rms_dynamic_range_db": 19.876,
+      "old_rms_dynamic_range_db": 18.008
+    },
+    "cillian_09": {
+      "voice": "Cillian_en-Irish_M_1",
+      "bucket": "expressive",
+      "text": "[tired exhale] Long shift today, mate. Let's just sit by the window a minute.",
+      "plain_text": "Long shift today, mate. Let's just sit by the window a minute.",
+      "wav_path": "data/voice_lab/eval_v1_runs/wave35_adapter_verify/cillian_09.wav",
+      "empty_or_silent": false,
+      "error": null,
+      "audio_s": 3.467,
+      "ttfa_raw_ms": 161.18,
+      "applied_controls": {
+        "delivery.irony_warm": 0.9
+      },
+      "old_controls": {
+        "delivery.paralinguistic": 0.95,
+        "expressive.61b_acting": 0.315
+      },
+      "wer_parakeet": 0.0,
+      "wer_whisper": 0.0,
+      "hyp_parakeet": "Long shift today, mate. Let's just sit by the window a minute.",
+      "hyp_whisper": "Long shift today, mate. Let's just sit by the window a minute.",
+      "sim_independent": 0.6186,
+      "old_sim_independent": 0.6762,
+      "f0_iqr_st": 11.076,
+      "old_f0_iqr_st": 5.019,
+      "f0_iqr_st_delta": 6.057,
+      "lufs": -21.3,
+      "old_lufs": -22.03,
+      "spectral_tilt_db": 14.685,
+      "old_spectral_tilt_db": 15.258,
+      "rms_dynamic_range_db": 18.901,
+      "old_rms_dynamic_range_db": 19.921
+    }
+  },
+  "emergent_tts_dry_run_by_id": {
+    "em_000": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_001": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_002": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_003": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_004": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_005": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_006": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_007": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_008": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_009": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_010": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.05,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_011": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_012": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_013": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_014": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_015": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_016": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_017": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_018": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.05,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_019": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_020": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_021": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_022": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_023": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_024": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_025": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_026": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_027": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_028": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_029": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_030": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_031": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_032": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_033": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_034": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_035": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_036": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_037": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_038": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_039": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_040": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_041": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_042": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_043": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_044": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_045": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_046": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_047": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_048": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_049": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_050": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_051": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_052": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_053": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_054": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_055": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_056": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_057": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_058": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_059": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_060": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_061": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_062": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.05,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_063": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_064": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_065": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_066": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_067": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_068": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_069": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_070": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.05,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_071": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_072": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_073": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_074": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.05,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_075": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_076": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_077": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_078": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_079": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_080": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_081": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_082": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.05,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_083": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_084": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_085": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_086": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.05,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_087": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.315
+      }
+    },
+    "em_088": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_089": {
+      "has_exclamation": true,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "delivery.urgent_shout": 1.0,
+        "expressive.61b_acting": 0.2975
+      }
+    },
+    "em_090": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_091": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_092": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_093": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_094": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_095": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_096": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_097": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_098": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_099": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_100": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_101": {
+      "has_exclamation": false,
+      "has_non_pause_tag": true,
+      "controls": {
+        "expressive.61b_acting": 0.85
+      },
+      "bare_exclamation_steered": false,
+      "old_controls": {
+        "expressive.61b_acting": 0.85
+      }
+    },
+    "em_102": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_103": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_104": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_105": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_106": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_107": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_108": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_109": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_110": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_111": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_112": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_113": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_114": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_115": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_116": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_117": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_118": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_119": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_120": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_121": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_122": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_123": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_124": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_125": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_126": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_127": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_128": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_129": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_130": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_131": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_132": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_133": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_134": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_135": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_136": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_137": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_138": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_139": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_140": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_141": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_142": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_143": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_144": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_145": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_146": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_147": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_148": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_149": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_150": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_151": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_152": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_153": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_154": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_155": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_156": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_157": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_158": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_159": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_160": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_161": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_162": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_163": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_164": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_165": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_166": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_167": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_168": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_169": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_170": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_171": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_172": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_173": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_174": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_175": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_176": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_177": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_178": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    },
+    "em_179": {
+      "has_exclamation": false,
+      "has_non_pause_tag": false,
+      "controls": {},
+      "bare_exclamation_steered": false,
+      "old_controls": {}
+    }
+  },
+  "kv_receipt": {
+    "enabled": true,
+    "initial_rows": 768,
+    "limit": 4546,
+    "max_frames": 450,
+    "effective_rows": 768,
+    "fallback_count": 0,
+    "fallback_reason": null,
+    "no_4608_fallback": true
+  },
+  "vram_monitor": {
+    "baseline_vram_mib": 917,
+    "peak_vram_mib": 1142,
+    "delta_vram_mib": 225,
+    "min_free_vram_mib": 2821,
+    "end_vram_mib": 1131,
+    "peak_rss_mb": 736.8,
+    "peak_dedicated_mib": 214.5,
+    "peak_shared_mib": 18.0,
+    "shared_vram_spill": false,
+    "wddm_samples": 2,
+    "samples": 25
+  },
+  "stray_zonos_at_exit": 0
+}

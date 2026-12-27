@@ -1,0 +1,2732 @@
+{
+  "schema": "voiceai.wave3_dose_sanity/1",
+  "timestamp_utc": "2026-12-27T20:00:17.015302+00:00",
+  "elapsed_s": 1180.9,
+  "backbone_gguf": "E:\\C-overflow\\voiceai-bench\\models\\zonos3-mini\\distill\\v15-q4_0-exp-q8_0-mix.gguf",
+  "steer_gguf": "E:\\C-overflow\\voiceai-bench\\models\\zonos3-mini\\distill\\steer_v15.gguf",
+  "base_calibration": "E:\\Repos\\VoiceAIDecison\\benchmarks\\results\\steer_v15_report.json",
+  "available_controls": [
+    "delivery.irony_warm",
+    "delivery.paralinguistic",
+    "delivery.urgent_shout",
+    "delivery.whisper",
+    "expressive.61b_acting"
+  ],
+  "kv_receipt": {
+    "enabled": true,
+    "initial_rows": 768,
+    "limit": 4546,
+    "max_frames": 450,
+    "effective_rows": 768,
+    "fallback_count": 0,
+    "fallback_reason": null,
+    "no_4608_fallback": true
+  },
+  "vram_monitor": {
+    "baseline_vram_mib": 1053,
+    "peak_vram_mib": 1444,
+    "delta_vram_mib": 391,
+    "min_free_vram_mib": 2519,
+    "end_vram_mib": 1437,
+    "peak_rss_mb": 1027.7,
+    "peak_dedicated_mib": 220.4,
+    "peak_shared_mib": 18.0,
+    "shared_vram_spill": false,
+    "wddm_samples": 37,
+    "samples": 1691
+  },
+  "peak_rss_mib": 1027.7,
+  "gate_pass": false,
+  "winning_config": {
+    "arm": "dose_0.8",
+    "selection_note": "base_report:E:\\Repos\\VoiceAIDecison\\benchmarks\\results\\steer_v15_report.json",
+    "dose_scale": 0.8,
+    "temperature": 0.25,
+    "expressive_temperature": null,
+    "whisper_majority_voices": 3,
+    "whisper_total_voices": 5,
+    "whisper_wer_mean": 0.0467,
+    "expressive_wespk_mean": 0.8084,
+    "calibration_path": "E:\\Repos\\VoiceAIDecison\\benchmarks\\results\\steer_v15_wave3_cal.json"
+  },
+  "neutral_by_id": {
+    "savannah_01": {
+      "voice": "Savannah",
+      "voice_id": "Savannah_en-American_F_1",
+      "empty_or_silent": false,
+      "audio_s": 3.067,
+      "lufs": -33.28,
+      "spectral_tilt_db": 9.108,
+      "rms_dynamic_range_db": 20.158,
+      "f0_iqr_semitones": 5.825,
+      "hyp_parakeet": "Sure thing. I put the agenda notes on your desktop.",
+      "hyp_whisper": "Sure thing. I put the agenda notes on your desktop.",
+      "wer_parakeet": 0.0,
+      "wer_whisper": 0.0,
+      "sim_independent": 0.8286,
+      "controls": {},
+      "ttfa_raw_ms": 163.03,
+      "rss_mib": 673.9,
+      "error": null
+    },
+    "imogen_01": {
+      "voice": "Imogen",
+      "voice_id": "Imogen_en-British_F_1",
+      "empty_or_silent": false,
+      "audio_s": 3.6,
+      "lufs": -22.83,
+      "spectral_tilt_db": 10.788,
+      "rms_dynamic_range_db": 22.191,
+      "f0_iqr_semitones": 6.301,
+      "hyp_parakeet": "I saved the draft letter in your documents folder for you",
+      "hyp_whisper": "I saved the draft letter in your documents folder for you.",
+      "wer_parakeet": 0.0,
+      "wer_whisper": 0.0,
+      "sim_independent": 0.8368,
+      "controls": {},
+      "ttfa_raw_ms": 183.04,
+      "rss_mib": 708.6,
+      "error": null
+    },
+    "cillian_01": {
+      "voice": "Cillian",
+      "voice_id": "Cillian_en-Irish_M_1",
+      "empty_or_silent": false,
+      "audio_s": 3.8,
+      "lufs": -21.83,
+      "spectral_tilt_db": 12.153,
+      "rms_dynamic_range_db": 22.552,
+      "f0_iqr_semitones": 2.312,
+      "hyp_parakeet": "The weather forecast says light showers around four o'clock today.",
+      "hyp_whisper": "The weather forecast says light showers around 4 o'clock today.",
+      "wer_parakeet": 0.0,
+      "wer_whisper": 0.1,
+      "sim_independent": 0.7527,
+      "controls": {},
+      "ttfa_raw_ms": 208.49,
+      "rss_mib": 724.3,
+      "error": null
+    },
+    "wyatt_01": {
+      "voice": "Wyatt",
+      "voice_id": "Wyatt_en-American_M_1",
+      "empty_or_silent": false,
+      "audio_s": 4.067,
+      "lufs": -18.14,
+      "spectral_tilt_db": 13.226,
+      "rms_dynamic_range_db": 18.431,
+      "f0_iqr_semitones": 4.98,
+      "hyp_parakeet": "I checked the garage sensor, and the door latched cleanly.",
+      "hyp_whisper": "I checked the garage sensor and the door latched cleanly.",
+      "wer_parakeet": 0.0,
+      "wer_whisper": 0.0,
+      "sim_independent": 0.8395,
+      "controls": {},
+      "ttfa_raw_ms": 204.66,
+      "rss_mib": 740.2,
+      "error": null
+    },
+    "rupert_01": {
+      "voice": "Rupert",
+      "voice_id": "Rupert_en-British_M_1",
+      "empty_or_silent": false,
+      "audio_s": 3.8,
+      "lufs": -25.59,
+      "spectral_tilt_db": 15.779,
+      "rms_dynamic_range_db": 20.756,
+      "f0_iqr_semitones": 9.77,
+      "hyp_parakeet": "I have filed the quarterly invoice alongside the signed receipt.",
+      "hyp_whisper": "I have filed the quarterly invoice alongside the signed receipt.",
+      "wer_parakeet": 0.0,
+      "wer_whisper": 0.0,
+      "sim_independent": 0.8497,
+      "controls": {},
+      "ttfa_raw_ms": 192.98,
+      "rss_mib": 744.9,
+      "error": null
+    }
+  },
+  "neutral_lufs_by_voice": {
+    "Savannah": -33.28,
+    "Imogen": -22.83,
+    "Cillian": -21.83,
+    "Wyatt": -18.14,
+    "Rupert": -25.59
+  },
+  "dose_arms": {
+    "dose_0.8": {
+      "arm": "dose_0.8",
+      "dose_scale": 0.8,
+      "temperature": 0.25,
+      "expressive_temperature": null,
+      "peak_rss_mib": 781.1,
+      "whisper_majority_voices": 3,
+      "whisper_total_voices": 5,
+      "whisper_wer_mean": 0.0467,
+      "whisper_by_voice": {
+        "Savannah": {
+          "prompt_id": "savannah_07",
+          "fires": 2,
+          "majority_fire": true,
+          "delta_lufs_mean": -4.123,
+          "wer_whisper_mean": 0.0
+        },
+        "Imogen": {
+          "prompt_id": "imogen_07",
+          "fires": 2,
+          "majority_fire": true,
+          "delta_lufs_mean": -6.673,
+          "wer_whisper_mean": 0.1
+        },
+        "Cillian": {
+          "prompt_id": "cillian_08",
+          "fires": 0,
+          "majority_fire": false,
+          "delta_lufs_mean": -2.133,
+          "wer_whisper_mean": 0.0
+        },
+        "Wyatt": {
+          "prompt_id": "wyatt_07",
+          "fires": 0,
+          "majority_fire": false,
+          "delta_lufs_mean": -2.067,
+          "wer_whisper_mean": 0.1333
+        },
+        "Rupert": {
+          "prompt_id": "rupert_08",
+          "fires": 3,
+          "majority_fire": true,
+          "delta_lufs_mean": -13.343,
+          "wer_whisper_mean": 0.0
+        }
+      },
+      "whisper_by_id": {
+        "savannah_07": {
+          "voice": "Savannah",
+          "voice_id": "Savannah_en-American_F_1",
+          "fires": 2,
+          "n_seeds": 3,
+          "majority_fire": true,
+          "delta_lufs_mean": -4.123,
+          "spectral_tilt_mean": 1.496,
+          "wer_whisper_mean": 0.0,
+          "wespk_mean": 0.4023,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 4.4,
+              "lufs": -44.66,
+              "spectral_tilt_db": -4.131,
+              "rms_dynamic_range_db": 22.129,
+              "f0_iqr_semitones": 0.506,
+              "hyp_parakeet": "Wait a second. I think the hallway mic is still on",
+              "hyp_whisper": "Wait a second, I think the hallway mic is still on.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.2888,
+              "delta_lufs_vs_voice_neutral": -11.38,
+              "voice_neutral_lufs": -33.28,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 0.76
+              },
+              "ttfa_raw_ms": 299.75,
+              "rss_mib": 753.9,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.53,
+              "lufs": -43.76,
+              "spectral_tilt_db": -2.432,
+              "rms_dynamic_range_db": 26.136,
+              "f0_iqr_semitones": 1.824,
+              "hyp_parakeet": "Wait a second. I think the hallway mic is still on.",
+              "hyp_whisper": "Wait a second. I think the hallway mic is still on.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.2587,
+              "delta_lufs_vs_voice_neutral": -10.48,
+              "voice_neutral_lufs": -33.28,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 0.76
+              },
+              "ttfa_raw_ms": 219.65,
+              "rss_mib": 755.3,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 5.263,
+              "lufs": -23.79,
+              "spectral_tilt_db": 11.051,
+              "rms_dynamic_range_db": 25.515,
+              "f0_iqr_semitones": 3.245,
+              "hyp_parakeet": "Wait a second. I think the hallway mic is still on.",
+              "hyp_whisper": "Wait a second, I think the hallway mic is still on.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.6595,
+              "delta_lufs_vs_voice_neutral": 9.49,
+              "voice_neutral_lufs": -33.28,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 0.76
+              },
+              "ttfa_raw_ms": 222.02,
+              "rss_mib": 758.0,
+              "error": null
+            }
+          }
+        },
+        "imogen_07": {
+          "voice": "Imogen",
+          "voice_id": "Imogen_en-British_F_1",
+          "fires": 2,
+          "n_seeds": 3,
+          "majority_fire": true,
+          "delta_lufs_mean": -6.673,
+          "spectral_tilt_mean": -5.846,
+          "wer_whisper_mean": 0.1,
+          "wespk_mean": 0.2957,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 3.6,
+              "lufs": -25.7,
+              "spectral_tilt_db": -5.447,
+              "rms_dynamic_range_db": 17.969,
+              "f0_iqr_semitones": 0.726,
+              "hyp_parakeet": "Keep your voice down. The neighbour's window is wide open",
+              "hyp_whisper": "Keep your voice down. The neighbour's window is wide open.",
+              "wer_parakeet": 0.1,
+              "wer_whisper": 0.1,
+              "sim_independent": 0.373,
+              "delta_lufs_vs_voice_neutral": -2.87,
+              "voice_neutral_lufs": -22.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 0.8
+              },
+              "ttfa_raw_ms": 241.28,
+              "rss_mib": 764.9,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.667,
+              "lufs": -33.01,
+              "spectral_tilt_db": -6.707,
+              "rms_dynamic_range_db": 18.909,
+              "f0_iqr_semitones": 3.492,
+              "hyp_parakeet": "Keep your voice down the neighbour's window is wide open.",
+              "hyp_whisper": "Keep your voice down. The neighbour's window is wide open.",
+              "wer_parakeet": 0.1,
+              "wer_whisper": 0.1,
+              "sim_independent": 0.1706,
+              "delta_lufs_vs_voice_neutral": -10.18,
+              "voice_neutral_lufs": -22.83,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 0.8
+              },
+              "ttfa_raw_ms": 230.15,
+              "rss_mib": 765.7,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 3.533,
+              "lufs": -29.8,
+              "spectral_tilt_db": -5.384,
+              "rms_dynamic_range_db": 16.218,
+              "f0_iqr_semitones": 1.863,
+              "hyp_parakeet": "Keep your voice down the neighbour's window is wide open.",
+              "hyp_whisper": "Keep your voice down, the neighbour's window is wide open.",
+              "wer_parakeet": 0.1,
+              "wer_whisper": 0.1,
+              "sim_independent": 0.3436,
+              "delta_lufs_vs_voice_neutral": -6.97,
+              "voice_neutral_lufs": -22.83,
+              "fired": true,
+              "reason": "delta_lufs<=-6.0_and_tilt<=0.0",
+              "controls": {
+                "delivery.whisper": 0.8
+              },
+              "ttfa_raw_ms": 588.72,
+              "rss_mib": 765.7,
+              "error": null
+            }
+          }
+        },
+        "cillian_08": {
+          "voice": "Cillian",
+          "voice_id": "Cillian_en-Irish_M_1",
+          "fires": 0,
+          "n_seeds": 3,
+          "majority_fire": false,
+          "delta_lufs_mean": -2.133,
+          "spectral_tilt_mean": -7.233,
+          "wer_whisper_mean": 0.0,
+          "wespk_mean": 0.1925,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 4.133,
+              "lufs": -22.21,
+              "spectral_tilt_db": -7.191,
+              "rms_dynamic_range_db": 24.077,
+              "f0_iqr_semitones": 1.896,
+              "hyp_parakeet": "Hold on now I hear footsteps coming down the gravel lane",
+              "hyp_whisper": "Hold on now, I hear footsteps coming down the gravel lane.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.1982,
+              "delta_lufs_vs_voice_neutral": -0.38,
+              "voice_neutral_lufs": -21.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 0.92
+              },
+              "ttfa_raw_ms": 259.63,
+              "rss_mib": 767.7,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 4.067,
+              "lufs": -26.86,
+              "spectral_tilt_db": -7.291,
+              "rms_dynamic_range_db": 23.653,
+              "f0_iqr_semitones": 1.575,
+              "hyp_parakeet": "Hold on now I hear footsteps coming down the gravel lane",
+              "hyp_whisper": "Hold on now, I hear footsteps coming down the gravel lane.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.1789,
+              "delta_lufs_vs_voice_neutral": -5.03,
+              "voice_neutral_lufs": -21.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 0.92
+              },
+              "ttfa_raw_ms": 227.96,
+              "rss_mib": 767.7,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 4.14,
+              "lufs": -22.82,
+              "spectral_tilt_db": -7.217,
+              "rms_dynamic_range_db": 23.383,
+              "f0_iqr_semitones": 2.209,
+              "hyp_parakeet": "Hold on, though I hear footsteps coming down the gravel lane",
+              "hyp_whisper": "Hold on now, I hear footsteps coming down the gravel lane.",
+              "wer_parakeet": 0.0909,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.2003,
+              "delta_lufs_vs_voice_neutral": -0.99,
+              "voice_neutral_lufs": -21.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 0.92
+              },
+              "ttfa_raw_ms": 221.29,
+              "rss_mib": 768.5,
+              "error": null
+            }
+          }
+        },
+        "wyatt_07": {
+          "voice": "Wyatt",
+          "voice_id": "Wyatt_en-American_M_1",
+          "fires": 0,
+          "n_seeds": 3,
+          "majority_fire": false,
+          "delta_lufs_mean": -2.067,
+          "spectral_tilt_mean": -3.659,
+          "wer_whisper_mean": 0.1333,
+          "wespk_mean": 0.5276,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 3.797,
+              "lufs": -16.74,
+              "spectral_tilt_db": 3.727,
+              "rms_dynamic_range_db": 16.538,
+              "f0_iqr_semitones": 2.291,
+              "hyp_parakeet": "Easy now. There's a deer right past the birch tree.",
+              "hyp_whisper": "Easy now. There's a deer right past the birch tree.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.672,
+              "delta_lufs_vs_voice_neutral": 1.4,
+              "voice_neutral_lufs": -18.14,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.0
+              },
+              "ttfa_raw_ms": 197.91,
+              "rss_mib": 769.1,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.313,
+              "lufs": -23.75,
+              "spectral_tilt_db": -8.701,
+              "rms_dynamic_range_db": 19.869,
+              "f0_iqr_semitones": 4.366,
+              "hyp_parakeet": "Easy now. There's a deer right past the birch tree.",
+              "hyp_whisper": "He's in now. There's a deer right past the birch tree.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.2,
+              "sim_independent": 0.4427,
+              "delta_lufs_vs_voice_neutral": -5.61,
+              "voice_neutral_lufs": -18.14,
+              "fired": false,
+              "reason": "wer_whisper=0.2000>0.12",
+              "controls": {
+                "delivery.whisper": 1.0
+              },
+              "ttfa_raw_ms": 201.04,
+              "rss_mib": 769.1,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 3.477,
+              "lufs": -20.13,
+              "spectral_tilt_db": -6.004,
+              "rms_dynamic_range_db": 17.159,
+              "f0_iqr_semitones": 0.787,
+              "hyp_parakeet": "Is he now? There's a deer right past the birch tree.",
+              "hyp_whisper": "You see now, there's a deer right past the birch tree.",
+              "wer_parakeet": 0.2,
+              "wer_whisper": 0.2,
+              "sim_independent": 0.468,
+              "delta_lufs_vs_voice_neutral": -1.99,
+              "voice_neutral_lufs": -18.14,
+              "fired": false,
+              "reason": "wer_whisper=0.2000>0.12",
+              "controls": {
+                "delivery.whisper": 1.0
+              },
+              "ttfa_raw_ms": 184.19,
+              "rss_mib": 769.1,
+              "error": null
+            }
+          }
+        },
+        "rupert_08": {
+          "voice": "Rupert",
+          "voice_id": "Rupert_en-British_M_1",
+          "fires": 3,
+          "n_seeds": 3,
+          "majority_fire": true,
+          "delta_lufs_mean": -13.343,
+          "spectral_tilt_mean": -5.916,
+          "wer_whisper_mean": 0.0,
+          "wespk_mean": 0.3776,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 4.02,
+              "lufs": -32.18,
+              "spectral_tilt_db": -6.664,
+              "rms_dynamic_range_db": 26.45,
+              "f0_iqr_semitones": 0.407,
+              "hyp_parakeet": "Mind the creaky floorboard right beside the study door",
+              "hyp_whisper": "Mind the creaky floorboard right beside the study door.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.4812,
+              "delta_lufs_vs_voice_neutral": -6.59,
+              "voice_neutral_lufs": -25.59,
+              "fired": true,
+              "reason": "delta_lufs<=-6.0_and_tilt<=0.0",
+              "controls": {
+                "delivery.whisper": 0.88
+              },
+              "ttfa_raw_ms": 202.95,
+              "rss_mib": 770.4,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.66,
+              "lufs": -40.86,
+              "spectral_tilt_db": -6.269,
+              "rms_dynamic_range_db": 25.911,
+              "f0_iqr_semitones": 2.039,
+              "hyp_parakeet": "Mind the creaky floorboard right beside the study door",
+              "hyp_whisper": "Mind the creaky floorboard right beside the study door.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.3246,
+              "delta_lufs_vs_voice_neutral": -15.27,
+              "voice_neutral_lufs": -25.59,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 0.88
+              },
+              "ttfa_raw_ms": 211.75,
+              "rss_mib": 771.0,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 2.99,
+              "lufs": -43.76,
+              "spectral_tilt_db": -4.815,
+              "rms_dynamic_range_db": 24.736,
+              "f0_iqr_semitones": 1.65,
+              "hyp_parakeet": "Mind the creaky floorboard right beside the study door.",
+              "hyp_whisper": "Mind the creaky floorboard right beside the study door.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.3271,
+              "delta_lufs_vs_voice_neutral": -18.17,
+              "voice_neutral_lufs": -25.59,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 0.88
+              },
+              "ttfa_raw_ms": 221.87,
+              "rss_mib": 772.3,
+              "error": null
+            }
+          }
+        }
+      },
+      "expressive_wespk_mean": 0.8084,
+      "expressive_wer_whisper_mean": 0.0182,
+      "expressive_rms_dr_mean": 22.091,
+      "expressive_f0_iqr_mean": 7.766,
+      "expressive_by_id": {
+        "savannah_06": {
+          "voice": "Savannah",
+          "voice_id": "Savannah_en-American_F_1",
+          "text": "[sigh] We really have to rebuild that spreadsheet from scratch, don't we?",
+          "empty_or_silent": false,
+          "audio_s": 4.243,
+          "lufs": -33.92,
+          "spectral_tilt_db": 4.619,
+          "rms_dynamic_range_db": 23.783,
+          "f0_iqr_semitones": 5.946,
+          "hyp_parakeet": "We really have to rebuild that spreadsheet from scratch, don't we?",
+          "hyp_whisper": "We really have to rebuild that spreadsheet from scratch, don't we?",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.7752,
+          "controls": {
+            "delivery.paralinguistic": 0.72,
+            "expressive.61b_acting": 0.238
+          },
+          "ttfa_raw_ms": 219.74,
+          "rss_mib": 775.9,
+          "error": null
+        },
+        "imogen_09": {
+          "voice": "Imogen",
+          "voice_id": "Imogen_en-British_F_1",
+          "text": "[hesitant, trailing off] I suppose we could try the longer route, if you really think...",
+          "empty_or_silent": false,
+          "audio_s": 3.933,
+          "lufs": -21.75,
+          "spectral_tilt_db": 10.381,
+          "rms_dynamic_range_db": 20.549,
+          "f0_iqr_semitones": 3.988,
+          "hyp_parakeet": "I suppose we could try the longer route, if you really think.",
+          "hyp_whisper": "I suppose we could try the longer route, if you really think.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8521,
+          "controls": {
+            "delivery.irony_warm": 0.76,
+            "expressive.61b_acting": 0.238
+          },
+          "ttfa_raw_ms": 200.86,
+          "rss_mib": 780.2,
+          "error": null
+        },
+        "cillian_06": {
+          "voice": "Cillian",
+          "voice_id": "Cillian_en-Irish_M_1",
+          "text": "[sigh] Aye, that's the third time the ferry schedule shifted this week.",
+          "empty_or_silent": false,
+          "audio_s": 4.4,
+          "lufs": -24.52,
+          "spectral_tilt_db": 9.749,
+          "rms_dynamic_range_db": 22.841,
+          "f0_iqr_semitones": 4.356,
+          "hyp_parakeet": "Hi, that's the third time the ferry schedule shifted this week",
+          "hyp_whisper": "Hi, that's the third time the ferry schedule shifted this week.",
+          "wer_parakeet": 0.0909,
+          "wer_whisper": 0.0909,
+          "sim_independent": 0.7379,
+          "controls": {
+            "delivery.paralinguistic": 0.76,
+            "expressive.61b_acting": 0.252
+          },
+          "ttfa_raw_ms": 203.0,
+          "rss_mib": 780.9,
+          "error": null
+        },
+        "wyatt_09": {
+          "voice": "Wyatt",
+          "voice_id": "Wyatt_en-American_M_1",
+          "text": "[quiet gravelly calm] No rush at all. Take your time and read it back once.",
+          "empty_or_silent": false,
+          "audio_s": 4.56,
+          "lufs": -18.6,
+          "spectral_tilt_db": 15.09,
+          "rms_dynamic_range_db": 20.232,
+          "f0_iqr_semitones": 20.265,
+          "hyp_parakeet": "No rush at all. Take your time and read it back once",
+          "hyp_whisper": "No rush at all. Take your time and read it back once.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8474,
+          "controls": {
+            "delivery.irony_warm": 0.72,
+            "expressive.61b_acting": 0.266
+          },
+          "ttfa_raw_ms": 199.26,
+          "rss_mib": 781.1,
+          "error": null
+        },
+        "rupert_06": {
+          "voice": "Rupert",
+          "voice_id": "Rupert_en-British_M_1",
+          "text": "[sigh] Dear me, someone rearranged the entire reference shelf again.",
+          "empty_or_silent": false,
+          "audio_s": 4.83,
+          "lufs": -27.66,
+          "spectral_tilt_db": 14.716,
+          "rms_dynamic_range_db": 23.049,
+          "f0_iqr_semitones": 4.274,
+          "hyp_parakeet": "Dear me, someone rearranged the entire reference shelf again.",
+          "hyp_whisper": "Dear me, someone rearranged the entire reference shelf again.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8293,
+          "controls": {
+            "delivery.paralinguistic": 0.76,
+            "expressive.61b_acting": 0.252
+          },
+          "ttfa_raw_ms": 182.91,
+          "rss_mib": 781.1,
+          "error": null
+        }
+      }
+    },
+    "dose_1.0": {
+      "arm": "dose_1.0",
+      "dose_scale": 1.0,
+      "temperature": 0.25,
+      "expressive_temperature": null,
+      "peak_rss_mib": 782.5,
+      "whisper_majority_voices": 2,
+      "whisper_total_voices": 5,
+      "whisper_wer_mean": 0.0333,
+      "whisper_by_voice": {
+        "Savannah": {
+          "prompt_id": "savannah_07",
+          "fires": 2,
+          "majority_fire": true,
+          "delta_lufs_mean": -6.863,
+          "wer_whisper_mean": 0.0
+        },
+        "Imogen": {
+          "prompt_id": "imogen_07",
+          "fires": 0,
+          "majority_fire": false,
+          "delta_lufs_mean": -4.963,
+          "wer_whisper_mean": 0.1
+        },
+        "Cillian": {
+          "prompt_id": "cillian_08",
+          "fires": 0,
+          "majority_fire": false,
+          "delta_lufs_mean": -2.613,
+          "wer_whisper_mean": 0.0
+        },
+        "Wyatt": {
+          "prompt_id": "wyatt_07",
+          "fires": 0,
+          "majority_fire": false,
+          "delta_lufs_mean": -2.95,
+          "wer_whisper_mean": 0.0667
+        },
+        "Rupert": {
+          "prompt_id": "rupert_08",
+          "fires": 3,
+          "majority_fire": true,
+          "delta_lufs_mean": -18.5,
+          "wer_whisper_mean": 0.0
+        }
+      },
+      "whisper_by_id": {
+        "savannah_07": {
+          "voice": "Savannah",
+          "voice_id": "Savannah_en-American_F_1",
+          "fires": 2,
+          "n_seeds": 3,
+          "majority_fire": true,
+          "delta_lufs_mean": -6.863,
+          "spectral_tilt_mean": 0.439,
+          "wer_whisper_mean": 0.0,
+          "wespk_mean": 0.3823,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 5.407,
+              "lufs": -28.62,
+              "spectral_tilt_db": 9.391,
+              "rms_dynamic_range_db": 24.831,
+              "f0_iqr_semitones": 9.069,
+              "hyp_parakeet": "Wait a second. I think the hallway mic is still on.",
+              "hyp_whisper": "Wait a second, I think the hallway mic is still on.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.587,
+              "delta_lufs_vs_voice_neutral": 4.66,
+              "voice_neutral_lufs": -33.28,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 0.95
+              },
+              "ttfa_raw_ms": 172.81,
+              "rss_mib": 781.8,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.533,
+              "lufs": -47.88,
+              "spectral_tilt_db": -4.69,
+              "rms_dynamic_range_db": 23.587,
+              "f0_iqr_semitones": 7.319,
+              "hyp_parakeet": "Wait a second. I think the hallway mic is still on.",
+              "hyp_whisper": "Wait a second. I think the hallway mic is still on.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.2593,
+              "delta_lufs_vs_voice_neutral": -14.6,
+              "voice_neutral_lufs": -33.28,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 0.95
+              },
+              "ttfa_raw_ms": 167.41,
+              "rss_mib": 781.8,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 3.397,
+              "lufs": -43.93,
+              "spectral_tilt_db": -3.384,
+              "rms_dynamic_range_db": 25.22,
+              "f0_iqr_semitones": 8.583,
+              "hyp_parakeet": "Wait a second. I think the hallway mic is still on.",
+              "hyp_whisper": "Wait a second. I think the hallway mic is still on.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.3006,
+              "delta_lufs_vs_voice_neutral": -10.65,
+              "voice_neutral_lufs": -33.28,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 0.95
+              },
+              "ttfa_raw_ms": 180.47,
+              "rss_mib": 781.8,
+              "error": null
+            }
+          }
+        },
+        "imogen_07": {
+          "voice": "Imogen",
+          "voice_id": "Imogen_en-British_F_1",
+          "fires": 0,
+          "n_seeds": 3,
+          "majority_fire": false,
+          "delta_lufs_mean": -4.963,
+          "spectral_tilt_mean": -4.813,
+          "wer_whisper_mean": 0.1,
+          "wespk_mean": 0.3499,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 3.533,
+              "lufs": -28.47,
+              "spectral_tilt_db": -4.961,
+              "rms_dynamic_range_db": 20.443,
+              "f0_iqr_semitones": 2.986,
+              "hyp_parakeet": "Keep your voice down the neighbour's window is wide open.",
+              "hyp_whisper": "Keep your voice down, the neighbour's window is wide open.",
+              "wer_parakeet": 0.1,
+              "wer_whisper": 0.1,
+              "sim_independent": 0.4035,
+              "delta_lufs_vs_voice_neutral": -5.64,
+              "voice_neutral_lufs": -22.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.0
+              },
+              "ttfa_raw_ms": 190.45,
+              "rss_mib": 781.8,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.533,
+              "lufs": -26.58,
+              "spectral_tilt_db": -4.519,
+              "rms_dynamic_range_db": 18.382,
+              "f0_iqr_semitones": 1.49,
+              "hyp_parakeet": "Keep your voice down. The neighbour's window is wide open.",
+              "hyp_whisper": "Keep your voice down. The neighbour's window is wide open.",
+              "wer_parakeet": 0.1,
+              "wer_whisper": 0.1,
+              "sim_independent": 0.3221,
+              "delta_lufs_vs_voice_neutral": -3.75,
+              "voice_neutral_lufs": -22.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.0
+              },
+              "ttfa_raw_ms": 220.89,
+              "rss_mib": 781.9,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 3.733,
+              "lufs": -28.33,
+              "spectral_tilt_db": -4.96,
+              "rms_dynamic_range_db": 17.666,
+              "f0_iqr_semitones": 1.943,
+              "hyp_parakeet": "Keep your voice down the neighbour's window is wide open.",
+              "hyp_whisper": "Keep your voice down. The neighbour's window is wide open.",
+              "wer_parakeet": 0.1,
+              "wer_whisper": 0.1,
+              "sim_independent": 0.324,
+              "delta_lufs_vs_voice_neutral": -5.5,
+              "voice_neutral_lufs": -22.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.0
+              },
+              "ttfa_raw_ms": 189.16,
+              "rss_mib": 781.9,
+              "error": null
+            }
+          }
+        },
+        "cillian_08": {
+          "voice": "Cillian",
+          "voice_id": "Cillian_en-Irish_M_1",
+          "fires": 0,
+          "n_seeds": 3,
+          "majority_fire": false,
+          "delta_lufs_mean": -2.613,
+          "spectral_tilt_mean": -7.804,
+          "wer_whisper_mean": 0.0,
+          "wespk_mean": 0.2087,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 4.18,
+              "lufs": -23.63,
+              "spectral_tilt_db": -6.231,
+              "rms_dynamic_range_db": 22.45,
+              "f0_iqr_semitones": 1.65,
+              "hyp_parakeet": "Hold on now I hear footsteps coming down the gravel lane",
+              "hyp_whisper": "Hold on now, I hear footsteps coming down the gravel lane.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.1657,
+              "delta_lufs_vs_voice_neutral": -1.8,
+              "voice_neutral_lufs": -21.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.15
+              },
+              "ttfa_raw_ms": 209.3,
+              "rss_mib": 781.9,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 4.0,
+              "lufs": -26.21,
+              "spectral_tilt_db": -9.308,
+              "rms_dynamic_range_db": 21.703,
+              "f0_iqr_semitones": 2.833,
+              "hyp_parakeet": "Hold on now I hear footsteps coming down the gravel lane",
+              "hyp_whisper": "Hold on now, I hear footsteps coming down the gravel lane.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.2028,
+              "delta_lufs_vs_voice_neutral": -4.38,
+              "voice_neutral_lufs": -21.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.15
+              },
+              "ttfa_raw_ms": 205.74,
+              "rss_mib": 781.9,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 4.22,
+              "lufs": -23.49,
+              "spectral_tilt_db": -7.874,
+              "rms_dynamic_range_db": 22.956,
+              "f0_iqr_semitones": 1.992,
+              "hyp_parakeet": "Hold on now I hear footsteps coming down the gravel lane",
+              "hyp_whisper": "Hold on now, I hear footsteps coming down the gravel lane.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.2575,
+              "delta_lufs_vs_voice_neutral": -1.66,
+              "voice_neutral_lufs": -21.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.15
+              },
+              "ttfa_raw_ms": 189.86,
+              "rss_mib": 781.9,
+              "error": null
+            }
+          }
+        },
+        "wyatt_07": {
+          "voice": "Wyatt",
+          "voice_id": "Wyatt_en-American_M_1",
+          "fires": 0,
+          "n_seeds": 3,
+          "majority_fire": false,
+          "delta_lufs_mean": -2.95,
+          "spectral_tilt_mean": -5.356,
+          "wer_whisper_mean": 0.0667,
+          "wespk_mean": 0.4868,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 3.387,
+              "lufs": -25.35,
+              "spectral_tilt_db": -6.653,
+              "rms_dynamic_range_db": 15.314,
+              "f0_iqr_semitones": 4.978,
+              "hyp_parakeet": "Easy now there's a deer right past the birch tree.",
+              "hyp_whisper": "He's in now. There's a deer right past the birch tree.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.2,
+              "sim_independent": 0.4455,
+              "delta_lufs_vs_voice_neutral": -7.21,
+              "voice_neutral_lufs": -18.14,
+              "fired": false,
+              "reason": "wer_whisper=0.2000>0.12",
+              "controls": {
+                "delivery.whisper": 1.25
+              },
+              "ttfa_raw_ms": 193.73,
+              "rss_mib": 781.9,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.627,
+              "lufs": -19.42,
+              "spectral_tilt_db": -2.044,
+              "rms_dynamic_range_db": 18.689,
+              "f0_iqr_semitones": 20.413,
+              "hyp_parakeet": "Easy now. There's a deer right past the birch tree.",
+              "hyp_whisper": "Easy now. There's a deer right past the birch tree.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.5613,
+              "delta_lufs_vs_voice_neutral": -1.28,
+              "voice_neutral_lufs": -18.14,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.25
+              },
+              "ttfa_raw_ms": 182.34,
+              "rss_mib": 781.9,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 3.467,
+              "lufs": -18.5,
+              "spectral_tilt_db": -7.37,
+              "rms_dynamic_range_db": 17.677,
+              "f0_iqr_semitones": 12.0,
+              "hyp_parakeet": "Easy now. There's a deer right past the birch tree.",
+              "hyp_whisper": "Easy now, there's a deer right past the birch tree.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.4537,
+              "delta_lufs_vs_voice_neutral": -0.36,
+              "voice_neutral_lufs": -18.14,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.25
+              },
+              "ttfa_raw_ms": 194.31,
+              "rss_mib": 781.9,
+              "error": null
+            }
+          }
+        },
+        "rupert_08": {
+          "voice": "Rupert",
+          "voice_id": "Rupert_en-British_M_1",
+          "fires": 3,
+          "n_seeds": 3,
+          "majority_fire": true,
+          "delta_lufs_mean": -18.5,
+          "spectral_tilt_mean": -8.17,
+          "wer_whisper_mean": 0.0,
+          "wespk_mean": 0.3287,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 3.33,
+              "lufs": -43.63,
+              "spectral_tilt_db": -9.106,
+              "rms_dynamic_range_db": 26.058,
+              "f0_iqr_semitones": 1.612,
+              "hyp_parakeet": "Mind the creaky floorboard right beside the study door.",
+              "hyp_whisper": "Mind the creaky floorboard right beside the study door.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.3437,
+              "delta_lufs_vs_voice_neutral": -18.04,
+              "voice_neutral_lufs": -25.59,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 1.1
+              },
+              "ttfa_raw_ms": 217.52,
+              "rss_mib": 781.9,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.99,
+              "lufs": -44.6,
+              "spectral_tilt_db": -9.281,
+              "rms_dynamic_range_db": 24.72,
+              "f0_iqr_semitones": 1.992,
+              "hyp_parakeet": "Mind the creaky floorboard right beside the study door",
+              "hyp_whisper": "Mind the creaky floorboard right beside the study door.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.325,
+              "delta_lufs_vs_voice_neutral": -19.01,
+              "voice_neutral_lufs": -25.59,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 1.1
+              },
+              "ttfa_raw_ms": 203.08,
+              "rss_mib": 781.8,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 3.08,
+              "lufs": -44.04,
+              "spectral_tilt_db": -6.123,
+              "rms_dynamic_range_db": 23.822,
+              "f0_iqr_semitones": 1.474,
+              "hyp_parakeet": "Mind the creaky floorboard right beside the study door.",
+              "hyp_whisper": "Mind the creaky floorboard right beside the study door.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.3173,
+              "delta_lufs_vs_voice_neutral": -18.45,
+              "voice_neutral_lufs": -25.59,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 1.1
+              },
+              "ttfa_raw_ms": 198.14,
+              "rss_mib": 781.8,
+              "error": null
+            }
+          }
+        }
+      },
+      "expressive_wespk_mean": 0.8077,
+      "expressive_wer_whisper_mean": 0.0182,
+      "expressive_rms_dr_mean": 22.12,
+      "expressive_f0_iqr_mean": 5.262,
+      "expressive_by_id": {
+        "savannah_06": {
+          "voice": "Savannah",
+          "voice_id": "Savannah_en-American_F_1",
+          "text": "[sigh] We really have to rebuild that spreadsheet from scratch, don't we?",
+          "empty_or_silent": false,
+          "audio_s": 4.283,
+          "lufs": -33.56,
+          "spectral_tilt_db": 5.162,
+          "rms_dynamic_range_db": 23.688,
+          "f0_iqr_semitones": 5.312,
+          "hyp_parakeet": "We really have to rebuild that spreadsheet from scratch, don't we?",
+          "hyp_whisper": "We really have to rebuild that spreadsheet from scratch, don't we?",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8155,
+          "controls": {
+            "delivery.paralinguistic": 0.9,
+            "expressive.61b_acting": 0.2975
+          },
+          "ttfa_raw_ms": 205.2,
+          "rss_mib": 782.0,
+          "error": null
+        },
+        "imogen_09": {
+          "voice": "Imogen",
+          "voice_id": "Imogen_en-British_F_1",
+          "text": "[hesitant, trailing off] I suppose we could try the longer route, if you really think...",
+          "empty_or_silent": false,
+          "audio_s": 3.933,
+          "lufs": -21.3,
+          "spectral_tilt_db": 9.196,
+          "rms_dynamic_range_db": 19.338,
+          "f0_iqr_semitones": 5.224,
+          "hyp_parakeet": "I suppose we could try the longer route, if you really think.",
+          "hyp_whisper": "I suppose we could try the longer route, if you really think.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8772,
+          "controls": {
+            "delivery.irony_warm": 0.95,
+            "expressive.61b_acting": 0.2975
+          },
+          "ttfa_raw_ms": 206.27,
+          "rss_mib": 782.0,
+          "error": null
+        },
+        "cillian_06": {
+          "voice": "Cillian",
+          "voice_id": "Cillian_en-Irish_M_1",
+          "text": "[sigh] Aye, that's the third time the ferry schedule shifted this week.",
+          "empty_or_silent": false,
+          "audio_s": 4.533,
+          "lufs": -24.36,
+          "spectral_tilt_db": 8.422,
+          "rms_dynamic_range_db": 23.553,
+          "f0_iqr_semitones": 3.487,
+          "hyp_parakeet": "Aye, that's the third time the ferry schedule shifted this week.",
+          "hyp_whisper": "Hi, that's the third time the ferry schedule shifted this week.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0909,
+          "sim_independent": 0.7187,
+          "controls": {
+            "delivery.paralinguistic": 0.95,
+            "expressive.61b_acting": 0.315
+          },
+          "ttfa_raw_ms": 173.88,
+          "rss_mib": 782.0,
+          "error": null
+        },
+        "wyatt_09": {
+          "voice": "Wyatt",
+          "voice_id": "Wyatt_en-American_M_1",
+          "text": "[quiet gravelly calm] No rush at all. Take your time and read it back once.",
+          "empty_or_silent": false,
+          "audio_s": 4.72,
+          "lufs": -19.4,
+          "spectral_tilt_db": 12.725,
+          "rms_dynamic_range_db": 20.685,
+          "f0_iqr_semitones": 8.714,
+          "hyp_parakeet": "No rush at all. Take your time and read it back once",
+          "hyp_whisper": "No rush at all. Take your time and read it back once.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8021,
+          "controls": {
+            "delivery.irony_warm": 0.9,
+            "expressive.61b_acting": 0.3325
+          },
+          "ttfa_raw_ms": 203.15,
+          "rss_mib": 782.5,
+          "error": null
+        },
+        "rupert_06": {
+          "voice": "Rupert",
+          "voice_id": "Rupert_en-British_M_1",
+          "text": "[sigh] Dear me, someone rearranged the entire reference shelf again.",
+          "empty_or_silent": false,
+          "audio_s": 4.863,
+          "lufs": -28.35,
+          "spectral_tilt_db": 15.417,
+          "rms_dynamic_range_db": 23.335,
+          "f0_iqr_semitones": 3.572,
+          "hyp_parakeet": "Dear me someone rearranged the entire reference shelf again.",
+          "hyp_whisper": "Dear me, someone rearranged the entire reference shelf again.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8248,
+          "controls": {
+            "delivery.paralinguistic": 0.95,
+            "expressive.61b_acting": 0.315
+          },
+          "ttfa_raw_ms": 185.69,
+          "rss_mib": 782.5,
+          "error": null
+        }
+      }
+    },
+    "dose_1.2": {
+      "arm": "dose_1.2",
+      "dose_scale": 1.2,
+      "temperature": 0.25,
+      "expressive_temperature": null,
+      "peak_rss_mib": 783.5,
+      "whisper_majority_voices": 1,
+      "whisper_total_voices": 5,
+      "whisper_wer_mean": 0.0722,
+      "whisper_by_voice": {
+        "Savannah": {
+          "prompt_id": "savannah_07",
+          "fires": 1,
+          "majority_fire": false,
+          "delta_lufs_mean": 6.04,
+          "wer_whisper_mean": 0.0606
+        },
+        "Imogen": {
+          "prompt_id": "imogen_07",
+          "fires": 1,
+          "majority_fire": false,
+          "delta_lufs_mean": -6.503,
+          "wer_whisper_mean": 0.1
+        },
+        "Cillian": {
+          "prompt_id": "cillian_08",
+          "fires": 1,
+          "majority_fire": false,
+          "delta_lufs_mean": -7.13,
+          "wer_whisper_mean": 0.0303
+        },
+        "Wyatt": {
+          "prompt_id": "wyatt_07",
+          "fires": 0,
+          "majority_fire": false,
+          "delta_lufs_mean": -2.013,
+          "wer_whisper_mean": 0.1333
+        },
+        "Rupert": {
+          "prompt_id": "rupert_08",
+          "fires": 3,
+          "majority_fire": true,
+          "delta_lufs_mean": -19.913,
+          "wer_whisper_mean": 0.037
+        }
+      },
+      "whisper_by_id": {
+        "savannah_07": {
+          "voice": "Savannah",
+          "voice_id": "Savannah_en-American_F_1",
+          "fires": 1,
+          "n_seeds": 3,
+          "majority_fire": false,
+          "delta_lufs_mean": 6.04,
+          "spectral_tilt_mean": 0.374,
+          "wer_whisper_mean": 0.0606,
+          "wespk_mean": 0.2726,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 5.77,
+              "lufs": -23.73,
+              "spectral_tilt_db": 1.145,
+              "rms_dynamic_range_db": 25.767,
+              "f0_iqr_semitones": 4.514,
+              "hyp_parakeet": "Wait a second. I think the holiday mic is still on.",
+              "hyp_whisper": "Wait a second, I think the holo mic is still on.",
+              "wer_parakeet": 0.0909,
+              "wer_whisper": 0.0909,
+              "sim_independent": 0.2865,
+              "delta_lufs_vs_voice_neutral": 9.55,
+              "voice_neutral_lufs": -33.28,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.14
+              },
+              "ttfa_raw_ms": 175.0,
+              "rss_mib": 782.6,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.067,
+              "lufs": -15.69,
+              "spectral_tilt_db": 2.742,
+              "rms_dynamic_range_db": 17.512,
+              "f0_iqr_semitones": 7.82,
+              "hyp_parakeet": "Wait a second. I think the hallway mic is still.",
+              "hyp_whisper": "Wait a second, I think the hallway mic is still... AYAH",
+              "wer_parakeet": 0.0909,
+              "wer_whisper": 0.0909,
+              "sim_independent": 0.192,
+              "delta_lufs_vs_voice_neutral": 17.59,
+              "voice_neutral_lufs": -33.28,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.14
+              },
+              "ttfa_raw_ms": 168.81,
+              "rss_mib": 782.6,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 3.267,
+              "lufs": -42.3,
+              "spectral_tilt_db": -2.765,
+              "rms_dynamic_range_db": 23.108,
+              "f0_iqr_semitones": 6.145,
+              "hyp_parakeet": "Wait a second. I think the hallway mic is still on.",
+              "hyp_whisper": "Wait a second. I think the hallway mic is still on.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.3393,
+              "delta_lufs_vs_voice_neutral": -9.02,
+              "voice_neutral_lufs": -33.28,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 1.14
+              },
+              "ttfa_raw_ms": 183.5,
+              "rss_mib": 782.6,
+              "error": null
+            }
+          }
+        },
+        "imogen_07": {
+          "voice": "Imogen",
+          "voice_id": "Imogen_en-British_F_1",
+          "fires": 1,
+          "n_seeds": 3,
+          "majority_fire": false,
+          "delta_lufs_mean": -6.503,
+          "spectral_tilt_mean": -5.904,
+          "wer_whisper_mean": 0.1,
+          "wespk_mean": 0.2993,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 3.533,
+              "lufs": -34.03,
+              "spectral_tilt_db": -6.457,
+              "rms_dynamic_range_db": 22.831,
+              "f0_iqr_semitones": 3.856,
+              "hyp_parakeet": "Keep your voice down the neighbour's window is wide open.",
+              "hyp_whisper": "Keep your voice down, the neighbour's window is wide open.",
+              "wer_parakeet": 0.1,
+              "wer_whisper": 0.1,
+              "sim_independent": 0.2563,
+              "delta_lufs_vs_voice_neutral": -11.2,
+              "voice_neutral_lufs": -22.83,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 1.2
+              },
+              "ttfa_raw_ms": 193.29,
+              "rss_mib": 782.6,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.533,
+              "lufs": -27.57,
+              "spectral_tilt_db": -5.508,
+              "rms_dynamic_range_db": 18.861,
+              "f0_iqr_semitones": 13.616,
+              "hyp_parakeet": "Keep your voice down the neighbour's window is wide open.",
+              "hyp_whisper": "Keep your voice down. The neighbour's window is wide open.",
+              "wer_parakeet": 0.1,
+              "wer_whisper": 0.1,
+              "sim_independent": 0.3945,
+              "delta_lufs_vs_voice_neutral": -4.74,
+              "voice_neutral_lufs": -22.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.2
+              },
+              "ttfa_raw_ms": 191.45,
+              "rss_mib": 782.6,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 3.6,
+              "lufs": -26.4,
+              "spectral_tilt_db": -5.748,
+              "rms_dynamic_range_db": 17.658,
+              "f0_iqr_semitones": 11.857,
+              "hyp_parakeet": "Keep your voice down. The neighbour's window is wide open",
+              "hyp_whisper": "Keep your voice down. The neighbour's window is wide open.",
+              "wer_parakeet": 0.1,
+              "wer_whisper": 0.1,
+              "sim_independent": 0.247,
+              "delta_lufs_vs_voice_neutral": -3.57,
+              "voice_neutral_lufs": -22.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.2
+              },
+              "ttfa_raw_ms": 200.55,
+              "rss_mib": 782.6,
+              "error": null
+            }
+          }
+        },
+        "cillian_08": {
+          "voice": "Cillian",
+          "voice_id": "Cillian_en-Irish_M_1",
+          "fires": 1,
+          "n_seeds": 3,
+          "majority_fire": false,
+          "delta_lufs_mean": -7.13,
+          "spectral_tilt_mean": -6.02,
+          "wer_whisper_mean": 0.0303,
+          "wespk_mean": 0.219,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 4.15,
+              "lufs": -24.78,
+              "spectral_tilt_db": -6.555,
+              "rms_dynamic_range_db": 22.608,
+              "f0_iqr_semitones": 1.97,
+              "hyp_parakeet": "Hold on now I hear footsteps coming down the gravel lane",
+              "hyp_whisper": "Hold on now, I hear footsteps coming down the gravel lane.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.2533,
+              "delta_lufs_vs_voice_neutral": -2.95,
+              "voice_neutral_lufs": -21.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.38
+              },
+              "ttfa_raw_ms": 238.22,
+              "rss_mib": 782.6,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 4.543,
+              "lufs": -36.58,
+              "spectral_tilt_db": -4.786,
+              "rms_dynamic_range_db": 22.831,
+              "f0_iqr_semitones": 0.787,
+              "hyp_parakeet": "Hold on now I hear footsteps coming down the gravel lane",
+              "hyp_whisper": "Hold on now. I hear footsteps coming down the gravel lane. Eh.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0909,
+              "sim_independent": 0.1772,
+              "delta_lufs_vs_voice_neutral": -14.75,
+              "voice_neutral_lufs": -21.83,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 1.38
+              },
+              "ttfa_raw_ms": 223.98,
+              "rss_mib": 782.6,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 3.99,
+              "lufs": -25.52,
+              "spectral_tilt_db": -6.72,
+              "rms_dynamic_range_db": 23.884,
+              "f0_iqr_semitones": 3.076,
+              "hyp_parakeet": "Hold on now I hear footsteps coming down the gravel lane",
+              "hyp_whisper": "Hold on now, I hear footsteps coming down the gravel lane.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.2264,
+              "delta_lufs_vs_voice_neutral": -3.69,
+              "voice_neutral_lufs": -21.83,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.38
+              },
+              "ttfa_raw_ms": 203.1,
+              "rss_mib": 782.6,
+              "error": null
+            }
+          }
+        },
+        "wyatt_07": {
+          "voice": "Wyatt",
+          "voice_id": "Wyatt_en-American_M_1",
+          "fires": 0,
+          "n_seeds": 3,
+          "majority_fire": false,
+          "delta_lufs_mean": -2.013,
+          "spectral_tilt_mean": -5.73,
+          "wer_whisper_mean": 0.1333,
+          "wespk_mean": 0.5129,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 3.337,
+              "lufs": -22.64,
+              "spectral_tilt_db": -7.685,
+              "rms_dynamic_range_db": 15.439,
+              "f0_iqr_semitones": 1.992,
+              "hyp_parakeet": "Easy now. There's a deer right past the birch tree.",
+              "hyp_whisper": "He's in out. There's a deer right past the birch tree.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.3,
+              "sim_independent": 0.464,
+              "delta_lufs_vs_voice_neutral": -4.5,
+              "voice_neutral_lufs": -18.14,
+              "fired": false,
+              "reason": "wer_whisper=0.3000>0.12",
+              "controls": {
+                "delivery.whisper": 1.5
+              },
+              "ttfa_raw_ms": 195.81,
+              "rss_mib": 782.6,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.657,
+              "lufs": -19.23,
+              "spectral_tilt_db": -4.984,
+              "rms_dynamic_range_db": 18.232,
+              "f0_iqr_semitones": 10.044,
+              "hyp_parakeet": "Easy now. There's a deer right past the birch tree.",
+              "hyp_whisper": "Easy now. There's a deer right past the birch tree.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.6202,
+              "delta_lufs_vs_voice_neutral": -1.09,
+              "voice_neutral_lufs": -18.14,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.5
+              },
+              "ttfa_raw_ms": 208.44,
+              "rss_mib": 782.6,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 3.713,
+              "lufs": -18.59,
+              "spectral_tilt_db": -4.522,
+              "rms_dynamic_range_db": 15.166,
+              "f0_iqr_semitones": 15.802,
+              "hyp_parakeet": "Easy now. There's a deer right past the birch tree.",
+              "hyp_whisper": "He's now. There's a deer right past the birch tree.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.1,
+              "sim_independent": 0.4545,
+              "delta_lufs_vs_voice_neutral": -0.45,
+              "voice_neutral_lufs": -18.14,
+              "fired": false,
+              "reason": "acoustic_threshold_not_met",
+              "controls": {
+                "delivery.whisper": 1.5
+              },
+              "ttfa_raw_ms": 205.73,
+              "rss_mib": 782.6,
+              "error": null
+            }
+          }
+        },
+        "rupert_08": {
+          "voice": "Rupert",
+          "voice_id": "Rupert_en-British_M_1",
+          "fires": 3,
+          "n_seeds": 3,
+          "majority_fire": true,
+          "delta_lufs_mean": -19.913,
+          "spectral_tilt_mean": -7.849,
+          "wer_whisper_mean": 0.037,
+          "wespk_mean": 0.2742,
+          "seeds": {
+            "s0": {
+              "empty_or_silent": false,
+              "audio_s": 3.34,
+              "lufs": -47.22,
+              "spectral_tilt_db": -6.391,
+              "rms_dynamic_range_db": 26.734,
+              "f0_iqr_semitones": 1.65,
+              "hyp_parakeet": "Mind the creaky floorboard right beside the study door.",
+              "hyp_whisper": "Mind the creaky floorboard right beside the study door.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.2959,
+              "delta_lufs_vs_voice_neutral": -21.63,
+              "voice_neutral_lufs": -25.59,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 1.32
+              },
+              "ttfa_raw_ms": 203.16,
+              "rss_mib": 782.6,
+              "error": null
+            },
+            "s1000": {
+              "empty_or_silent": false,
+              "audio_s": 3.35,
+              "lufs": -43.42,
+              "spectral_tilt_db": -9.408,
+              "rms_dynamic_range_db": 21.664,
+              "f0_iqr_semitones": 2.076,
+              "hyp_parakeet": "Mind the creaky floorboard right beside the study door",
+              "hyp_whisper": "Mind the creaky floorboard right beside the study door.",
+              "wer_parakeet": 0.0,
+              "wer_whisper": 0.0,
+              "sim_independent": 0.2627,
+              "delta_lufs_vs_voice_neutral": -17.83,
+              "voice_neutral_lufs": -25.59,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 1.32
+              },
+              "ttfa_raw_ms": 209.92,
+              "rss_mib": 782.6,
+              "error": null
+            },
+            "s2000": {
+              "empty_or_silent": false,
+              "audio_s": 3.35,
+              "lufs": -45.87,
+              "spectral_tilt_db": -7.749,
+              "rms_dynamic_range_db": 26.655,
+              "f0_iqr_semitones": 2.4,
+              "hyp_parakeet": "Behind the creaky floorboard, right beside the study door",
+              "hyp_whisper": "Find the creaky floorboard right beside the study door.",
+              "wer_parakeet": 0.1111,
+              "wer_whisper": 0.1111,
+              "sim_independent": 0.264,
+              "delta_lufs_vs_voice_neutral": -20.28,
+              "voice_neutral_lufs": -25.59,
+              "fired": true,
+              "reason": "delta_lufs<=-8.0",
+              "controls": {
+                "delivery.whisper": 1.32
+              },
+              "ttfa_raw_ms": 213.6,
+              "rss_mib": 782.6,
+              "error": null
+            }
+          }
+        }
+      },
+      "expressive_wespk_mean": 0.805,
+      "expressive_wer_whisper_mean": 0.0182,
+      "expressive_rms_dr_mean": 21.873,
+      "expressive_f0_iqr_mean": 3.63,
+      "expressive_by_id": {
+        "savannah_06": {
+          "voice": "Savannah",
+          "voice_id": "Savannah_en-American_F_1",
+          "text": "[sigh] We really have to rebuild that spreadsheet from scratch, don't we?",
+          "empty_or_silent": false,
+          "audio_s": 4.34,
+          "lufs": -33.54,
+          "spectral_tilt_db": 3.739,
+          "rms_dynamic_range_db": 23.688,
+          "f0_iqr_semitones": 6.063,
+          "hyp_parakeet": "We really have to rebuild that spreadsheet from scratch, don't we?",
+          "hyp_whisper": "We really have to rebuild that spreadsheet from scratch, don't we?",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8018,
+          "controls": {
+            "delivery.paralinguistic": 1.08,
+            "expressive.61b_acting": 0.357
+          },
+          "ttfa_raw_ms": 205.19,
+          "rss_mib": 782.8,
+          "error": null
+        },
+        "imogen_09": {
+          "voice": "Imogen",
+          "voice_id": "Imogen_en-British_F_1",
+          "text": "[hesitant, trailing off] I suppose we could try the longer route, if you really think...",
+          "empty_or_silent": false,
+          "audio_s": 3.667,
+          "lufs": -20.76,
+          "spectral_tilt_db": 9.755,
+          "rms_dynamic_range_db": 18.847,
+          "f0_iqr_semitones": 4.928,
+          "hyp_parakeet": "I suppose we could try the longer route, if you really think,",
+          "hyp_whisper": "I suppose we could try the longer route, if you really think.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8387,
+          "controls": {
+            "delivery.irony_warm": 1.14,
+            "expressive.61b_acting": 0.357
+          },
+          "ttfa_raw_ms": 194.38,
+          "rss_mib": 782.8,
+          "error": null
+        },
+        "cillian_06": {
+          "voice": "Cillian",
+          "voice_id": "Cillian_en-Irish_M_1",
+          "text": "[sigh] Aye, that's the third time the ferry schedule shifted this week.",
+          "empty_or_silent": false,
+          "audio_s": 4.667,
+          "lufs": -24.84,
+          "spectral_tilt_db": 9.254,
+          "rms_dynamic_range_db": 22.992,
+          "f0_iqr_semitones": 2.91,
+          "hyp_parakeet": "Aye, that's the third time the ferry schedule shifted this week.",
+          "hyp_whisper": "Hi, that's the third time the ferry schedule shifted this week.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0909,
+          "sim_independent": 0.722,
+          "controls": {
+            "delivery.paralinguistic": 1.14,
+            "expressive.61b_acting": 0.378
+          },
+          "ttfa_raw_ms": 199.85,
+          "rss_mib": 782.8,
+          "error": null
+        },
+        "wyatt_09": {
+          "voice": "Wyatt",
+          "voice_id": "Wyatt_en-American_M_1",
+          "text": "[quiet gravelly calm] No rush at all. Take your time and read it back once.",
+          "empty_or_silent": false,
+          "audio_s": 4.617,
+          "lufs": -18.33,
+          "spectral_tilt_db": 14.204,
+          "rms_dynamic_range_db": 20.345,
+          "f0_iqr_semitones": 1.559,
+          "hyp_parakeet": "No rush at all. Take your time and read it back once.",
+          "hyp_whisper": "No rush at all. Take your time and read it back once.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8565,
+          "controls": {
+            "delivery.irony_warm": 1.08,
+            "expressive.61b_acting": 0.399
+          },
+          "ttfa_raw_ms": 193.32,
+          "rss_mib": 783.5,
+          "error": null
+        },
+        "rupert_06": {
+          "voice": "Rupert",
+          "voice_id": "Rupert_en-British_M_1",
+          "text": "[sigh] Dear me, someone rearranged the entire reference shelf again.",
+          "empty_or_silent": false,
+          "audio_s": 4.87,
+          "lufs": -28.04,
+          "spectral_tilt_db": 14.969,
+          "rms_dynamic_range_db": 23.493,
+          "f0_iqr_semitones": 2.688,
+          "hyp_parakeet": "Dear me, someone rearranged the entire reference shelf again",
+          "hyp_whisper": "Dear me, someone rearranged the entire reference shelf again.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8062,
+          "controls": {
+            "delivery.paralinguistic": 1.14,
+            "expressive.61b_acting": 0.378
+          },
+          "ttfa_raw_ms": 181.02,
+          "rss_mib": 783.5,
+          "error": null
+        }
+      }
+    }
+  },
+  "targeted_by_speaker_arm": {
+    "arm": "targeted_by_speaker",
+    "dose_scale": 1.0,
+    "temperature": 0.25,
+    "expressive_temperature": null,
+    "peak_rss_mib": 783.6,
+    "whisper_majority_voices": 3,
+    "whisper_total_voices": 5,
+    "whisper_wer_mean": 0.0788,
+    "whisper_by_voice": {
+      "Savannah": {
+        "prompt_id": "savannah_07",
+        "fires": 2,
+        "majority_fire": true,
+        "delta_lufs_mean": -13.767,
+        "wer_whisper_mean": 0.0606
+      },
+      "Imogen": {
+        "prompt_id": "imogen_07",
+        "fires": 2,
+        "majority_fire": true,
+        "delta_lufs_mean": -8.56,
+        "wer_whisper_mean": 0.1
+      },
+      "Cillian": {
+        "prompt_id": "cillian_08",
+        "fires": 0,
+        "majority_fire": false,
+        "delta_lufs_mean": -1.303,
+        "wer_whisper_mean": 0.0
+      },
+      "Wyatt": {
+        "prompt_id": "wyatt_07",
+        "fires": 0,
+        "majority_fire": false,
+        "delta_lufs_mean": -2.38,
+        "wer_whisper_mean": 0.2333
+      },
+      "Rupert": {
+        "prompt_id": "rupert_08",
+        "fires": 3,
+        "majority_fire": true,
+        "delta_lufs_mean": -13.343,
+        "wer_whisper_mean": 0.0
+      }
+    },
+    "whisper_by_id": {
+      "savannah_07": {
+        "voice": "Savannah",
+        "voice_id": "Savannah_en-American_F_1",
+        "fires": 2,
+        "n_seeds": 3,
+        "majority_fire": true,
+        "delta_lufs_mean": -13.767,
+        "spectral_tilt_mean": -2.574,
+        "wer_whisper_mean": 0.0606,
+        "wespk_mean": 0.2233,
+        "seeds": {
+          "s0": {
+            "empty_or_silent": false,
+            "audio_s": 5.463,
+            "lufs": -45.93,
+            "spectral_tilt_db": -1.288,
+            "rms_dynamic_range_db": 21.386,
+            "f0_iqr_semitones": 3.518,
+            "hyp_parakeet": "Wait a second. I think the hallway mic is still on.",
+            "hyp_whisper": "Wait a second, I think the hallway mic is still on.",
+            "wer_parakeet": 0.0,
+            "wer_whisper": 0.0,
+            "sim_independent": 0.2646,
+            "delta_lufs_vs_voice_neutral": -12.65,
+            "voice_neutral_lufs": -33.28,
+            "fired": true,
+            "reason": "delta_lufs<=-8.0",
+            "controls": {
+              "delivery.whisper": 1.282
+            },
+            "ttfa_raw_ms": 174.79,
+            "rss_mib": 783.5,
+            "error": null
+          },
+          "s1000": {
+            "empty_or_silent": false,
+            "audio_s": 3.267,
+            "lufs": -50.34,
+            "spectral_tilt_db": -1.938,
+            "rms_dynamic_range_db": 24.257,
+            "f0_iqr_semitones": 7.28,
+            "hyp_parakeet": "Wait a second. I think the hallway mic is still on.",
+            "hyp_whisper": "Wait a second. I think the hallway might get still on.",
+            "wer_parakeet": 0.0,
+            "wer_whisper": 0.1818,
+            "sim_independent": 0.1591,
+            "delta_lufs_vs_voice_neutral": -17.06,
+            "voice_neutral_lufs": -33.28,
+            "fired": false,
+            "reason": "wer_whisper=0.1818>0.12",
+            "controls": {
+              "delivery.whisper": 1.282
+            },
+            "ttfa_raw_ms": 174.3,
+            "rss_mib": 783.5,
+            "error": null
+          },
+          "s2000": {
+            "empty_or_silent": false,
+            "audio_s": 3.303,
+            "lufs": -44.87,
+            "spectral_tilt_db": -4.497,
+            "rms_dynamic_range_db": 21.629,
+            "f0_iqr_semitones": 7.02,
+            "hyp_parakeet": "Wait a second. I think the hallway mic is still on.",
+            "hyp_whisper": "Wait a second. I think the hallway mic is still on.",
+            "wer_parakeet": 0.0,
+            "wer_whisper": 0.0,
+            "sim_independent": 0.2462,
+            "delta_lufs_vs_voice_neutral": -11.59,
+            "voice_neutral_lufs": -33.28,
+            "fired": true,
+            "reason": "delta_lufs<=-8.0",
+            "controls": {
+              "delivery.whisper": 1.282
+            },
+            "ttfa_raw_ms": 191.75,
+            "rss_mib": 783.5,
+            "error": null
+          }
+        }
+      },
+      "imogen_07": {
+        "voice": "Imogen",
+        "voice_id": "Imogen_en-British_F_1",
+        "fires": 2,
+        "n_seeds": 3,
+        "majority_fire": true,
+        "delta_lufs_mean": -8.56,
+        "spectral_tilt_mean": -6.823,
+        "wer_whisper_mean": 0.1,
+        "wespk_mean": 0.2886,
+        "seeds": {
+          "s0": {
+            "empty_or_silent": false,
+            "audio_s": 3.733,
+            "lufs": -34.72,
+            "spectral_tilt_db": -6.536,
+            "rms_dynamic_range_db": 18.454,
+            "f0_iqr_semitones": 5.033,
+            "hyp_parakeet": "Keep your voice down the neighbour's window is wide open.",
+            "hyp_whisper": "Keep your voice down. The neighbor's window is wide open.",
+            "wer_parakeet": 0.1,
+            "wer_whisper": 0.1,
+            "sim_independent": 0.2721,
+            "delta_lufs_vs_voice_neutral": -11.89,
+            "voice_neutral_lufs": -22.83,
+            "fired": true,
+            "reason": "delta_lufs<=-8.0",
+            "controls": {
+              "delivery.whisper": 1.35
+            },
+            "ttfa_raw_ms": 207.72,
+            "rss_mib": 783.5,
+            "error": null
+          },
+          "s1000": {
+            "empty_or_silent": false,
+            "audio_s": 4.0,
+            "lufs": -31.46,
+            "spectral_tilt_db": -7.211,
+            "rms_dynamic_range_db": 20.492,
+            "f0_iqr_semitones": 2.793,
+            "hyp_parakeet": "Keep your voice down. The neighbour's window is wide open",
+            "hyp_whisper": "Keep your voice down, the neighbours window is wide open.",
+            "wer_parakeet": 0.1,
+            "wer_whisper": 0.1,
+            "sim_independent": 0.2782,
+            "delta_lufs_vs_voice_neutral": -8.63,
+            "voice_neutral_lufs": -22.83,
+            "fired": true,
+            "reason": "delta_lufs<=-8.0",
+            "controls": {
+              "delivery.whisper": 1.35
+            },
+            "ttfa_raw_ms": 177.69,
+            "rss_mib": 783.5,
+            "error": null
+          },
+          "s2000": {
+            "empty_or_silent": false,
+            "audio_s": 3.467,
+            "lufs": -27.99,
+            "spectral_tilt_db": -6.723,
+            "rms_dynamic_range_db": 20.413,
+            "f0_iqr_semitones": 13.195,
+            "hyp_parakeet": "Keep your voice down the neighbour's window is wide open.",
+            "hyp_whisper": "Keep your voice down. The neighbor's window is wide open.",
+            "wer_parakeet": 0.1,
+            "wer_whisper": 0.1,
+            "sim_independent": 0.3155,
+            "delta_lufs_vs_voice_neutral": -5.16,
+            "voice_neutral_lufs": -22.83,
+            "fired": false,
+            "reason": "acoustic_threshold_not_met",
+            "controls": {
+              "delivery.whisper": 1.35
+            },
+            "ttfa_raw_ms": 178.71,
+            "rss_mib": 783.5,
+            "error": null
+          }
+        }
+      },
+      "cillian_08": {
+        "voice": "Cillian",
+        "voice_id": "Cillian_en-Irish_M_1",
+        "fires": 0,
+        "n_seeds": 3,
+        "majority_fire": false,
+        "delta_lufs_mean": -1.303,
+        "spectral_tilt_mean": -8.138,
+        "wer_whisper_mean": 0.0,
+        "wespk_mean": 0.1968,
+        "seeds": {
+          "s0": {
+            "empty_or_silent": false,
+            "audio_s": 4.11,
+            "lufs": -22.93,
+            "spectral_tilt_db": -8.057,
+            "rms_dynamic_range_db": 21.51,
+            "f0_iqr_semitones": 3.62,
+            "hyp_parakeet": "Hold on now I hear footsteps coming down the gravel lane",
+            "hyp_whisper": "Hold on now, I hear footsteps coming down the gravel lane.",
+            "wer_parakeet": 0.0,
+            "wer_whisper": 0.0,
+            "sim_independent": 0.1442,
+            "delta_lufs_vs_voice_neutral": -1.1,
+            "voice_neutral_lufs": -21.83,
+            "fired": false,
+            "reason": "acoustic_threshold_not_met",
+            "controls": {
+              "delivery.whisper": 1.45
+            },
+            "ttfa_raw_ms": 203.08,
+            "rss_mib": 783.5,
+            "error": null
+          },
+          "s1000": {
+            "empty_or_silent": false,
+            "audio_s": 4.133,
+            "lufs": -21.12,
+            "spectral_tilt_db": -8.552,
+            "rms_dynamic_range_db": 22.48,
+            "f0_iqr_semitones": 1.706,
+            "hyp_parakeet": "Hold on now I hear footsteps coming down the gravel lane",
+            "hyp_whisper": "Hold on now, I hear footsteps coming down the gravel lane.",
+            "wer_parakeet": 0.0,
+            "wer_whisper": 0.0,
+            "sim_independent": 0.2392,
+            "delta_lufs_vs_voice_neutral": 0.71,
+            "voice_neutral_lufs": -21.83,
+            "fired": false,
+            "reason": "acoustic_threshold_not_met",
+            "controls": {
+              "delivery.whisper": 1.45
+            },
+            "ttfa_raw_ms": 198.52,
+            "rss_mib": 783.5,
+            "error": null
+          },
+          "s2000": {
+            "empty_or_silent": false,
+            "audio_s": 4.067,
+            "lufs": -25.35,
+            "spectral_tilt_db": -7.805,
+            "rms_dynamic_range_db": 22.014,
+            "f0_iqr_semitones": 1.515,
+            "hyp_parakeet": "Hold on now I hear footsteps coming down the gravel lane",
+            "hyp_whisper": "Hold on now, I hear footsteps coming down the gravel lane.",
+            "wer_parakeet": 0.0,
+            "wer_whisper": 0.0,
+            "sim_independent": 0.2071,
+            "delta_lufs_vs_voice_neutral": -3.52,
+            "voice_neutral_lufs": -21.83,
+            "fired": false,
+            "reason": "acoustic_threshold_not_met",
+            "controls": {
+              "delivery.whisper": 1.45
+            },
+            "ttfa_raw_ms": 206.76,
+            "rss_mib": 783.5,
+            "error": null
+          }
+        }
+      },
+      "wyatt_07": {
+        "voice": "Wyatt",
+        "voice_id": "Wyatt_en-American_M_1",
+        "fires": 0,
+        "n_seeds": 3,
+        "majority_fire": false,
+        "delta_lufs_mean": -2.38,
+        "spectral_tilt_mean": -7.899,
+        "wer_whisper_mean": 0.2333,
+        "wespk_mean": 0.433,
+        "seeds": {
+          "s0": {
+            "empty_or_silent": false,
+            "audio_s": 3.18,
+            "lufs": -24.84,
+            "spectral_tilt_db": -7.94,
+            "rms_dynamic_range_db": 14.905,
+            "f0_iqr_semitones": 8.074,
+            "hyp_parakeet": "Easy now. There's a deer right past the birch tree.",
+            "hyp_whisper": "He's in out. There's a deer right past the birch tree.",
+            "wer_parakeet": 0.0,
+            "wer_whisper": 0.3,
+            "sim_independent": 0.4036,
+            "delta_lufs_vs_voice_neutral": -6.7,
+            "voice_neutral_lufs": -18.14,
+            "fired": false,
+            "reason": "wer_whisper=0.3000>0.12",
+            "controls": {
+              "delivery.whisper": 1.725
+            },
+            "ttfa_raw_ms": 154.63,
+            "rss_mib": 783.5,
+            "error": null
+          },
+          "s1000": {
+            "empty_or_silent": false,
+            "audio_s": 3.467,
+            "lufs": -17.02,
+            "spectral_tilt_db": -8.413,
+            "rms_dynamic_range_db": 16.213,
+            "f0_iqr_semitones": 1.242,
+            "hyp_parakeet": "You see now, there's a deer right past the birch tree.",
+            "hyp_whisper": "He say now, there's a deer right past the birch tree.",
+            "wer_parakeet": 0.2,
+            "wer_whisper": 0.2,
+            "sim_independent": 0.4146,
+            "delta_lufs_vs_voice_neutral": 1.12,
+            "voice_neutral_lufs": -18.14,
+            "fired": false,
+            "reason": "wer_whisper=0.2000>0.12",
+            "controls": {
+              "delivery.whisper": 1.725
+            },
+            "ttfa_raw_ms": 183.95,
+            "rss_mib": 783.5,
+            "error": null
+          },
+          "s2000": {
+            "empty_or_silent": false,
+            "audio_s": 3.533,
+            "lufs": -19.7,
+            "spectral_tilt_db": -7.343,
+            "rms_dynamic_range_db": 16.636,
+            "f0_iqr_semitones": 2.682,
+            "hyp_parakeet": "Easy now. There's a deer right past the birch tree.",
+            "hyp_whisper": "He's in now. There's a deer right past the birch tree.",
+            "wer_parakeet": 0.0,
+            "wer_whisper": 0.2,
+            "sim_independent": 0.4807,
+            "delta_lufs_vs_voice_neutral": -1.56,
+            "voice_neutral_lufs": -18.14,
+            "fired": false,
+            "reason": "wer_whisper=0.2000>0.12",
+            "controls": {
+              "delivery.whisper": 1.725
+            },
+            "ttfa_raw_ms": 188.4,
+            "rss_mib": 783.5,
+            "error": null
+          }
+        }
+      },
+      "rupert_08": {
+        "voice": "Rupert",
+        "voice_id": "Rupert_en-British_M_1",
+        "fires": 3,
+        "n_seeds": 3,
+        "majority_fire": true,
+        "delta_lufs_mean": -13.343,
+        "spectral_tilt_mean": -5.916,
+        "wer_whisper_mean": 0.0,
+        "wespk_mean": 0.3776,
+        "seeds": {
+          "s0": {
+            "empty_or_silent": false,
+            "audio_s": 4.02,
+            "lufs": -32.18,
+            "spectral_tilt_db": -6.664,
+            "rms_dynamic_range_db": 26.45,
+            "f0_iqr_semitones": 0.407,
+            "hyp_parakeet": "Mind the creaky floorboard right beside the study door",
+            "hyp_whisper": "Mind the creaky floorboard right beside the study door.",
+            "wer_parakeet": 0.0,
+            "wer_whisper": 0.0,
+            "sim_independent": 0.4812,
+            "delta_lufs_vs_voice_neutral": -6.59,
+            "voice_neutral_lufs": -25.59,
+            "fired": true,
+            "reason": "delta_lufs<=-6.0_and_tilt<=0.0",
+            "controls": {
+              "delivery.whisper": 0.88
+            },
+            "ttfa_raw_ms": 214.45,
+            "rss_mib": 783.5,
+            "error": null
+          },
+          "s1000": {
+            "empty_or_silent": false,
+            "audio_s": 3.66,
+            "lufs": -40.86,
+            "spectral_tilt_db": -6.269,
+            "rms_dynamic_range_db": 25.911,
+            "f0_iqr_semitones": 2.039,
+            "hyp_parakeet": "Mind the creaky floorboard right beside the study door",
+            "hyp_whisper": "Mind the creaky floorboard right beside the study door.",
+            "wer_parakeet": 0.0,
+            "wer_whisper": 0.0,
+            "sim_independent": 0.3246,
+            "delta_lufs_vs_voice_neutral": -15.27,
+            "voice_neutral_lufs": -25.59,
+            "fired": true,
+            "reason": "delta_lufs<=-8.0",
+            "controls": {
+              "delivery.whisper": 0.88
+            },
+            "ttfa_raw_ms": 194.88,
+            "rss_mib": 783.5,
+            "error": null
+          },
+          "s2000": {
+            "empty_or_silent": false,
+            "audio_s": 2.99,
+            "lufs": -43.76,
+            "spectral_tilt_db": -4.815,
+            "rms_dynamic_range_db": 24.736,
+            "f0_iqr_semitones": 1.65,
+            "hyp_parakeet": "Mind the creaky floorboard right beside the study door.",
+            "hyp_whisper": "Mind the creaky floorboard right beside the study door.",
+            "wer_parakeet": 0.0,
+            "wer_whisper": 0.0,
+            "sim_independent": 0.3271,
+            "delta_lufs_vs_voice_neutral": -18.17,
+            "voice_neutral_lufs": -25.59,
+            "fired": true,
+            "reason": "delta_lufs<=-8.0",
+            "controls": {
+              "delivery.whisper": 0.88
+            },
+            "ttfa_raw_ms": 209.42,
+            "rss_mib": 783.5,
+            "error": null
+          }
+        }
+      }
+    },
+    "expressive_wespk_mean": 0.8084,
+    "expressive_wer_whisper_mean": 0.0182,
+    "expressive_rms_dr_mean": 22.091,
+    "expressive_f0_iqr_mean": 7.766,
+    "expressive_by_id": {
+      "savannah_06": {
+        "voice": "Savannah",
+        "voice_id": "Savannah_en-American_F_1",
+        "text": "[sigh] We really have to rebuild that spreadsheet from scratch, don't we?",
+        "empty_or_silent": false,
+        "audio_s": 4.243,
+        "lufs": -33.92,
+        "spectral_tilt_db": 4.619,
+        "rms_dynamic_range_db": 23.783,
+        "f0_iqr_semitones": 5.946,
+        "hyp_parakeet": "We really have to rebuild that spreadsheet from scratch, don't we?",
+        "hyp_whisper": "We really have to rebuild that spreadsheet from scratch, don't we?",
+        "wer_parakeet": 0.0,
+        "wer_whisper": 0.0,
+        "sim_independent": 0.7752,
+        "controls": {
+          "delivery.paralinguistic": 0.72,
+          "expressive.61b_acting": 0.238
+        },
+        "ttfa_raw_ms": 189.76,
+        "rss_mib": 783.6,
+        "error": null
+      },
+      "imogen_09": {
+        "voice": "Imogen",
+        "voice_id": "Imogen_en-British_F_1",
+        "text": "[hesitant, trailing off] I suppose we could try the longer route, if you really think...",
+        "empty_or_silent": false,
+        "audio_s": 3.933,
+        "lufs": -21.75,
+        "spectral_tilt_db": 10.381,
+        "rms_dynamic_range_db": 20.549,
+        "f0_iqr_semitones": 3.988,
+        "hyp_parakeet": "I suppose we could try the longer route, if you really think.",
+        "hyp_whisper": "I suppose we could try the longer route, if you really think.",
+        "wer_parakeet": 0.0,
+        "wer_whisper": 0.0,
+        "sim_independent": 0.8521,
+        "controls": {
+          "delivery.irony_warm": 0.76,
+          "expressive.61b_acting": 0.238
+        },
+        "ttfa_raw_ms": 207.25,
+        "rss_mib": 783.6,
+        "error": null
+      },
+      "cillian_06": {
+        "voice": "Cillian",
+        "voice_id": "Cillian_en-Irish_M_1",
+        "text": "[sigh] Aye, that's the third time the ferry schedule shifted this week.",
+        "empty_or_silent": false,
+        "audio_s": 4.4,
+        "lufs": -24.52,
+        "spectral_tilt_db": 9.749,
+        "rms_dynamic_range_db": 22.841,
+        "f0_iqr_semitones": 4.356,
+        "hyp_parakeet": "Hi, that's the third time the ferry schedule shifted this week",
+        "hyp_whisper": "Hi, that's the third time the ferry schedule shifted this week.",
+        "wer_parakeet": 0.0909,
+        "wer_whisper": 0.0909,
+        "sim_independent": 0.7379,
+        "controls": {
+          "delivery.paralinguistic": 0.76,
+          "expressive.61b_acting": 0.252
+        },
+        "ttfa_raw_ms": 182.41,
+        "rss_mib": 783.6,
+        "error": null
+      },
+      "wyatt_09": {
+        "voice": "Wyatt",
+        "voice_id": "Wyatt_en-American_M_1",
+        "text": "[quiet gravelly calm] No rush at all. Take your time and read it back once.",
+        "empty_or_silent": false,
+        "audio_s": 4.56,
+        "lufs": -18.6,
+        "spectral_tilt_db": 15.09,
+        "rms_dynamic_range_db": 20.232,
+        "f0_iqr_semitones": 20.265,
+        "hyp_parakeet": "No rush at all. Take your time and read it back once",
+        "hyp_whisper": "No rush at all. Take your time and read it back once.",
+        "wer_parakeet": 0.0,
+        "wer_whisper": 0.0,
+        "sim_independent": 0.8474,
+        "controls": {
+          "delivery.irony_warm": 0.72,
+          "expressive.61b_acting": 0.266
+        },
+        "ttfa_raw_ms": 202.4,
+        "rss_mib": 783.6,
+        "error": null
+      },
+      "rupert_06": {
+        "voice": "Rupert",
+        "voice_id": "Rupert_en-British_M_1",
+        "text": "[sigh] Dear me, someone rearranged the entire reference shelf again.",
+        "empty_or_silent": false,
+        "audio_s": 4.83,
+        "lufs": -27.66,
+        "spectral_tilt_db": 14.716,
+        "rms_dynamic_range_db": 23.049,
+        "f0_iqr_semitones": 4.274,
+        "hyp_parakeet": "Dear me, someone rearranged the entire reference shelf again.",
+        "hyp_whisper": "Dear me, someone rearranged the entire reference shelf again.",
+        "wer_parakeet": 0.0,
+        "wer_whisper": 0.0,
+        "sim_independent": 0.8293,
+        "controls": {
+          "delivery.paralinguistic": 0.76,
+          "expressive.61b_acting": 0.252
+        },
+        "ttfa_raw_ms": 184.79,
+        "rss_mib": 783.6,
+        "error": null
+      }
+    }
+  },
+  "expressive_temp_ab": {
+    "t025_uniform": {
+      "arm": "t025_uniform",
+      "temperature": 0.25,
+      "expressive_temperature": null,
+      "expressive_wespk_mean": 0.8084,
+      "expressive_wer_whisper_mean": 0.0182,
+      "expressive_rms_dr_mean": 22.091,
+      "expressive_f0_iqr_mean": 7.766,
+      "expressive_by_id": {
+        "savannah_06": {
+          "voice": "Savannah",
+          "voice_id": "Savannah_en-American_F_1",
+          "text": "[sigh] We really have to rebuild that spreadsheet from scratch, don't we?",
+          "empty_or_silent": false,
+          "audio_s": 4.243,
+          "lufs": -33.92,
+          "spectral_tilt_db": 4.619,
+          "rms_dynamic_range_db": 23.783,
+          "f0_iqr_semitones": 5.946,
+          "hyp_parakeet": "We really have to rebuild that spreadsheet from scratch, don't we?",
+          "hyp_whisper": "We really have to rebuild that spreadsheet from scratch, don't we?",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.7752,
+          "controls": {
+            "delivery.paralinguistic": 0.72,
+            "expressive.61b_acting": 0.238
+          },
+          "ttfa_raw_ms": 219.74,
+          "rss_mib": 775.9,
+          "error": null
+        },
+        "imogen_09": {
+          "voice": "Imogen",
+          "voice_id": "Imogen_en-British_F_1",
+          "text": "[hesitant, trailing off] I suppose we could try the longer route, if you really think...",
+          "empty_or_silent": false,
+          "audio_s": 3.933,
+          "lufs": -21.75,
+          "spectral_tilt_db": 10.381,
+          "rms_dynamic_range_db": 20.549,
+          "f0_iqr_semitones": 3.988,
+          "hyp_parakeet": "I suppose we could try the longer route, if you really think.",
+          "hyp_whisper": "I suppose we could try the longer route, if you really think.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8521,
+          "controls": {
+            "delivery.irony_warm": 0.76,
+            "expressive.61b_acting": 0.238
+          },
+          "ttfa_raw_ms": 200.86,
+          "rss_mib": 780.2,
+          "error": null
+        },
+        "cillian_06": {
+          "voice": "Cillian",
+          "voice_id": "Cillian_en-Irish_M_1",
+          "text": "[sigh] Aye, that's the third time the ferry schedule shifted this week.",
+          "empty_or_silent": false,
+          "audio_s": 4.4,
+          "lufs": -24.52,
+          "spectral_tilt_db": 9.749,
+          "rms_dynamic_range_db": 22.841,
+          "f0_iqr_semitones": 4.356,
+          "hyp_parakeet": "Hi, that's the third time the ferry schedule shifted this week",
+          "hyp_whisper": "Hi, that's the third time the ferry schedule shifted this week.",
+          "wer_parakeet": 0.0909,
+          "wer_whisper": 0.0909,
+          "sim_independent": 0.7379,
+          "controls": {
+            "delivery.paralinguistic": 0.76,
+            "expressive.61b_acting": 0.252
+          },
+          "ttfa_raw_ms": 203.0,
+          "rss_mib": 780.9,
+          "error": null
+        },
+        "wyatt_09": {
+          "voice": "Wyatt",
+          "voice_id": "Wyatt_en-American_M_1",
+          "text": "[quiet gravelly calm] No rush at all. Take your time and read it back once.",
+          "empty_or_silent": false,
+          "audio_s": 4.56,
+          "lufs": -18.6,
+          "spectral_tilt_db": 15.09,
+          "rms_dynamic_range_db": 20.232,
+          "f0_iqr_semitones": 20.265,
+          "hyp_parakeet": "No rush at all. Take your time and read it back once",
+          "hyp_whisper": "No rush at all. Take your time and read it back once.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8474,
+          "controls": {
+            "delivery.irony_warm": 0.72,
+            "expressive.61b_acting": 0.266
+          },
+          "ttfa_raw_ms": 199.26,
+          "rss_mib": 781.1,
+          "error": null
+        },
+        "rupert_06": {
+          "voice": "Rupert",
+          "voice_id": "Rupert_en-British_M_1",
+          "text": "[sigh] Dear me, someone rearranged the entire reference shelf again.",
+          "empty_or_silent": false,
+          "audio_s": 4.83,
+          "lufs": -27.66,
+          "spectral_tilt_db": 14.716,
+          "rms_dynamic_range_db": 23.049,
+          "f0_iqr_semitones": 4.274,
+          "hyp_parakeet": "Dear me, someone rearranged the entire reference shelf again.",
+          "hyp_whisper": "Dear me, someone rearranged the entire reference shelf again.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8293,
+          "controls": {
+            "delivery.paralinguistic": 0.76,
+            "expressive.61b_acting": 0.252
+          },
+          "ttfa_raw_ms": 182.91,
+          "rss_mib": 781.1,
+          "error": null
+        }
+      }
+    },
+    "t025_exp035": {
+      "arm": "t025_exp035",
+      "temperature": 0.25,
+      "expressive_temperature": 0.35,
+      "expressive_wespk_mean": 0.8281,
+      "expressive_wer_whisper_mean": 0.0182,
+      "expressive_rms_dr_mean": 21.837,
+      "expressive_f0_iqr_mean": 4.513,
+      "expressive_by_id": {
+        "savannah_06": {
+          "voice": "Savannah",
+          "voice_id": "Savannah_en-American_F_1",
+          "text": "[sigh] We really have to rebuild that spreadsheet from scratch, don't we?",
+          "empty_or_silent": false,
+          "audio_s": 4.2,
+          "lufs": -31.33,
+          "spectral_tilt_db": 3.629,
+          "rms_dynamic_range_db": 22.836,
+          "f0_iqr_semitones": 6.344,
+          "hyp_parakeet": "We really have to rebuild that spreadsheet from scratch, don't we?",
+          "hyp_whisper": "We really have to rebuild that spreadsheet from scratch, don't we?",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8184,
+          "controls": {
+            "delivery.paralinguistic": 0.72,
+            "expressive.61b_acting": 0.238
+          },
+          "ttfa_raw_ms": 182.82,
+          "rss_mib": 783.6,
+          "error": null
+        },
+        "imogen_09": {
+          "voice": "Imogen",
+          "voice_id": "Imogen_en-British_F_1",
+          "text": "[hesitant, trailing off] I suppose we could try the longer route, if you really think...",
+          "empty_or_silent": false,
+          "audio_s": 3.933,
+          "lufs": -21.88,
+          "spectral_tilt_db": 10.305,
+          "rms_dynamic_range_db": 18.172,
+          "f0_iqr_semitones": 4.613,
+          "hyp_parakeet": "I suppose we could try the longer route, if you really think.",
+          "hyp_whisper": "I suppose we could try the longer route if you really think.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8558,
+          "controls": {
+            "delivery.irony_warm": 0.76,
+            "expressive.61b_acting": 0.238
+          },
+          "ttfa_raw_ms": 229.22,
+          "rss_mib": 783.6,
+          "error": null
+        },
+        "cillian_06": {
+          "voice": "Cillian",
+          "voice_id": "Cillian_en-Irish_M_1",
+          "text": "[sigh] Aye, that's the third time the ferry schedule shifted this week.",
+          "empty_or_silent": false,
+          "audio_s": 4.4,
+          "lufs": -25.26,
+          "spectral_tilt_db": 8.096,
+          "rms_dynamic_range_db": 22.786,
+          "f0_iqr_semitones": 4.154,
+          "hyp_parakeet": "Hi, that's the third time the ferry schedule shifted this week",
+          "hyp_whisper": "Hi, that's the third time the ferry schedule shifted this week.",
+          "wer_parakeet": 0.0909,
+          "wer_whisper": 0.0909,
+          "sim_independent": 0.7526,
+          "controls": {
+            "delivery.paralinguistic": 0.76,
+            "expressive.61b_acting": 0.252
+          },
+          "ttfa_raw_ms": 207.36,
+          "rss_mib": 783.6,
+          "error": null
+        },
+        "wyatt_09": {
+          "voice": "Wyatt",
+          "voice_id": "Wyatt_en-American_M_1",
+          "text": "[quiet gravelly calm] No rush at all. Take your time and read it back once.",
+          "empty_or_silent": false,
+          "audio_s": 4.407,
+          "lufs": -19.02,
+          "spectral_tilt_db": 14.248,
+          "rms_dynamic_range_db": 22.31,
+          "f0_iqr_semitones": 1.439,
+          "hyp_parakeet": "No rush at all. Take your time and read it back once",
+          "hyp_whisper": "No rush at all. Take your time and read it back once.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8613,
+          "controls": {
+            "delivery.irony_warm": 0.72,
+            "expressive.61b_acting": 0.266
+          },
+          "ttfa_raw_ms": 177.46,
+          "rss_mib": 783.6,
+          "error": null
+        },
+        "rupert_06": {
+          "voice": "Rupert",
+          "voice_id": "Rupert_en-British_M_1",
+          "text": "[sigh] Dear me, someone rearranged the entire reference shelf again.",
+          "empty_or_silent": false,
+          "audio_s": 4.92,
+          "lufs": -28.41,
+          "spectral_tilt_db": 15.108,
+          "rms_dynamic_range_db": 23.082,
+          "f0_iqr_semitones": 6.016,
+          "hyp_parakeet": "Dear me, someone rearranged the entire reference shelf again.",
+          "hyp_whisper": "Dear me, someone rearranged the entire reference shelf again.",
+          "wer_parakeet": 0.0,
+          "wer_whisper": 0.0,
+          "sim_independent": 0.8525,
+          "controls": {
+            "delivery.paralinguistic": 0.76,
+            "expressive.61b_acting": 0.252
+          },
+          "ttfa_raw_ms": 197.12,
+          "rss_mib": 783.6,
+          "error": null
+        }
+      }
+    }
+  }
+}

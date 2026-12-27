@@ -1,0 +1,9 @@
+{
+  "schema": "voiceai.gguf_export/1",
+  "ckpt_name": "pilot_lora_all_v1",
+  "outtype": "q4_0-exp-q8_0-mix",
+  "gguf_vol_path": "/gguf/pilot_lora_all_v1-q4_0-exp-q8_0-mix.gguf",
+  "gguf_size_mb": 632.71,
+  "sha256": "89f11a24e0d6188c29932ec8db00895d55c06bbd9914a9af44070f1a3d989102",
+  "elapsed_s": 31.0
+}

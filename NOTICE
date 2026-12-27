@@ -1,0 +1,9 @@
+ZONOS3-Mini-Vibrant
+Copyright 2026 Arudchayan (https://github.com/arudchayan/zonos3-mini-vibrant)
+
+This project builds on the following upstream open-source components:
+- Zyphra/ZONOS3-Mini & Zyphra/ZONOS3-Small model weights: Apache License 2.0 (Zyphra, Inc.)
+- Zyphra/ZONOS3 inference runtime (servers/ggml, tools/convert_gguf.py): MIT License, Copyright (c) 2026 Zyphra, Inc.
+- Zyphra/ZONOS3_finetuning: Apache License 2.0 (Zyphra, Inc.)
+- ZONOS3-Mini Technical Report: Gabriel Clark, Sofian Mejjoute, George Close, Beren Millidge (arXiv:2611.16525)
+- Upstream real-human training mixes referenced (NOT redistributed here): LibriTTS-R (CC-BY-4.0), HiFi-TTS (CC-BY-4.0)

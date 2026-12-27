@@ -1,0 +1,9 @@
+{
+  "schema": "voiceai.gguf_export/1",
+  "ckpt_name": "pilot_full_muon_v1",
+  "outtype": "q8_0",
+  "gguf_vol_path": "/gguf/pilot_full_muon_v1-q8_0.gguf",
+  "gguf_size_mb": 999.34,
+  "sha256": "0cd46f63bc330ec287f40d0a7683cd451946cb05318152a09cad95e0febe3436",
+  "elapsed_s": 27.0
+}

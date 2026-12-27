@@ -1,0 +1,251 @@
+{
+  "schema": "voiceai.stage0_teacher_smoke/1",
+  "modal_runs": [
+    {
+      "app": "ap-exv9sAgaS6xeZ9pv6DiFIZ",
+      "action": "prewarm",
+      "q8_bytes": 59416920304,
+      "total_bytes": 69252224050,
+      "manifest_sha256": "6729c53c9c0623a711f0fd231b953f5fe9e93ee79382b1f56303a76eb301fbb0"
+    },
+    {
+      "app": "ap-FDiAVyYVd4kGoL8egZJDin",
+      "action": "synth_part1",
+      "clean": 65,
+      "warmup_s": 167.3,
+      "synth_s": 25.4,
+      "synth_h_per_gpu_h": 12.4,
+      "est_usd": 0.21
+    },
+    {
+      "app": "ap-BsWH22HaxpuFRhpBn89lVW",
+      "action": "synth_part2_resume",
+      "clean": 55,
+      "warmup_s": 84.5,
+      "synth_s": 25.4,
+      "synth_h_per_gpu_h": 10.48,
+      "est_usd": 0.12
+    }
+  ],
+  "total_h100_est_usd": 0.33,
+  "qc_report": {
+    "schema": "voiceai.qc_report/1",
+    "source": "data\\voice_lab\\distill_runs\\stage0_smoke_v1\\stage0_smoke_v1\\manifest_raw.jsonl",
+    "total": 120,
+    "kept": 81,
+    "rejected": 39,
+    "yield_pct": 67.5,
+    "clean_audio_hours": 0.124,
+    "yield_gate_pass": true,
+    "reject_counts": {
+      "wer_exceeded": 23,
+      "low_wespk": 18,
+      "clause_or_repeat_drop": 1
+    }
+  },
+  "zac1_parity": [
+    {
+      "ok": true,
+      "codes_shape": [
+        79,
+        10
+      ],
+      "delayed_shape": [
+        88,
+        10
+      ],
+      "decoded_duration_s": 5.267,
+      "ref_duration_s": 5.267,
+      "wespeaker_parity": 0.9567,
+      "lag_samples": 0,
+      "lag_ms": 0.0,
+      "gain_fit": 0.7252,
+      "snr_db": 10.76,
+      "log_mel_l1": 0.8451,
+      "stage0_gate_pass": true,
+      "recommendation": "direct_codes_ok",
+      "voice": "Savannah_en-American_F_1",
+      "prompt_id": "s0_d0ab7e9bd2f7"
+    },
+    {
+      "ok": true,
+      "codes_shape": [
+        89,
+        10
+      ],
+      "delayed_shape": [
+        98,
+        10
+      ],
+      "decoded_duration_s": 5.933,
+      "ref_duration_s": 5.933,
+      "wespeaker_parity": 0.9256,
+      "lag_samples": 0,
+      "lag_ms": 0.0,
+      "gain_fit": 0.6772,
+      "snr_db": 9.15,
+      "log_mel_l1": 0.6333,
+      "stage0_gate_pass": true,
+      "recommendation": "direct_codes_ok",
+      "voice": "Imogen_en-British_F_1",
+      "prompt_id": "s0_ace8f796ee27"
+    },
+    {
+      "ok": true,
+      "codes_shape": [
+        84,
+        10
+      ],
+      "delayed_shape": [
+        93,
+        10
+      ],
+      "decoded_duration_s": 5.6,
+      "ref_duration_s": 5.6,
+      "wespeaker_parity": 0.9473,
+      "lag_samples": 0,
+      "lag_ms": 0.0,
+      "gain_fit": 0.6224,
+      "snr_db": 8.26,
+      "log_mel_l1": 0.679,
+      "stage0_gate_pass": true,
+      "recommendation": "direct_codes_ok",
+      "voice": "Jett_en-energetic_M_1",
+      "prompt_id": "s0_01cc6c86f708"
+    },
+    {
+      "ok": true,
+      "codes_shape": [
+        81,
+        10
+      ],
+      "delayed_shape": [
+        90,
+        10
+      ],
+      "decoded_duration_s": 5.4,
+      "ref_duration_s": 5.4,
+      "wespeaker_parity": 0.9531,
+      "lag_samples": 0,
+      "lag_ms": 0.0,
+      "gain_fit": 0.6835,
+      "snr_db": 8.74,
+      "log_mel_l1": 0.9342,
+      "stage0_gate_pass": true,
+      "recommendation": "direct_codes_ok",
+      "voice": "Cillian_en-Irish_M_1",
+      "prompt_id": "s0_63a2df7f2b7e"
+    },
+    {
+      "ok": true,
+      "codes_shape": [
+        108,
+        10
+      ],
+      "delayed_shape": [
+        117,
+        10
+      ],
+      "decoded_duration_s": 7.2,
+      "ref_duration_s": 7.2,
+      "wespeaker_parity": 0.9094,
+      "lag_samples": -1,
+      "lag_ms": -0.02,
+      "gain_fit": 0.6948,
+      "snr_db": 9.64,
+      "log_mel_l1": 0.7023,
+      "stage0_gate_pass": true,
+      "recommendation": "direct_codes_ok",
+      "voice": "Wyatt_en-American_M_1",
+      "prompt_id": "s0_b7702dadd46b"
+    },
+    {
+      "ok": true,
+      "codes_shape": [
+        93,
+        10
+      ],
+      "delayed_shape": [
+        102,
+        10
+      ],
+      "decoded_duration_s": 6.2,
+      "ref_duration_s": 6.2,
+      "wespeaker_parity": 0.9159,
+      "lag_samples": -1,
+      "lag_ms": -0.02,
+      "gain_fit": 0.7437,
+      "snr_db": 10.53,
+      "log_mel_l1": 0.8449,
+      "stage0_gate_pass": true,
+      "recommendation": "direct_codes_ok",
+      "voice": "Rupert_en-British_M_1",
+      "prompt_id": "s0_53bf55310cf2"
+    }
+  ],
+  "by_voice": {
+    "Cillian": {
+      "n": 20,
+      "kept": 14,
+      "mean_wespk": 0.7864,
+      "min_wespk": 0.3435
+    },
+    "Imogen": {
+      "n": 20,
+      "kept": 15,
+      "mean_wespk": 0.8576,
+      "min_wespk": 0.4826
+    },
+    "Jett": {
+      "n": 20,
+      "kept": 12,
+      "mean_wespk": 0.7969,
+      "min_wespk": 0.513
+    },
+    "Rupert": {
+      "n": 20,
+      "kept": 14,
+      "mean_wespk": 0.849,
+      "min_wespk": 0.5759
+    },
+    "Savannah": {
+      "n": 20,
+      "kept": 13,
+      "mean_wespk": 0.8305,
+      "min_wespk": 0.5336
+    },
+    "Wyatt": {
+      "n": 20,
+      "kept": 13,
+      "mean_wespk": 0.8239,
+      "min_wespk": 0.4478
+    }
+  },
+  "by_bucket": {
+    "adversarial": {
+      "n": 18,
+      "kept": 15,
+      "mean_dur_s": 5.737
+    },
+    "expressive": {
+      "n": 36,
+      "kept": 25,
+      "mean_dur_s": 5.696
+    },
+    "literal_negative": {
+      "n": 18,
+      "kept": 17,
+      "mean_dur_s": 5.115
+    },
+    "neutral": {
+      "n": 24,
+      "kept": 20,
+      "mean_dur_s": 6.406
+    },
+    "short_ack": {
+      "n": 24,
+      "kept": 4,
+      "mean_dur_s": 1.164
+    }
+  }
+}

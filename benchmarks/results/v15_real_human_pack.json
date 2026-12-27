@@ -1,0 +1,17 @@
+{
+  "schema": "voiceai.v15_real_human_pack/1",
+  "pt_path": "/vol/processed/v15_real_human_ccby.pt",
+  "size_mb": 14.64,
+  "examples": 4395,
+  "libritts_r_collected": 4200,
+  "hifi_tts_collected": 195,
+  "libritts_r_speakers": 215,
+  "hifi_tts_speakers": 3,
+  "total_speakers": 218,
+  "hours": 7.4257,
+  "max_seq_len": 318,
+  "anchor_swaps": 2590,
+  "skipped": {},
+  "elapsed_s": 2026.6,
+  "est_l4_usd": 0.45
+}

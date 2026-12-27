@@ -1,0 +1,107 @@
+{
+  "agreement": {
+    "schema": "voiceai.reencoded_agreement/1",
+    "run_id": "stage1_pilot_v1",
+    "examples_total": 8422,
+    "examples_replaced": 8422,
+    "examples_skipped": 0,
+    "overall_token_agreement": 0.24593,
+    "per_codebook_agreement": {
+      "cb0": 0.53881,
+      "cb1": 0.40816,
+      "cb2": 0.2621,
+      "cb3": 0.25917,
+      "cb4": 0.29727,
+      "cb5": 0.16664,
+      "cb6": 0.1319,
+      "cb7": 0.12175,
+      "cb8": 0.11734,
+      "cb9": 0.15623
+    },
+    "frame_length_mismatch_count": 0,
+    "frame_length_delta_mean": 0.0,
+    "elapsed_s": 1008.1,
+    "est_l4_usd": 0.224
+  },
+  "train": {
+    "schema": "voiceai.train_report/2",
+    "ckpt_name": "pilot_reencoded_muon_v1",
+    "reencoded_control": true,
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "compute_capability": [
+      8,
+      0
+    ],
+    "step0_val_loss": 5.2056,
+    "best_val": {
+      "step": 500,
+      "train": 4.6326,
+      "val": 4.5147
+    },
+    "val_curve": [
+      {
+        "step": 0,
+        "train": null,
+        "val": 5.2056
+      },
+      {
+        "step": 50,
+        "train": 4.953,
+        "val": 4.8939
+      },
+      {
+        "step": 100,
+        "train": 4.6906,
+        "val": 4.6994
+      },
+      {
+        "step": 150,
+        "train": 4.6595,
+        "val": 4.6236
+      },
+      {
+        "step": 200,
+        "train": 4.552,
+        "val": 4.5828
+      },
+      {
+        "step": 250,
+        "train": 4.4452,
+        "val": 4.5551
+      },
+      {
+        "step": 300,
+        "train": 4.6339,
+        "val": 4.5364
+      },
+      {
+        "step": 350,
+        "train": 4.4703,
+        "val": 4.5249
+      },
+      {
+        "step": 400,
+        "train": 4.507,
+        "val": 4.5179
+      },
+      {
+        "step": 450,
+        "train": 4.4492,
+        "val": 4.5153
+      },
+      {
+        "step": 500,
+        "train": 4.6326,
+        "val": 4.5147
+      }
+    ],
+    "elapsed_s": 1298.9,
+    "est_a100_usd": 0.758
+  },
+  "export": {
+    "gguf_vol_path": "/gguf/pilot_reencoded_muon_v1-q4_0-exp-q8_0-mix.gguf",
+    "gguf_size_mb": 632.71,
+    "sha256": "5537e8d4d4f4105c4ad5b836c0913cd356331958e31b66f0b582039ad0d2be0b",
+    "elapsed_s": 46.5
+  }
+}

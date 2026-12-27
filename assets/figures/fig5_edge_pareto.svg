@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" role="img" aria-labelledby="title desc">
+  <title id="title">Local Laptop Edge Speed / Latency Pareto Frontier</title>
+  <desc id="desc">Measured RTF p50 vs raw TTFA p50 (log scale) across ZONOS3-Mini-Vibrant (+steer), stock ZONOS3-Mini, and competing local TTS engines on RTX 3050 4GB + i5-11400H.</desc>
+  <rect x="0.00" y="0.00" width="980.00" height="520.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.00"/>
+  <rect x="0.00" y="0.00" width="980.00" height="4.00" fill="#0072B2"/>
+  <text x="32.00" y="34.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0F172A" text-anchor="start">Figure 5 · Laptop Edge Speed / Latency Pareto (RTX 3050 4 GB · i5-11400H · 32 GB RAM)</text>
+  <text x="32.00" y="54.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start">Bubble area scales with peak RSS (MiB). s1–s3: eval-v1 (n=120); stock/tuned/other: sweep36 (n=36).</text>
+  <line x1="32.00" y1="488.00" x2="948.00" y2="488.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="32.00" y="506.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#64748B" text-anchor="start">Sources: v15_wave3_gate.json (eval-v1, n=120), wave35_vram_ab.json (sweep36, n=36), r5_challenger_bakeoff.json (sweep36, n=36).</text>
+  <rect x="76.00" y="92.00" width="864.00" height="320.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00"/>
+  <rect x="76.00" y="351.87" width="93.41" height="60.13" fill="#009E73" opacity="0.110"/>
+  <line x1="169.41" y1="351.87" x2="169.41" y2="412.00" stroke="#009E73" stroke-width="1.40" stroke-dasharray="4,3"/>
+  <line x1="76.00" y1="351.87" x2="169.41" y2="351.87" stroke="#009E73" stroke-width="1.40" stroke-dasharray="4,3"/>
+  <text x="82.00" y="404.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#065F46" text-anchor="start">Target: ≤0.30×, ≤160ms</text>
+  <line x1="111.03" y1="92.00" x2="111.03" y2="412.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="111.03" y="430.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">0.2×</text>
+  <line x1="227.78" y1="92.00" x2="227.78" y2="412.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="227.78" y="430.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">0.4×</text>
+  <line x1="344.54" y1="92.00" x2="344.54" y2="412.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="344.54" y="430.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">0.6×</text>
+  <line x1="461.30" y1="92.00" x2="461.30" y2="412.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="461.30" y="430.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">0.8×</text>
+  <line x1="578.05" y1="92.00" x2="578.05" y2="412.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="578.05" y="430.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">1.0×</text>
+  <line x1="694.81" y1="92.00" x2="694.81" y2="412.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="694.81" y="430.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">1.2×</text>
+  <line x1="811.57" y1="92.00" x2="811.57" y2="412.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="811.57" y="430.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">1.4×</text>
+  <line x1="928.32" y1="92.00" x2="928.32" y2="412.00" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="928.32" y="430.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">1.6×</text>
+  <line x1="76.00" y1="392.64" x2="940.00" y2="392.64" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="68.00" y="396.64" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="end">100</text>
+  <line x1="76.00" y1="351.87" x2="940.00" y2="351.87" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="68.00" y="355.87" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="end">160</text>
+  <line x1="76.00" y1="313.16" x2="940.00" y2="313.16" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="68.00" y="317.16" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="end">250</text>
+  <line x1="76.00" y1="253.03" x2="940.00" y2="253.03" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="68.00" y="257.03" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="end">500</text>
+  <line x1="76.00" y1="192.90" x2="940.00" y2="192.90" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="68.00" y="196.90" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="end">1000</text>
+  <line x1="76.00" y1="132.77" x2="940.00" y2="132.77" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="68.00" y="136.77" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="end">2000</text>
+  <text x="508.00" y="451.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#334155" text-anchor="middle">RTF p50 (lower = faster; 1.0× = real-time)</text>
+  <text x="24.00" y="252.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#334155" text-anchor="middle" transform="rotate(-90.0 24.00 252.00)">Raw TTFA p50 (ms, log scale)</text>
+  <line x1="146.05" y1="361.54" x2="239.00" y2="237.00" stroke="#009E73" stroke-width="0.90" opacity="0.550"/>
+  <line x1="163.57" y1="360.64" x2="239.00" y2="257.00" stroke="#0072B2" stroke-width="0.90" opacity="0.550"/>
+  <line x1="146.05" y1="361.75" x2="239.00" y2="277.00" stroke="#0072B2" stroke-width="0.90" opacity="0.550"/>
+  <line x1="134.38" y1="366.83" x2="239.00" y2="297.00" stroke="#009E73" stroke-width="0.90" opacity="0.550"/>
+  <line x1="122.70" y1="371.06" x2="239.00" y2="317.00" stroke="#009E73" stroke-width="0.90" opacity="0.550"/>
+  <line x1="163.57" y1="376.43" x2="239.00" y2="342.00" stroke="#64748B" stroke-width="0.90" opacity="0.550"/>
+  <line x1="163.57" y1="382.62" x2="239.00" y2="365.00" stroke="#64748B" stroke-width="0.90" opacity="0.550"/>
+  <circle cx="146.05" cy="361.54" r="9.90" fill="#009E73" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="244.00" y="240.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="start">V1.5+steer s1 (n=120, 479 MiB)</text>
+  <circle cx="163.57" cy="360.64" r="9.58" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="244.00" y="260.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="start">V1.5+steer sw36 reuse=0 (673 MiB)</text>
+  <circle cx="146.05" cy="361.75" r="9.54" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="244.00" y="280.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="start">V1.5+steer sw36 reuse=1 (673 MiB)</text>
+  <circle cx="134.38" cy="366.83" r="9.81" fill="#009E73" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="244.00" y="300.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="start">V1.5+steer s2 (n=120, 357 MiB)</text>
+  <circle cx="122.70" cy="371.06" r="9.99" fill="#009E73" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="244.00" y="320.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="start">V1.5+steer s3 (n=120, 582 MiB)</text>
+  <circle cx="163.57" cy="376.43" r="9.57" fill="#64748B" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="244.00" y="345.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="start">Tuned zonos3-lean (sw36)</text>
+  <circle cx="163.57" cy="382.62" r="9.30" fill="#64748B" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="244.00" y="368.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="start">Stock zonos3-lean (sw36)</text>
+  <circle cx="426.27" cy="288.20" r="11.25" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="426.27" y="269.20" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="middle">Ming3 Q8 ICL (2,215 MiB VRAM)</text>
+  <circle cx="484.65" cy="198.25" r="15.53" fill="#CC79A7" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="484.65" y="174.25" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="middle">Lure Turbo mB (2,819 MiB VRAM)</text>
+  <circle cx="402.92" cy="201.21" r="15.43" fill="#CC79A7" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="402.92" y="230.21" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="middle">Lure Turbo mA</text>
+  <circle cx="426.27" cy="115.66" r="7.72" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="440.27" y="119.66" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="start">Supertonic3 CPU</text>
+  <circle cx="834.92" cy="202.71" r="7.32" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.40" opacity="0.820"/>
+  <text x="822.92" y="206.71" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0F172A" text-anchor="end">TinySpeech CPU (stalls=273)</text>
+  <rect x="695.00" y="248.00" width="232.00" height="152.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.00" rx="4.00" opacity="0.950"/>
+  <text x="705.00" y="265.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#0F172A" text-anchor="start">Engine Groups</text>
+  <circle cx="712.00" cy="278.00" r="4.80" fill="#009E73"/>
+  <text x="722.00" y="282.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#334155" text-anchor="start">V1.5+steer (3 seeds, n=120)</text>
+  <circle cx="712.00" cy="294.00" r="4.80" fill="#0072B2"/>
+  <text x="722.00" y="298.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#334155" text-anchor="start">V1.5+steer (sweep36 VRAM A/B)</text>
+  <circle cx="712.00" cy="310.00" r="4.80" fill="#64748B"/>
+  <text x="722.00" y="314.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#334155" text-anchor="start">Stock / Tuned zonos3-lean (sw36)</text>
+  <circle cx="712.00" cy="326.00" r="4.80" fill="#D55E00"/>
+  <text x="722.00" y="330.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#334155" text-anchor="start">Other local GPU/CPU TTS (sw36)</text>
+  <line x1="705.00" y1="340.00" x2="917.00" y2="340.00" stroke="#E2E8F0" stroke-width="0.90"/>
+  <text x="705.00" y="355.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="start">Peak RSS (MiB):</text>
+  <circle cx="801.62" cy="367.00" r="9.62" fill="#64748B" stroke="#64748B" stroke-width="0.90" opacity="0.320"/>
+  <text x="801.62" y="393.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="middle">800</text>
+  <circle cx="838.83" cy="367.00" r="13.60" fill="#64748B" stroke="#64748B" stroke-width="0.90" opacity="0.320"/>
+  <text x="838.83" y="393.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="middle">1600</text>
+  <circle cx="883.43" cy="367.00" r="17.00" fill="#64748B" stroke="#64748B" stroke-width="0.90" opacity="0.320"/>
+  <text x="883.43" y="393.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="400" fill="#64748B" text-anchor="middle">2500</text>
+</svg>

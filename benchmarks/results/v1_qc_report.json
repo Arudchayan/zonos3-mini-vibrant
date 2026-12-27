@@ -1,0 +1,103 @@
+{
+  "schema": "voiceai.qc_report/3",
+  "run_id": "v1_expansion",
+  "gpu": "NVIDIA L40S",
+  "shards": [
+    "shard_00",
+    "shard_01",
+    "shard_02",
+    "shard_03",
+    "shard_04",
+    "shard_05",
+    "shard_06",
+    "shard_07",
+    "shard_08"
+  ],
+  "asr_model": "faster-whisper large-v3-turbo (fp16, num_workers=6)",
+  "anchors_loaded": 123,
+  "thresholds": {
+    "min_dur_s": 0.35,
+    "max_dur_s": 25.0,
+    "max_dur_short_ack_s": 2.2,
+    "max_wer_general": 0.05,
+    "max_wer_short_ack_and_literal": 0.0,
+    "min_wespk_normal": 0.65,
+    "min_wespk_expressive": 0.6,
+    "min_wespk_short_ack_lt_1p8s": 0.45,
+    "reject_missing_anchor": true
+  },
+  "total": 22500,
+  "kept": 15763,
+  "rejected": 6737,
+  "yield_pct": 70.06,
+  "raw_audio_hours": 32.3432,
+  "clean_audio_hours": 21.9085,
+  "yield_gate_pass": true,
+  "missing_anchor_count": 386,
+  "missing_anchor_voices": [
+    "v1_syn_f_04",
+    "v1_syn_f_46",
+    "v1_syn_m_09"
+  ],
+  "bucket_stats": {
+    "adversarial": {
+      "total": 2929,
+      "kept": 401,
+      "yield_pct": 13.69
+    },
+    "expressive": {
+      "total": 8617,
+      "kept": 6474,
+      "yield_pct": 75.13
+    },
+    "literal_negative": {
+      "total": 2672,
+      "kept": 2443,
+      "yield_pct": 91.43
+    },
+    "neutral": {
+      "total": 3290,
+      "kept": 2860,
+      "yield_pct": 86.93
+    },
+    "short_ack": {
+      "total": 4992,
+      "kept": 3585,
+      "yield_pct": 71.81
+    }
+  },
+  "speaker_type_stats": {
+    "voice_design": {
+      "total": 15723,
+      "kept": 10774,
+      "yield_pct": 68.52
+    },
+    "voiceai_ref": {
+      "total": 6777,
+      "kept": 4989,
+      "yield_pct": 73.62
+    }
+  },
+  "mean_wespk_by_bucket": {
+    "adversarial": 0.8759,
+    "expressive": 0.8269,
+    "literal_negative": 0.8654,
+    "neutral": 0.8806,
+    "short_ack": 0.5916
+  },
+  "reject_counts": {
+    "wer_exceeded": 5515,
+    "low_wespk": 1486,
+    "missing_anchor": 386,
+    "too_long_short_ack": 380,
+    "clause_or_repeat_drop": 96,
+    "teacher_runaway": 34,
+    "empty_or_too_short": 23,
+    "teacher_empty": 19,
+    "literal_word_missing": 19,
+    "too_long_runaway": 6,
+    "clipped": 3
+  },
+  "elapsed_s": 2258.4,
+  "est_l40s_usd": 1.129
+}

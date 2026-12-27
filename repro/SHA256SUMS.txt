@@ -1,0 +1,25 @@
+# ZONOS3-Mini-Vibrant (v1.5.0) Release Checksums (SHA-256)
+# Format: <sha256>  <relative-path-under-model-root>
+# Local model root verified on 2026-12-27: E:\C-overflow\voiceai-bench\models\zonos3-mini
+#
+# NOTE (remote-only artifact, NOT present locally in distill/):
+#   distill/v15-model.safetensors  (1690.26 MB, Modal volume /vol/checkpoints/v15/v15-model.safetensors)
+#   Recorded Modal export SHA-256 (benchmarks/results/v15_train_summary.json -> exports.safetensors.sha256):
+#     07d9dfc614843479bede2bada44e69d713c333aebab0b47441fd7f3e476777cb
+#
+# V1.5 primary release & steering artifacts (live local SHA-256):
+334e47df523239c0d859bb65cef6d64abfbf28caee4bcf85ce2e777ab93eb3bb  distill/v15-q4_0-exp-q8_0-mix.gguf
+1ac3cc188228ef8a0c86daf4673f77395e2dacbf7b4ea3a00782cc3b98903d68  distill/v15-q8_0.gguf
+b9e416b9b48c234bab2b06b72ca616544da3bf952a2075a2a9ee9333f7de12fc  distill/v15-step1200-q4_0-exp-q8_0-mix.gguf
+ba8fe808d86057e6cf9c7d630b5857c50d80c9b529896739caf3141985884e3a  distill/v15-step1800-q4_0-exp-q8_0-mix.gguf
+432b180591463d15586f2c4151971a5d6b984f477e47f6e5c0f152175be0043b  distill/steer_v15.gguf
+#
+# V1 S2a comparison checkpoints (live local SHA-256):
+3ea8eea9c6001f1b6938783722f46ca8bda0ad5c09ed3f5c80d66ecf4a84ad55  distill/v1_s2a-q4_0-exp-q8_0-mix.gguf
+5538c214be37291a1f02531523034165cf86b1a23eb15685374301b529f4c62f  distill/v1_s2a-q8_0.gguf
+#
+# Upstream Zyphra/ZONOS3-Mini companion GGUFs (live local SHA-256):
+66fceb6d73a8c30bde80249e4112bb308380ab7f3384fa11c8e4048115e4ceec  gguf/backbone-ptq.gguf
+834e5b70b88294afc3c702a478487e0664dcc6b574c16fc6167d72444aabeafd  gguf/zac-keep2.gguf
+9539f340b70be246005403b9c254732e180e85e0b3c57fb1973f0d6bc6c59bdc  gguf/spk-encoder.gguf
+6e8e3f86e89a09801ce083b9286f43263ec696acfaff72e25aca537aa9efa90c  gguf/steer.gguf

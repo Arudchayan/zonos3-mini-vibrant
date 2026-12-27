@@ -1,0 +1,65 @@
+{
+  "schema": "voiceai.hf_space_podium_deck/1",
+  "title": "ZONOS3-Mini-Vibrant Podium Arena — Sample Deck (Metadata Only)",
+  "version": "sample0000000000000000000000000000000000000000000000000000000000",
+  "seed": 20261227,
+  "studio": true,
+  "podium": true,
+  "staging_required": true,
+  "axes": [
+    ["intelligibility", "Intelligibility (1–5)"],
+    ["breathing_emotion", "Breathing & Emotion (1–5)"],
+    ["timing_phrasing", "Timing & Phrasing (1–5)"],
+    ["voice_match", "Voice Match (1–5)"],
+    ["artifacts", "Cleanliness / No Artifacts (1–5)"]
+  ],
+  "defects": [
+    "dropped_word",
+    "repeated_word",
+    "tag_read_aloud",
+    "voice_drift",
+    "clipped_breath",
+    "robotic"
+  ],
+  "groups": [
+    {
+      "id": "sample_whisper_01",
+      "number": 1,
+      "voice": "Savannah",
+      "bucket": "expressive",
+      "custom": false,
+      "text": "[whisper] Keep your voice low until the hallway door clicks shut.",
+      "clips": [
+        {"id": "s001_A", "label": "A", "audio_url": null},
+        {"id": "s001_B", "label": "B", "audio_url": null},
+        {"id": "s001_C", "label": "C", "audio_url": null}
+      ]
+    },
+    {
+      "id": "sample_short_ack_01",
+      "number": 2,
+      "voice": "Wyatt",
+      "bucket": "short_ack",
+      "custom": false,
+      "text": "Got it, thanks.",
+      "clips": [
+        {"id": "s002_A", "label": "A", "audio_url": null},
+        {"id": "s002_B", "label": "B", "audio_url": null},
+        {"id": "s002_C", "label": "C", "audio_url": null}
+      ]
+    },
+    {
+      "id": "sample_neutral_01",
+      "number": 3,
+      "voice": "Imogen",
+      "bucket": "neutral",
+      "custom": false,
+      "text": "The forecast calls for light rain across the harbor later tonight.",
+      "clips": [
+        {"id": "s003_A", "label": "A", "audio_url": null},
+        {"id": "s003_B", "label": "B", "audio_url": null},
+        {"id": "s003_C", "label": "C", "audio_url": null}
+      ]
+    }
+  ]
+}

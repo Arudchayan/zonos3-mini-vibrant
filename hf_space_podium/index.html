@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'; media-src 'self' data: blob:; img-src 'none'; script-src 'self'; style-src 'self';">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZONOS3-Mini-Vibrant Podium Arena</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap header">
+  <div>
+    <h1 id="deckTitle">ZONOS3-Mini-Vibrant Podium Arena</h1>
+    <p class="sub">
+      $0 static zero-GPU Space · -23 LUFS matched · Keys:
+      <b>1–4</b> play · <b>Space</b> pause · <b>A–C</b> cycle rank · <b>T</b> all-tied ·
+      <b>Y/P/N</b> cue hit · <b>←/→</b> nav
+    </p>
+  </div>
+  <div class="hdr-btns">
+    <button type="button" id="copyBtn" class="ghost">Copy JSON</button>
+    <button type="button" id="exportBtn" class="primary">Download JSON</button>
+  </div>
+</header>
+
+<section class="wrap banner" aria-label="Community multi-rater validation notice">
+  <div class="banner-title">Community Multi-Rater Validation</div>
+  <p class="banner-body">
+    The initial 24-card deck currently reflects <b>n = 1</b> author-rater (24 cards; expressive <b>Cue Hit?</b> unrated).
+    Help validate ZONOS3-Mini-Vibrant independently by ranking clips blindly and submitting your downloaded JSON file.
+    <b>Zero tracking, zero server upload, zero answer key in this page.</b> Ratings save only in your browser's
+    <code>localStorage</code> until you export them.
+  </p>
+</section>
+
+<section class="wrap controls-bar" aria-label="Deck and rater controls">
+  <div class="control-group">
+    <label for="raterInput" class="ctrl-label">Anonymous rater alias (optional):</label>
+    <input id="raterInput" type="text" maxlength="64" placeholder="e.g. listener-01" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="control-group">
+    <label for="deckFileInput" class="file-btn">Load local deck.json</label>
+    <input id="deckFileInput" class="sr-only" type="file" accept=".json,application/json">
+    <button type="button" id="resetBtn" class="ghost small-btn">Reset ratings</button>
+  </div>
+</section>
+
+<div id="statusNotice" class="wrap notice hidden" role="status" aria-live="polite"></div>
+
+<div class="wrap prog-wrap">
+  <progress id="progBar" max="100" value="0" aria-label="Ranking progress"></progress>
+  <div class="prog-meta">
+    <span id="progText">0 / 0 voted · Cue Hit 0 / 0</span>
+    <button type="button" id="jumpBtn" class="link-btn">Jump to unanswered</button>
+  </div>
+</div>
+
+<main class="wrap" id="app"></main>
+
+<footer class="wrap nav-bar">
+  <button type="button" id="prevBtn" class="ghost">← Previous</button>
+  <span id="cardCounter" class="counter">Card 0 of 0</span>
+  <button type="button" id="nextBtn" class="ghost">Next →</button>
+</footer>
+
+<footer class="wrap credits">
+  Credits: Built on <a href="https://huggingface.co/Zyphra/ZONOS3-Mini" target="_blank" rel="noopener noreferrer">Zyphra / ZONOS3-Mini</a>
+  (MIT License, © 2026 Zyphra, Inc.). Space code: Apache-2.0.
+  See <a href="PROVENANCE_AND_PRIVACY.md">PROVENANCE_AND_PRIVACY.md</a>.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

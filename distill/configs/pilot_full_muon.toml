@@ -1,0 +1,20 @@
+# Stage 1B Pilot: Conservative full-model Muon (release LR x 0.02, FP32 master weights).
+# Run on A100/L4 (NEVER Hopper H100/H200 without TileLang CUDA 12.8).
+finetune_method = "full"
+steps = 500
+batch_size = 8
+grad_accum = 2
+warmup_steps = 50
+lr_scale = 0.02
+val_fraction = 0.08
+eval_every = 50
+save_every = 0
+seed = 20261226
+split_seed = 20261226
+p_embedding = 0.9
+p_reference = 0.0
+embedding_other_clip = 0.0
+condition_dropout = 0.2
+qb_update = false
+compile = false
+export_merged = true

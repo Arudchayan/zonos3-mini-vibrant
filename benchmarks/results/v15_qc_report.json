@@ -1,0 +1,66 @@
+{
+  "schema": "voiceai.v15_qc_report/1",
+  "shards": [
+    "v15_extra_00",
+    "v15_extra_01",
+    "shard_00",
+    "shard_01",
+    "shard_02",
+    "shard_03",
+    "shard_04",
+    "shard_05",
+    "shard_06",
+    "shard_07",
+    "shard_08"
+  ],
+  "anchors_loaded": 276,
+  "total": 26250,
+  "kept": 19270,
+  "yield_pct": 73.41,
+  "whisper_kept": 978,
+  "clean_audio_hours": 28.1799,
+  "bucket_stats": {
+    "adversarial": {
+      "total": 3679,
+      "kept": 2083,
+      "yield_pct": 56.62
+    },
+    "expressive": {
+      "total": 9929,
+      "kept": 7791,
+      "yield_pct": 78.47
+    },
+    "literal_negative": {
+      "total": 3047,
+      "kept": 2794,
+      "yield_pct": 91.7
+    },
+    "neutral": {
+      "total": 3665,
+      "kept": 3184,
+      "yield_pct": 86.88
+    },
+    "short_ack": {
+      "total": 5930,
+      "kept": 3418,
+      "yield_pct": 57.64
+    }
+  },
+  "reject_counts": {
+    "wer_exceeded": 2476,
+    "low_wespk": 1574,
+    "wer_exceeded_itn": 1546,
+    "too_long_short_ack": 1082,
+    "short_ack_post_gap_babble": 935,
+    "clause_or_repeat_drop": 83,
+    "teacher_runaway": 43,
+    "empty_or_too_short": 27,
+    "literal_word_missing": 24,
+    "teacher_empty": 22,
+    "adv_digit_recall": 14,
+    "too_long_runaway": 7,
+    "clipped": 5
+  },
+  "elapsed_s": 1581.7,
+  "est_l40s_usd": 0.791
+}
