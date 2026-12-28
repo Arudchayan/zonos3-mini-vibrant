@@ -278,7 +278,7 @@ def build_fig1() -> str:
     s0 = v15["val_curve"][0]["val"]
     sf = v15["best_val"]["val"]
     svg.text(ax0 + 8, lin(s0, y_min, y_max, ay1, ay0) - 6, f"step 0: {s0:.4f}", size=10.0, fill=C["blue"], weight="600")
-    svg.text(ax1 - 6, lin(sf, y_min, y_max, ay1, ay0) + 17, f"best: {sf:.4f} (−{s0 - sf:.4f})", size=10.0, fill=C["blue"], weight="700", anchor="end")
+    svg.text(ax1 - 10, lin(sf, y_min, y_max, ay1, ay0) + 21, f"best: {sf:.4f} (−{s0 - sf:.4f})", size=10.0, fill=C["blue"], weight="700", anchor="end")
 
     # Legend Panel A
     svg.rect(ax0 + 188, ay0 + 26, 178, 44, fill="#FFFFFF", stroke=C["grid"], rx=4, opacity=0.94)

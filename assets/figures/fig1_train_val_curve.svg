@@ -86,7 +86,7 @@
   <circle cx="571.50" cy="292.65" r="3.00" fill="#0072B2" stroke="#FFFFFF" stroke-width="0.90"/>
   <circle cx="598.00" cy="292.66" r="3.00" fill="#0072B2" stroke="#FFFFFF" stroke-width="0.90"/>
   <text x="76.00" y="124.41" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#0072B2" text-anchor="start">step 0: 5.1552</text>
-  <text x="592.00" y="309.66" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#0072B2" text-anchor="end">best: 4.1066 (−1.0486)</text>
+  <text x="588.00" y="313.66" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#0072B2" text-anchor="end">best: 4.1066 (−1.0486)</text>
   <rect x="256.00" y="134.00" width="178.00" height="44.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.00" rx="4.00" opacity="0.940"/>
   <line x1="266.00" y1="148.00" x2="288.00" y2="148.00" stroke="#0072B2" stroke-width="2.60"/>
   <circle cx="277.00" cy="148.00" r="2.80" fill="#0072B2"/>

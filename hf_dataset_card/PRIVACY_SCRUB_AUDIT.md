@@ -1,7 +1,7 @@
 # Privacy & Redistribution Scrub Audit — Scrubbed Synthetic ZAC-1 Dataset
 
 **Scope:** Governs any public release of the `ZONOS3-Mini-Vibrant` (`ArudchayanMAN/zonos3-vibrant-zac1`) synthetic distillation dataset described in [`README.md`](README.md).
-**Audit status:** Design & policy rules verified against training/packing scripts (`distill/modal_v15_real_speech_pack.py`, `distill/hf_v15_qc_pack.py`, `distill/hf_v15_sota_teacher.py`, `.gitignore`). **No dataset files have been uploaded online.**
+**Audit status:** Design & policy rules verified against training/packing scripts (`distill/modal_v15_real_speech_pack.py`, `distill/hf_v15_qc_pack.py`, `distill/hf_v15_sota_teacher.py`, `.gitignore`). **Verified prior to public upload of `v15_synth_dedup_16304.pt` (synthetic-only Apache-2.0 subset).**
 
 ---
 
@@ -30,7 +30,7 @@
 
 ## 2. Deduplication Verification Note
 
-Before publishing the synthetic dataset, remove the `4,110` upsampled duplicate rows documented in [`v15_pack_report.json`](../../benchmarks/results/v15_pack_report.json) and [`steer_v15_report.json`](../../benchmarks/results/steer_v15_report.json):
+Before publishing the synthetic dataset, remove the `4,110` upsampled duplicate rows documented in [`v15_pack_report.json`](v15_pack_report.json) and [`steer_v15_report.json`](steer_v15_report.json):
 - `v15_synth_balanced.pt` packed rows: **`20,414`**
 - Upsampled duplicates (`2,649` expressive + `1,461` whisper): **`4,110`**
 - **Unique deduplicated synthetic rows to publish:** **`16,304`**
