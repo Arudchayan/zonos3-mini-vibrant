@@ -1,7 +1,7 @@
 ---
 title: ZONOS3-Mini-Vibrant Audio Showcase
 emoji: 🎧
-colorFrom: emerald
+colorFrom: green
 colorTo: indigo
 sdk: static
 app_file: index.html
