@@ -1,80 +1,55 @@
 # ZONOS3-Mini-Vibrant `v1.5.0` — Release Notes
 
-**Release type:** Open Apache-2.0 expressive distillation + V1.5-native 5-direction steering bundle (`steer_v15.gguf`) + standalone `tag_steer_adapter.py` + reproducible evaluation package.
-**Date:** 2026-12-27
+**Apache-2.0 expressive fine-tune of `Zyphra/ZONOS3-Mini` (886M / ~100M active) + V1.5-native 5-direction Layer-9 steering bundle (`steer_v15.gguf`) + standalone `tag_steer_adapter.py`.**
 
-> **Release status note:** All release artifacts are staged locally under `release/` and `<MODEL_DIR>/distill/` (workstation path `E:\C-overflow\voiceai-bench\models\zonos3-mini\distill\`). Nothing has been pushed or uploaded automatically.
-
----
-
-## Highlights
-
-- **Distilled directly in ZAC-1 token space (`$2.451` A100-80GB, `2,400` Full-Muon steps):**
-  - Trained `Zyphra/ZONOS3-Mini` on `20,414` balanced synthetic examples (`30.71 h`, `272` speakers; `16,304` unique prior to upsampling `4,110` expressive/whisper rows) from `Zyphra/ZONOS3-Small` (61B MoE teacher) plus `2,783` CC-BY-4.0 real human examples (`216` speakers, `12.0%` share).
-  - Monotonic validation loss: `5.1552 → 4.1066` (`-1.0486` drop, `0` NaN/Inf).
-- **Public Benchmarks vs 61B Teacher (`1,140/1,140` non-null single-batch Modal L4 scoring):**
-  - **EmergentTTS-Eval (`n=180`):** `v15_mix` recovers **`39.23%`** of the `61B Teacher` WeSpk gap (`0.7883 → 0.8406` vs `0.9216`, `+0.0522`, `p=1.874e-29`), **`97.42%`** of the Audiobox CE gap (`6.1981 → 6.2849` vs `6.2872`, `p=1.094e-07`), **`11.04%`** of the WER gap (`0.1196 → 0.1161` vs `0.0879`), and exceeds `teacher_61b` on UTMOSv2 (`3.6302` vs `3.4476`, `p=1.167e-06`) and Audiobox PQ (`7.9384` vs `7.8655`, `+0.0730`, `p=1.283e-02`).
-  - **Seed-TTS-eval EN (`n=200`):** `v15_mix` improves over `stock` on WER (`0.0178 → 0.0164`), WeSpk (`0.6871 → 0.6902`, `p=0.437`), UTMOSv2 (`3.2129 → 3.2867`, `p=2.653e-03`), UTMOS22 (`4.0534 → 4.1452`, `p=1.471e-04`), Audiobox CE (`5.5643 → 5.7548`, `p=1.929e-16`), and PQ (`6.6651 → 6.9150`, `p=2.962e-09`).
-- **Zero-rebuild V1.5-native 5-direction steering (`steer_v15.gguf`, `25,152` bytes):**
-  - Extracted at `L9.attn` (`source_index=19`, plain-text teacher-forced, speaker-centered; oracle parity `max_abs_diff=0.000359`, `min_cosine_sim=0.99995`).
-  - Transfers zero-shot to 20 unseen real human voices (`real_human_20` `expressive_whisper` `Δtilt` vs `neutral`: `stock -1.20 dB` → `v15_mix -9.46 dB` → **`v15_steer -18.20 dB`**).
-- **24-Card Blind Listening Pilot (`n=24` cards, `n=1` listener):**
-  - Mean rank (1 = best): `teacher_61b = 1.4583`, **`v15_steer_s1 = 1.5417`**, `v1_base_stock_p3 = 2.3333`.
-  - `v15_steer_s1` beats `v1_base_stock_p3` **`13–2`** (`9` ties, `binom_p = 0.007385`) and showed no statistically significant difference vs `teacher_61b` in this underpowered single-rater sample (**`6–7`**, `11` ties, `binom_p = 1.000000`, Clopper-Pearson 95% CI `[0.19, 0.75]`; inconclusive for equivalence).
-- **Laptop-ready edge footprint (`Dell G15`, `RTX 3050 4 GB`, `--batch 1`):**
-  - `v15-q4_0-exp-q8_0-mix.gguf` (`632.71 MiB`), `0.22–0.26×` RTF p50, `128.25–143.12 ms` raw TTFA p50, `832.7–863.8 MiB` peak RSS, `357.4–582.1 MiB` WDDM dedicated VRAM, `shared_vram_spill = False`.
+- **Listen (24 prerecorded side-by-side clips, synthetic default voices):** [`ArudchayanMAN/zonos3-vibrant-podium`](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium)
+- **Model files (`v15-q4_0-exp-q8_0-mix.gguf`, `v15-q8_0.gguf`, `steer_v15.gguf`, BF16):** [`ArudchayanMAN/ZONOS3-Mini-Vibrant`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant)
+- **Scrubbed synthetic dataset (16,304 unique ZAC-1 rows):** [`ArudchayanMAN/zonos3-vibrant-zac1`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1)
+- **Systems Technical Report (13-page PDF & arXiv tarball):** attached to this release (`ZONOS3-Mini-Vibrant_Technical_Report.pdf`, `arxiv_submission.tar.gz`)
 
 ---
 
-## Changelog
+## Highlights (Desk-Review & Release-Review Revised)
 
-### v1.5.0 — Adapter Fixes, VRAM A/B & 61B Comparison
-- Fixed `tag_steer_adapter.py` (standalone copy at [`release/hf_v1/tag_steer_adapter.py`](../hf_v1/tag_steer_adapter.py)):
-  - Made bare `!` auto-steering and `delivery.urgent_shout` opt-in (`steer_exclamations=False`, `enable_urgent_shout=False`).
-  - Routed `[tired exhale]`, `[weary exhale]`, and `[exhausted sigh]` to `delivery.irony_warm`.
-  - Removed collinear `0.35 × expressive.61b_acting` co-injection.
-  - Verified `0/180` bare `!` triggers on EmergentTTS dry-run (the EmergentTTS prompt `em_101` IPv6 literal caught in the dry-run is now excluded by the URL-masking regex in shipped `tag_steer_adapter.py`, giving `0/180` total triggers; generic plain-text alpha brackets like `[abc]` or `[Note]` still match `expressive.61b_acting`).
-- Ran `VOICEAI_NO_STREAM_REUSE` A/B on `sweep36` (`benchmarks/results/wave35_vram_ab.json`): `peak_dedicated_mib_diff = 0.0 MiB` (`672.8 MiB` in both arms, `peak_shared_mib = 26.0 MiB`, `spill=False`), `delta_vram_mib_diff = -75.0 MiB`, `rtf_p50: 0.29 → 0.26`.
-- Synthesized `380/380` neutral apples-to-apples `61B Teacher` WAVs on HF H200 (`$0.6503`) and scored `1,140` clips (`380 × 3`) in a single Modal L4 batch (`$0.4949`).
-
-### Steering Integration & 3-Seed Reliability Eval
-- Wired `--steer-gguf`, `--steer-mode {legacy,tag_v15}`, `--steer-dose-scale`, `--steer-calibration` into `benchmarks/bench_eval_v1.py`.
-- Locked `steer_v15_wave3_cal.json` (`T=0.25`, `dose_scale=1.0`, per-speaker whisper doses).
-- Scored `840/840` non-null Modal L4 clips (`$0.4168`, `v15_wave3_eval.json`) and built the 24-card blind deck.
-
-### V1.5 — Balanced ZAC-1 + Real-Human Mix & Full-Muon Distillation
-- Added ITN-aware adversarial QC (`13.69% → 56.62%` yield), `short_ack` post-gap babble filter (`935` rejected), neutral-anchor swapping (`11,330` swaps), and `12.0%` CC-BY-4.0 real human mix (`LibriTTS-R` + `HiFi-TTS`).
-- Fixed `audiobox_aesthetics` tensor key (`"wav"` → `"path"`) and removed masked pip error handling.
+- **P0 Quickstart & Adapter Fixes:**
+  - Fixed `tag_steer_adapter.py` (`SHA-256: 9b0260deb222...`) to unwrap the shipped `steer_v15_wave3_cal.json` `calibrations` wrapper directly (and raise `ValueError` on malformed calibration mappings instead of silently falling back to defaults). Verified **0/30 mismatches** across all 6 voices × 5 directions, including `Wyatt_en-American_M_1` whisper `== 1.25`.
+  - Fixed README/REPRODUCE launch commands to match upstream `Zyphra/ZONOS3` (`77a3baf`) positional CLI syntax (`zonos3-server <model.gguf> --zac ... --spk-encoder ... --steer ... --tts-default-voices-dir ...`), added `GET /v2/speakers` + `POST /v2/generate` runnable Python example, and verified end-to-end offline WAV output (`HTTP 200`, `44.1 kHz` mono, `3.40 s`, non-silent RMS).
+  - Added `repro/HF_SNAPSHOT_SHA256SUMS.txt`, stdlib-only `repro/replay_results.py`, and fixed `repro/VERIFY_CHECKSUMS.py` (`ROOT_DIR` + fail when `ok == 0`).
+- **Measured Results (`V1.5-mix` vs. Stock Mini vs. `61B/3.9B` Teacher at `reference_cfg=1.35`):**
+  - **EmergentTTS-Eval sample (`n=180`, 4 studio reference voices):** WeSpeaker `0.7883 → 0.8406` (`+0.0522`, `p=1.87e-29`; `39.2%` of teacher gap, CI `[35.5%, 43.0%]`), model-predicted Audiobox CE `6.1981 → 6.2849` (`+0.0868`, `p=1.09e-07`; `97.4%` of gap, CI `[77.6%, 119.0%]`, drops to `55.8%` omitting `Cillian`).
+  - **Seed-TTS-eval EN (`n=200`):** WER `0.0178 → 0.0164` (teacher is higher/worse at `0.0192`); UTMOS22 (`+0.0918`, `p=1.47e-04`), Audiobox CE (`+0.1905`, `p=1.93e-16`), and PQ (`+0.2499`, `p=2.96e-09`) improve over Stock. Both student-vs-stock UTMOSv2 gains (`p=0.0081`, `0.0027`) do **not** survive Bonferroni correction across 30 tested non-WER pairs (`α=0.00167`).
+  - **Paired whisper steering (`real_human_20`, 1 tagged sentence ×20 unseen speakers; Stock received plain text):** `V1.5+steer` vs. unsteered `V1.5-mix` lowers the `<1 / 1–4 kHz` band ratio by **`−8.74 dB`** (`16/20`), WeSpeaker by **`−0.225`** (`19/20`), and UTMOS22 by **`−1.259`** (`17/20`), with LUFS `+0.20 dB`.
+  - **24-card blind listening pilot (`n=1` author-rater, `cue_hit=0/10` unrated):** conventional midranks `1.6875` (Teacher), `1.7917` (V1.5+steer), `2.5208` (Stock). Beats Stock `13–2` (`p=0.0074`); vs. Teacher `6–7` (`11` ties, `p=1.00`, CI `[0.19, 0.75]`, inconclusive).
+  - **Edge performance & reliability (`eval-v1`: 120 prompts total across 6 voices per seed, RTX 3050 4 GB, custom `zonos3-lean`):** `0.22–0.26×` RTF p50, `128–143 ms` raw TTFA p50, **`0/3` strict combined gate passes** (see Known Limitations).
 
 ---
 
-## Checksums (Local Verified Artifacts)
+## Checksums (HF Snapshot Manifest — `repro/HF_SNAPSHOT_SHA256SUMS.txt`)
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `v15-q4_0-exp-q8_0-mix.gguf` | `663,444,480` B (`632.71 MiB`) | `334e47df523239c0d859bb65cef6d64abfbf28caee4bcf85ce2e777ab93eb3bb` |
-| `v15-q8_0.gguf` | `1,047,882,208` B (`999.34 MiB`) | `1ac3cc188228ef8a0c86daf4673f77395e2dacbf7b4ea3a00782cc3b98903d68` |
-| `steer_v15.gguf` | `25,152` B | `432b180591463d15586f2c4151971a5d6b984f477e47f6e5c0f152175be0043b` |
-| `steer_v15_wave3_cal.json` | `2,240` B | `d6b0ecc0d499d792ad837a71f0479e7af800022c85b2d2097a16178b17ce65da` |
-| `v15-model.safetensors` *(remote volume only)* | `1,690.26 MiB` | `07d9dfc614843479bede2bada44e69d713c333aebab0b47441fd7f3e476777cb` |
+| `v15-q4_0-exp-q8_0-mix.gguf` | `663,444,480 B` (`632.71 MiB`) | `334e47df523239c0d859bb65cef6d64abfbf28caee4bcf85ce2e777ab93eb3bb` |
+| `v15-q8_0.gguf` *(optional)* | `1,047,882,208 B` (`999.34 MiB`) | `1ac3cc188228ef8a0c86daf4673f77395e2dacbf7b4ea3a00782cc3b98903d68` |
+| `steering/steer_v15.gguf` | `25,152 B` | `432b180591463d15586f2c4151971a5d6b984f477e47f6e5c0f152175be0043b` |
+| `steering/steer_v15_wave3_cal.json` | `2,240 B` | `d6b0ecc0d499d792ad837a71f0479e7af800022c85b2d2097a16178b17ce65da` |
+| `tag_steer_adapter.py` | `13,000 B` | `9b0260deb222a88682a4950dfcd2f0e68d7e2ef1bcdf85d52c0063503c8206c2` |
+| `model.safetensors` *(optional BF16)* | `1,772,365,440 B` (`1,690.26 MiB`) | `07d9dfc614843479bede2bada44e69d713c333aebab0b47441fd7f3e476777cb` |
+| `params.json` *(optional BF16)* | `2,898 B` | `f0f1f81dcc52e694af2fd220d96e736955797241179bd9b792cca913259af023` |
+
+*(Required upstream companions from `Zyphra/ZONOS3-Mini`: `zac-keep2.gguf` `431.37 MiB` + `spk-encoder.gguf` `43.28 MiB`; total required file payload = `1,107.4 MiB` / `1.08 GiB`.)*
 
 ---
 
-## Known Issues & Limitations
+## Known Limitations
 
-- **Strict locked gates:** The unsteered comparison (`v15_mix` vs `stock`) passed `4/5` (aggregate `real_human_20` WeSpk `0.6143 < 0.667`, driven by genuine unvoiced whisper on `expressive_whisper`). All three `v15_steer` seeds missed the locked ITU-R BS.1770 LUFS `whisper_fire` threshold (`2/5`, `2/5`, `3/5`); the co-reported acoustic diagnostic passed on `s1` (`4/5`) and `s3` (`5/5`), missed on `s2` (`3/5`). `s1` missed `short_ack_wespk >= 0.55` (`0.5431`), and `s3` missed `short_ack_eos_runaway <= 2/18` (`3/18`) and `peak_dedicated_mib < 500.0` (`582.1 MiB`, `spill=False`).
-- **Blind listening sample size:** The 24-card blind pilot has **`n_listeners = 1`** (`24` cards), with expressive `cue_hit` unrated (`10/10` unrated). Community multi-rater validation is open via the Hugging Face Space (`release/hf_space_podium/`).
-- **PQ gap-recovery ratio omitted:** On EmergentTTS Audiobox PQ, `teacher_61b − stock = +0.0236` (`+0.0237` from rounded means, `p=0.212`, n.s.), so any gap-recovery percentage is unstable. Report the direct delta instead (`v15_mix − teacher_61b = +0.0730`, `p=1.283e-02`).
-- **Teacher CFG across all 380 prompts:** `teacher_61b` ran at `reference_cfg=1.35` across the entire 380-clip batch (not ablated at `1.0`), which likely clones noisier Common Voice prompt acoustics more strongly than `v15_mix`'s cleaner prior.
-- **IPv6 bracket regex (fixed in shipped adapter):** An earlier dry-run caught EmergentTTS prompt `em_101` (`[2001:0db8:...]`) matching the original `_TAG_RE`; shipped `tag_steer_adapter.py` now masks URLs and rejects colon/digit/bracket literals (`0/180` on EmergentTTS), though generic plain-text alpha brackets (e.g., `[abc]`, `[Note]`) still match `expressive.61b_acting`.
+- **`0/3` strict reliability gate passes:** All three `eval-v1` seeds missed the locked ITU-R BS.1770-4 K-weighted LUFS whisper threshold (`2/5`, `2/5`, `3/5`); `s1` missed `short_ack` WeSpk (`0.5431` vs `0.55`); `s3` missed `short_ack` EOS duration (`3/18` vs `≤2/18`) and peak VRAM (`582.1 MiB` vs `<500 MiB`, no spill).
+- **Whisper speaker-similarity drop:** Steering drops WeSpeaker by `−0.225` and UTMOS22 by `−1.259` on the single-sentence `real_human_20` test; whether listeners prefer that tradeoff requires multi-rater evaluation.
+- **Single-rater pilot (`n=1`, `cue_hit=0/10` unrated)** and **English-only evaluation**.
+- **Teacher `reference_cfg=1.35`** was uniform across all 380 public-subset prompts and not ablated at `1.0`.
+- **Standalone vs. production adapter:** `tag_steer_adapter.py` masks URLs (`0/180` triggers on EmergentTTS) but still falls back to `expressive.61b_acting` on unrecognized alphabetic brackets (e.g., `[Note]`).
 
 ---
 
-## Acknowledgments
+## Acknowledgments & Citation
 
-This work builds directly on Zyphra's open-weight releases and tooling:
-- **`Zyphra/ZONOS3-Mini`** & **`Zyphra/ZONOS3-Small`** (Apache-2.0)
-- **`Zyphra/ZONOS3`** runtime (`servers/ggml`, `tools/convert_gguf.py`, MIT License, Copyright (c) 2026 Zyphra, Inc.)
-- **`Zyphra/ZONOS3_finetuning`** (Apache-2.0)
-- ZONOS3-Mini Technical Report authors: **Gabriel Clark, Sofian Mejjoute, George Close, and Beren Millidge** ([arXiv:2611.16525](https://arxiv.org/abs/2611.16525))
-- CC-BY-4.0 real human training sources (referenced upstream, not redistributed): **LibriTTS-R** (`mythicinfinity/libritts_r`) and **HiFi-TTS** (`MikhailT/hifi-tts`).
+Built on `Zyphra/ZONOS3-Mini` & `Zyphra/ZONOS3-Small` (Apache-2.0) and `Zyphra/ZONOS3` runtime (MIT, © 2026 Zyphra, Inc.) by **Gabriel Clark, Sofian Mejjoute, George Close, and Beren Millidge** ([arXiv:2611.16525](https://arxiv.org/abs/2611.16525)).

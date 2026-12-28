@@ -1,0 +1,19 @@
+# ZONOS3-Mini-Vibrant (v1.5.0) — Hugging Face Snapshot SHA-256 Manifest
+# Layout matches: https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant
+# Format: <sha256>  <relative-path-under-hf-snapshot>
+#
+# Required edge inference files from ArudchayanMAN/ZONOS3-Mini-Vibrant (632.74 MiB):
+334e47df523239c0d859bb65cef6d64abfbf28caee4bcf85ce2e777ab93eb3bb  v15-q4_0-exp-q8_0-mix.gguf
+432b180591463d15586f2c4151971a5d6b984f477e47f6e5c0f152175be0043b  steering/steer_v15.gguf
+d6b0ecc0d499d792ad837a71f0479e7af800022c85b2d2097a16178b17ce65da  steering/steer_v15_wave3_cal.json
+9b0260deb222a88682a4950dfcd2f0e68d7e2ef1bcdf85d52c0063503c8206c2  tag_steer_adapter.py
+#
+# Optional precision / training checkpoints (download only if needed):
+1ac3cc188228ef8a0c86daf4673f77395e2dacbf7b4ea3a00782cc3b98903d68  v15-q8_0.gguf
+07d9dfc614843479bede2bada44e69d713c333aebab0b47441fd7f3e476777cb  model.safetensors
+f0f1f81dcc52e694af2fd220d96e736955797241179bd9b792cca913259af023  params.json
+#
+# Required upstream companion GGUFs from Zyphra/ZONOS3-Mini (placed under gguf/ here;
+# not bundled in ArudchayanMAN/ZONOS3-Mini-Vibrant — total required file payload = 1,107.4 MiB):
+#   834e5b70b88294afc3c702a478487e0664dcc6b574c16fc6167d72444aabeafd  gguf/zac-keep2.gguf   (431.37 MiB)
+#   9539f340b70be246005403b9c254732e180e85e0b3c57fb1973f0d6bc6c59bdc  gguf/spk-encoder.gguf (43.28 MiB)

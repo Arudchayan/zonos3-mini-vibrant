@@ -1,13 +1,12 @@
-"""Read-only SHA-256 verifier for ZONOS3-Mini-Vibrant (v1.5.0) release GGUFs and steering bundles.
+"""Read-only SHA-256 verifier for ZONOS3-Mini-Vibrant (v1.5.0) release artifacts.
 
-Parses `release/repro/SHA256SUMS.txt`, streams each file in 16 MiB chunks, and
-optionally cross-checks the recorded Modal export SHA-256 values inside
-`benchmarks/results/v15_train_summary.json` and `benchmarks/results/steer_v15_report.json`.
+Works cleanly from any working directory inside either the public GitHub checkout
+(`repro/VERIFY_CHECKSUMS.py`) or the full workspace (`release/repro/VERIFY_CHECKSUMS.py`).
 
 Usage:
-    uv run python release/repro/VERIFY_CHECKSUMS.py
-    uv run python release/repro/VERIFY_CHECKSUMS.py --model-root "E:\\C-overflow\\voiceai-bench\\models\\zonos3-mini" --check-reports
-    uv run python release/repro/VERIFY_CHECKSUMS.py --model-root ./models --allow-missing --json
+    python repro/VERIFY_CHECKSUMS.py --sums repro/HF_SNAPSHOT_SHA256SUMS.txt --model-root /path/to/hf-snapshot
+    python repro/VERIFY_CHECKSUMS.py --sums repro/HF_SNAPSHOT_SHA256SUMS.txt --model-root . --allow-missing
+    python repro/VERIFY_CHECKSUMS.py --sums repro/SHA256SUMS.txt --model-root /path/to/workstation-root --check-reports
 """
 from __future__ import annotations
 
@@ -19,9 +18,9 @@ import sys
 from typing import Any
 
 REPRO_DIR = pathlib.Path(__file__).resolve().parent
-ROOT_DIR = REPRO_DIR.parent.parent
-DEFAULT_SUMS = REPRO_DIR / "SHA256SUMS.txt"
-DEFAULT_MODEL_ROOT = pathlib.Path(r"E:\C-overflow\voiceai-bench\models\zonos3-mini")
+# Detect public repo layout (repro/ at root) vs workspace layout (release/repro/)
+ROOT_DIR = REPRO_DIR.parent if (REPRO_DIR.parent / "benchmarks" / "results").is_dir() else REPRO_DIR.parent.parent
+DEFAULT_SUMS = REPRO_DIR / "HF_SNAPSHOT_SHA256SUMS.txt"
 CHUNK_BYTES = 16 * 1024 * 1024
 
 
@@ -55,8 +54,11 @@ def _check_report_cross_refs(results_by_rel: dict[str, dict[str, Any]]) -> list[
     if train_summary_path.is_file():
         ts = json.loads(train_summary_path.read_text(encoding="utf-8"))
         mapping = [
+            ("v15-q4_0-exp-q8_0-mix.gguf", ts.get("exports", {}).get("gguf_mix", {}).get("sha256")),
             ("distill/v15-q4_0-exp-q8_0-mix.gguf", ts.get("exports", {}).get("gguf_mix", {}).get("sha256")),
+            ("v15-q8_0.gguf", ts.get("exports", {}).get("gguf_q8", {}).get("sha256")),
             ("distill/v15-q8_0.gguf", ts.get("exports", {}).get("gguf_q8", {}).get("sha256")),
+            ("model.safetensors", ts.get("exports", {}).get("safetensors", {}).get("sha256")),
             (
                 "distill/v15-step1200-q4_0-exp-q8_0-mix.gguf",
                 ts.get("intermediate_exports", {}).get("step_1200", {}).get("gguf_mix", {}).get("sha256"),
@@ -82,18 +84,18 @@ def _check_report_cross_refs(results_by_rel: dict[str, dict[str, Any]]) -> list[
     if steer_report_path.is_file():
         sr = json.loads(steer_report_path.read_text(encoding="utf-8"))
         rep_sha = sr.get("gguf", {}).get("sha256")
-        rel = "distill/steer_v15.gguf"
-        row = results_by_rel.get(rel)
-        if row is not None and row.get("actual_sha256") and rep_sha:
-            checks.append(
-                {
-                    "file": rel,
-                    "source": "benchmarks/results/steer_v15_report.json",
-                    "expected_report_sha256": rep_sha,
-                    "actual_sha256": row["actual_sha256"],
-                    "match": row["actual_sha256"] == rep_sha.lower(),
-                }
-            )
+        for rel in ("steering/steer_v15.gguf", "distill/steer_v15.gguf"):
+            row = results_by_rel.get(rel)
+            if row is not None and row.get("actual_sha256") and rep_sha:
+                checks.append(
+                    {
+                        "file": rel,
+                        "source": "benchmarks/results/steer_v15_report.json",
+                        "expected_report_sha256": rep_sha,
+                        "actual_sha256": row["actual_sha256"],
+                        "match": row["actual_sha256"] == rep_sha.lower(),
+                    }
+                )
     return checks
 
 
@@ -152,9 +154,15 @@ def verify_checksums(
     report_checks = _check_report_cross_refs(by_rel) if check_reports else []
     report_mismatches = sum(1 for c in report_checks if not c["match"])
 
-    passed = (mismatch_count == 0) and (report_mismatches == 0) and (allow_missing or missing_count == 0)
+    # Never report PASS if zero files were actually verified on disk.
+    passed = (
+        (ok_count > 0)
+        and (mismatch_count == 0)
+        and (report_mismatches == 0)
+        and (allow_missing or missing_count == 0)
+    )
     payload = {
-        "schema": "voiceai.verify_checksums/1",
+        "schema": "voiceai.verify_checksums/2",
         "sums_file": str(sums_path),
         "model_root": str(model_root),
         "passed": passed,
@@ -174,19 +182,19 @@ def verify_checksums(
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--sums", type=pathlib.Path, default=DEFAULT_SUMS, help="Path to SHA256SUMS.txt.")
+    p.add_argument("--sums", type=pathlib.Path, default=DEFAULT_SUMS, help="Path to SHA-256 manifest file.")
     p.add_argument(
         "--model-root",
         type=pathlib.Path,
-        default=DEFAULT_MODEL_ROOT,
-        help="Root directory containing distill/ and gguf/ subdirectories.",
+        default=pathlib.Path("."),
+        help="Root directory containing the files listed in --sums (default: current directory).",
     )
-    p.add_argument("--allow-missing", action="store_true", help="Treat missing files as warnings instead of failure.")
+    p.add_argument("--allow-missing", action="store_true", help="Allow missing files, provided at least 1 file verifies OK.")
     p.add_argument("--only", action="append", default=None, help="Filter to entries containing substring (repeatable).")
     p.add_argument(
         "--check-reports",
         action="store_true",
-        help="Cross-check local GGUF hashes against v15_train_summary.json and steer_v15_report.json.",
+        help="Cross-check verified GGUF/safetensors hashes against v15_train_summary.json and steer_v15_report.json.",
     )
     p.add_argument("--json", action="store_true", help="Emit JSON report instead of text summary.")
     args = p.parse_args()
@@ -204,6 +212,8 @@ def main() -> None:
         status = "PASS" if payload["passed"] else "FAIL"
         c = payload["counts"]
         print(f"=== Checksum Verification: {status} (ok={c['ok']}, mismatch={c['mismatch']}, missing={c['missing']}) ===")
+        if c["ok"] == 0:
+            print("  ERROR: zero files verified on disk (cannot pass).")
         for row in payload["files"]:
             sz = f"{row['bytes']:,} B" if row["bytes"] is not None else "n/a"
             sha = row["actual_sha256"][:16] + "..." if row["actual_sha256"] else "MISSING"

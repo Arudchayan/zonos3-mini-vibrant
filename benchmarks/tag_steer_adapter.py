@@ -1,4 +1,6 @@
-"""Benchmark-local `[tag]` -> V1.5 5-direction steering adapter (`steer_v15.gguf`).
+"""Standalone `[tag]` -> V1.5 5-direction steering adapter (`steer_v15.gguf`).
+
+Zero external or repository-internal dependencies (Python standard library only).
 
 Maps inline `[tags]` (`[whisper]`, `[sigh]`, `[laugh]`, `[chuckle]`, `[gasp]`,
 `[measured dry irony]`, custom cues; `[firm urgent shout]` and bare `!` only when
@@ -62,17 +64,44 @@ def _classify_tag(inner: str) -> str:
 
 
 def _calibrated_dose(direction_id: str, speaker: str | None, calibration: Mapping[str, Any] | None) -> float:
-    """Resolve client-side raw dose from `/v2/controls` or set `calibration.json` (zonos3-steer.h:4-6)."""
+    """Resolve client-side raw dose from `calibrations`, `/v2/controls` `sets`, or direct mapping.
+
+    Raises `ValueError` on malformed calibration objects instead of silently falling back to
+    `DEFAULT_DOSES`.
+    """
     base = DEFAULT_DOSES[direction_id]
+    if calibration is None:
+        return base
+    if not isinstance(calibration, Mapping):
+        raise ValueError(f"Invalid calibration object (expected mapping, got {type(calibration).__name__})")
     if not calibration:
         return base
     set_name, _, short = direction_id.partition(".")
-    root = calibration.get("sets", calibration) if isinstance(calibration.get("sets"), Mapping) else calibration
+    if "calibrations" in calibration:
+        root = calibration["calibrations"]
+        if not isinstance(root, Mapping):
+            raise ValueError("Invalid calibration['calibrations'] (expected mapping)")
+    elif "sets" in calibration:
+        root = calibration["sets"]
+        if not isinstance(root, Mapping):
+            raise ValueError("Invalid calibration['sets'] (expected mapping)")
+    elif any(k in calibration for k in (set_name, "by_speaker", "default", "global_default", "expressive", "delivery")):
+        root = calibration
+    else:
+        raise ValueError(
+            "Malformed calibration mapping: expected 'calibrations', 'sets', "
+            f"direction set '{set_name}', or 'by_speaker'/'default'/'global_default' "
+            f"(got keys: {sorted(calibration.keys())})"
+        )
     cal = root.get(set_name, root) if isinstance(root.get(set_name), Mapping) else root
     if isinstance(cal, Mapping) and isinstance(cal.get("calibration"), Mapping):
         cal = cal["calibration"]
     if not isinstance(cal, Mapping):
-        return base
+        raise ValueError(f"Invalid calibration entry for '{direction_id}' (expected mapping)")
+    if not any(k in cal for k in ("by_speaker", "default", "global_default")):
+        raise ValueError(
+            f"Malformed calibration entry for '{direction_id}': missing 'by_speaker', 'default', or 'global_default'"
+        )
     if speaker and isinstance(cal.get("by_speaker"), Mapping):
         spk = cal["by_speaker"].get(speaker)
         if isinstance(spk, Mapping) and short in spk:
@@ -166,7 +195,6 @@ if __name__ == "__main__":
         raise AssertionError("Expected ValueError on combined CFG")
     except ValueError:
         pass
-    # apply_tag_steering payload-level controls_cfg_scale enforcement (generate.cpp:431,439)
     p_ok = apply_tag_steering({"text": "[whisper] Hi.", "speaker_mode": "embedding", "controls_cfg_scale": 1.5})
     assert p_ok["controls_cfg_scale"] == 1.5 and "delivery.whisper" in p_ok["controls"], p_ok
     p_ref = apply_tag_steering({"text": "[whisper] Hi.", "speaker_mode": "reference", "controls_cfg_scale": 1.5})
@@ -205,4 +233,14 @@ if __name__ == "__main__":
     assert build_tag_steering("[whisper] Check https://example.com/[bad] quietly.")["controls"] == {
         "delivery.whisper": 1.0
     }
+    # Shipped `calibrations` wrapper support + malformed calibration validation
+    wrapped = {"schema": "voiceai.steer_v15_cal/1", "calibrations": {"delivery": {"by_speaker": {"Wyatt_en-American_M_1": {"whisper": 1.25}}, "global_default": 1.0}}}
+    assert build_tag_steering("[whisper] Easy now.", speaker="Wyatt_en-American_M_1", calibration=wrapped)["controls"] == {"delivery.whisper": 1.25}
+    assert build_tag_steering("[whisper] Easy now.", speaker="Wyatt_en-American_M_1", calibration=wrapped["calibrations"])["controls"] == {"delivery.whisper": 1.25}
+    for bad_cal in ({"wrong_key": 1}, {"calibrations": "not_a_dict"}, ["bad"], {"delivery": {"foo": 1}}):
+        try:
+            build_tag_steering("[whisper] Hi.", speaker="Wyatt_en-American_M_1", calibration=bad_cal)  # type: ignore[arg-type]
+            raise AssertionError(f"Expected ValueError for malformed calibration {bad_cal!r}")
+        except ValueError:
+            pass
     print("tag_steer_adapter self-test OK")

@@ -1,0 +1,149 @@
+"""Stdlib-only offline replay of published ZONOS3-Mini-Vibrant v1.5.0 JSON results.
+
+Runs cleanly from any fresh clone of the public repository with zero third-party
+or private workspace imports:
+    python repro/replay_results.py
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "benchmarks" / "results"
+
+
+def load(name: str) -> dict:
+    return json.loads((RESULTS / name).read_text(encoding="utf-8"))
+
+
+def check_adapter() -> None:
+    sys.path.insert(0, str(ROOT))
+    import tag_steer_adapter as tsa
+
+    cal_path = ROOT / "steer_v15_wave3_cal.json"
+    cal = json.loads(cal_path.read_text(encoding="utf-8"))
+    inner = cal["calibrations"]
+    dirs = [
+        ("delivery.whisper", "[whisper] test"),
+        ("delivery.irony_warm", "[irony] test"),
+        ("delivery.paralinguistic", "[sigh] test"),
+        ("delivery.urgent_shout", "[urgent shout] test"),
+        ("expressive.61b_acting", "[dramatic pause] test"),
+    ]
+    spks = sorted(inner["delivery"]["by_speaker"].keys())
+    bad_full = bad_inner = 0
+    for spk in spks:
+        for did, txt in dirs:
+            s_set, short = did.split(".")
+            exp = inner[s_set]["by_speaker"][spk][short]
+            got_f = tsa.build_tag_steering(txt, speaker=spk, calibration=cal, enable_urgent_shout=True)["controls"][did]
+            got_i = tsa.build_tag_steering(txt, speaker=spk, calibration=inner, enable_urgent_shout=True)["controls"][did]
+            if abs(got_f - exp) > 1e-6:
+                bad_full += 1
+            if abs(got_i - exp) > 1e-6:
+                bad_inner += 1
+    assert bad_full == 0 and bad_inner == 0, f"Adapter mismatches: full={bad_full}/30 inner={bad_inner}/30"
+    print(f"Adapter 30-pair check: PASS (full={bad_full}/30 mismatches, inner={bad_inner}/30 mismatches, Wyatt whisper=1.25)")
+
+
+def replay_public_subsets() -> None:
+    sota = load("v15_wave35_sota_61b_eval.json")
+    print("\n## Single-Batch Public Subsets vs 61B Teacher (teacher reference_cfg=1.35)")
+    print("| Suite | Metric | Stock | V1.5-mix | 61B Teacher | V1.5 - Stock (p) |")
+    print("|---|---|---:|---:|---:|---|")
+    for suite, label in [("emergent_tts", "EmergentTTS (n=180, 4 voices)"), ("seed_tts_en", "Seed-TTS EN (n=200)")]:
+        st = sota["sota_public"][suite]["stock"]
+        vm = sota["sota_public"][suite]["v15_mix"]
+        tc = sota["sota_public"][suite]["teacher_61b"]
+        paired = sota["sota_public_paired"][suite]["v15_mix_minus_stock"]
+        for mkey, mlabel, pkey in [
+            ("wer_whisper_turbo", "WER", None),
+            ("wespk_mean", "WeSpeaker", "wespk"),
+            ("utmosv2_mean", "UTMOSv2", "utmosv2"),
+            ("utmos22_mean", "UTMOS22", "utmos22"),
+            ("audiobox_ce_mean", "Audiobox CE", "audiobox_ce"),
+            ("audiobox_pq_mean", "Audiobox PQ", "audiobox_pq"),
+        ]:
+            if pkey and pkey in paired:
+                d = paired[pkey]["mean_diff"]
+                psci = paired[pkey].get("wilcoxon_p_sci")
+                pstr = psci if psci else f"{paired[pkey]['wilcoxon_p']:.3g}"
+                dstr = f"{d:+.4f} (p={pstr})"
+            else:
+                dstr = f"{vm[mkey] - st[mkey]:+.4f} (untested)"
+            print(f"| {label} | {mlabel} | {st[mkey]:.4f} | {vm[mkey]:.4f} | {tc[mkey]:.4f} | {dstr} |")
+
+
+def replay_whisper_paired() -> None:
+    w3 = load("v15_wave3_eval.json")
+    m_wh = {c["id"]: c for c in w3["real_human_20"]["v15_mix"]["clips"] if c["slot"] == "expressive_whisper"}
+    s_wh = {c["id"]: c for c in w3["real_human_20"]["v15_steer"]["clips"] if c["slot"] == "expressive_whisper"}
+    ids = sorted(set(m_wh) & set(s_wh))
+    print(f"\n## Controlled Paired Whisper Contrast (V1.5+steer minus V1.5-mix, n={len(ids)}, 1 sentence x20)")
+    print("| Metric | V1.5-mix [tag] | V1.5+steer [tag] | Paired Delta | Lower k/20 |")
+    print("|---|---:|---:|---:|---:|")
+    for k, lbl in [
+        ("spectral_tilt_db", "Band ratio <1/1-4 kHz (dB)"),
+        ("wespk", "WeSpeaker ResNet34"),
+        ("utmos22", "UTMOS22"),
+        ("lufs", "Integrated LUFS (dB)"),
+    ]:
+        ms = sum(m_wh[i][k] for i in ids) / len(ids)
+        ss = sum(s_wh[i][k] for i in ids) / len(ids)
+        ds = [s_wh[i][k] - m_wh[i][k] for i in ids]
+        down = sum(1 for d in ds if d < 0)
+        print(f"| {lbl} | {ms:+.4f} | {ss:+.4f} | {sum(ds)/len(ds):+.4f} | {down}/{len(ids)} |")
+
+
+def replay_podium_midranks() -> None:
+    pod = load("v15_wave3_podium_unblind.json")
+    engs = ["v1_teacher_61b_ceiling", "v15_steer_s1", "v1_base_stock_p3"]
+    sums = {e: 0.0 for e in engs}
+    for _pid, row in pod["by_prompt_id"].items():
+        rks = row["ranks_by_engine"]
+        vals = sorted(rks[e] for e in engs)
+        pmap = {
+            v: sum(i + 1 for i, x in enumerate(vals) if x == v) / sum(1 for x in vals if x == v)
+            for v in set(vals)
+        }
+        for e in engs:
+            sums[e] += pmap[rks[e]]
+    print("\n## 24-Card Blind Listening Pilot (n=1 listener, cue_hit=0/10 unrated)")
+    for e in engs:
+        print(f"  {e:26s} mean_midrank={sums[e]/len(pod['by_prompt_id']):.4f}  stored_mean={pod['engines'][e]['mean_rank']:.4f}")
+    p_sv = pod["pairwise"]["v1_base_stock_p3_vs_v15_steer_s1"]
+    p_tv = pod["pairwise"]["v15_steer_s1_vs_v1_teacher_61b_ceiling"]
+    print(f"  v15_steer_s1 vs stock:   {p_sv['wins_b']}-{p_sv['wins_a']} ({p_sv['ties']} ties, binom_p={p_sv['binom_p']:.6f})")
+    print(f"  v15_steer_s1 vs teacher: {p_tv['wins_a']}-{p_tv['wins_b']} ({p_tv['ties']} ties, binom_p={p_tv['binom_p']:.6f})")
+
+
+def replay_gates() -> None:
+    g = load("v15_wave3_gate.json")
+    print("\n## 3-Seed eval-v1 Reliability Suite (120 prompts total across 6 voices per seed)")
+    passed = 0
+    for rid, rd in g["eval_v1_runs"].items():
+        gt = rd["gates"]
+        ok = bool(rd.get("overall_passed", False))
+        if ok:
+            passed += 1
+        vram = gt["edge_vram"]["value"]
+        print(
+            f"  {rid:14s} overall_passed={ok}  rtf_p50={gt['edge_rtf_p50']['value']:.2f}x  "
+            f"ttfa_p50={gt['edge_ttfa_raw_p50_ms']['value']:.2f}ms  "
+            f"vram_mib={vram['peak_dedicated_mib']:.1f}  spill={vram['shared_vram_spill']}"
+        )
+    print(f"  Combined strict gate passes: {passed}/{len(g['eval_v1_runs'])}")
+
+
+def main() -> None:
+    check_adapter()
+    replay_public_subsets()
+    replay_whisper_paired()
+    replay_podium_midranks()
+    replay_gates()
+
+
+if __name__ == "__main__":
+    main()

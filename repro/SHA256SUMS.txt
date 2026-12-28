@@ -1,4 +1,5 @@
-# ZONOS3-Mini-Vibrant (v1.5.0) Release Checksums (SHA-256)
+# ZONOS3-Mini-Vibrant (v1.5.0) Workstation Archive Checksums (SHA-256)
+# NOTE: For the public Hugging Face snapshot layout, use repro/HF_SNAPSHOT_SHA256SUMS.txt instead.
 # Format: <sha256>  <relative-path-under-model-root>
 # Local model root verified on 2026-12-27: E:\C-overflow\voiceai-bench\models\zonos3-mini
 #

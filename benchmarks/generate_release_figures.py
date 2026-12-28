@@ -23,7 +23,7 @@ from typing import Any, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "benchmarks" / "results"
-OUT_DIR = ROOT / "release" / "hf_v1" / "assets" / "figures"
+OUT_DIR = (ROOT / "release" / "hf_v1" / "assets" / "figures") if (ROOT / "release" / "hf_v1").is_dir() else (ROOT / "assets" / "figures")
 
 # Colorblind-safe Okabe-Ito + Slate palette on crisp white paper
 C = {
