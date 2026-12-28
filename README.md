@@ -161,7 +161,7 @@ Full tables, CIs, Bonferroni flags, and 6 figures live in **[`PAPER.md`](PAPER.m
 ```bibtex
 @misc{arudchayan2026zonos3minivibrant,
   title        = {Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini on a 4 GB Laptop GPU},
-  author       = {Arudchayan},
+  author       = {Pirabaharan, Arudchayan},
   year         = {2026},
   howpublished = {Systems Technical Report, v1.5.0},
   url          = {https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant},

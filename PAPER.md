@@ -272,7 +272,7 @@ This work builds directly on Zyphra's open-source **ZONOS3-Mini** and **ZONOS3-S
 ```bibtex
 @misc{voiceai2026zonos3miniv15,
   title        = {Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini on a 4 GB Laptop GPU},
-  author       = {Arudchayan},
+  author       = {Pirabaharan, Arudchayan},
   year         = {2026},
   howpublished = {Systems Technical Report, v1.5.0},
   url          = {https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant},
