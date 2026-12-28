@@ -1,4 +1,4 @@
-# ZONOS3-Mini-Vibrant (`v1.5.0`)
+# ZONOS3-Mini-Vibrant (`v1.5.1`)
 
 **ZONOS3-Mini-Vibrant** is an Apache-2.0 English text-to-speech fine-tune of [`Zyphra/ZONOS3-Mini`](https://huggingface.co/Zyphra/ZONOS3-Mini) (886M total / ~100M active) trained on raw ZAC-1 tokens from [`Zyphra/ZONOS3-Small`](https://huggingface.co/Zyphra/ZONOS3-Small) (61B / 3.9B active teacher) plus `12.0%` CC-BY-4.0 real human speech, with optional Layer-9 steering controls for whispers, sighs, and other delivery cues.
 
@@ -99,6 +99,15 @@ with open("example.wav", "wb") as f:
 print(f"Wrote example.wav ({len(wav):,} bytes) using speaker {spk_id}")
 ```
 
+*(If running the client in a separate terminal, set the same `ZONOS3_ACCESS_TOKEN` value locally in that terminal — do not commit or publish the token.)*
+
+**Optional matched-speaker calibration check:** when using a calibrated voice key (instead of `speaker=None`), pass that key to `apply_tag_steering`:
+
+```python
+cal_payload = apply_tag_steering({"text": "[whisper] Easy now."}, speaker="Wyatt_en-American_M_1", calibration=cal)
+assert cal_payload["controls"] == {"delivery.whisper": 1.25}
+```
+
 **Supported controls (`steer_v15.gguf`, `L9.attn` / `source_index=19`):** `delivery.whisper` (default `1.0`), `delivery.paralinguistic` (`0.9`), `delivery.irony_warm` (`0.9`), `expressive.61b_acting` (`0.85`, orthogonalized against whisper), and `delivery.urgent_shout` (off by default unless `enable_urgent_shout=True`).
 
 *(Verified offline on `Zyphra/ZONOS3` `77a3baf`: HTTP 200, RIFF/WAV `44.1 kHz` mono 16-bit, `3.40 s`, neutral RMS `0.0897`, whisper RMS `0.0311`. Timing benchmarks in the report used our custom `zonos3-lean` build; see [`repro/REPRODUCE.md`](repro/REPRODUCE.md).)*
@@ -163,7 +172,7 @@ Full tables, CIs, Bonferroni flags, and 6 figures live in **[`PAPER.md`](PAPER.m
   title        = {Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini on a 4 GB Laptop GPU},
   author       = {Pirabaharan, Arudchayan},
   year         = {2026},
-  howpublished = {Systems Technical Report, v1.5.0},
+  howpublished = {Systems Technical Report, Preprint v1.5.1},
   url          = {https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant},
   note         = {Built on Zyphra/ZONOS3-Mini. Code: https://github.com/Arudchayan/zonos3-mini-vibrant}
 }

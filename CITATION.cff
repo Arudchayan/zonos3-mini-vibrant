@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use ZONOS3-Mini-Vibrant in your work, please cite it using this metadata."
+title: "ZONOS3-Mini-Vibrant: Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini on a 4 GB Laptop GPU"
+type: software
+version: "1.5.1"
+date-released: "2026-12-28"
+license: "Apache-2.0"
+authors:
+  - family-names: "Pirabaharan"
+    given-names: "Arudchayan"
+repository-code: "https://github.com/Arudchayan/zonos3-mini-vibrant"
+url: "https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant"
+keywords:
+  - text-to-speech
+  - zonos3
+  - zac-1
+  - activation-steering
+  - distillation
+  - gguf
+  - edge-tts
