@@ -4,68 +4,77 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://*.hf.co https://*.huggingface.co; media-src 'self' https://*.hf.co https://*.huggingface.co data: blob:; img-src 'none'; script-src 'self'; style-src 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZONOS3-Mini-Vibrant Podium Arena</title>
+<title>ZONOS3-Mini-Vibrant — Audio Showcase</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="wrap header">
   <div>
-    <h1 id="deckTitle">ZONOS3-Mini-Vibrant Podium Arena</h1>
+    <div class="eyebrow">ZONOS3-Mini-Vibrant · v1.5.0 · 44.1 kHz</div>
+    <h1>Side-by-Side Audio Showcase</h1>
     <p class="sub">
-      $0 static zero-GPU Space · -23 LUFS matched · Keys:
-      <b>1–4</b> play · <b>Space</b> pause · <b>A–C</b> cycle rank · <b>T</b> all-tied ·
-      <b>Y/P/N</b> cue hit · <b>←/→</b> nav
+      Hear a <b>633 MiB</b> distilled edge GGUF + <b>25 KB</b> Layer-9 steering bundle directly against
+      <b>Stock ZONOS3-Mini</b> and the <b>61B Teacher (ZONOS3-Small)</b>. All 24 clips are loudness-matched at -23 LUFS.
     </p>
   </div>
-  <div class="hdr-btns">
-    <button type="button" id="copyBtn" class="ghost">Copy JSON</button>
-    <button type="button" id="exportBtn" class="primary">Download JSON</button>
-  </div>
+  <nav class="hdr-links" aria-label="Project links">
+    <a class="pill-link primary" href="https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant" target="_blank" rel="noopener noreferrer">Model</a>
+    <a class="pill-link" href="https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/ZONOS3-Mini-Vibrant_Technical_Report.pdf" target="_blank" rel="noopener noreferrer">PDF Report</a>
+    <a class="pill-link" href="https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1" target="_blank" rel="noopener noreferrer">Dataset</a>
+    <a class="pill-link" href="https://github.com/Arudchayan/zonos3-mini-vibrant" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
 </header>
 
-<section class="wrap banner" aria-label="Community multi-rater validation notice">
-  <div class="banner-title">Community Multi-Rater Validation</div>
-  <p class="banner-body">
-    The initial 24-card deck currently reflects <b>n = 1</b> author-rater (24 cards; expressive <b>Cue Hit?</b> unrated).
-    Help validate ZONOS3-Mini-Vibrant independently by ranking clips blindly and submitting your downloaded JSON file.
-    <b>Zero tracking, zero server upload, zero answer key in this page.</b> Ratings save only in your browser's
-    <code>localStorage</code> until you export them.
-  </p>
+<section class="wrap stats-strip" aria-label="Headline metrics">
+  <div class="stat-box">
+    <div class="stat-val accent">97.4%</div>
+    <div class="stat-lbl">61B Audiobox CE gap recovered (EmergentTTS)</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-val accent">−18.2 dB</div>
+    <div class="stat-lbl">Zero-shot whisper tilt collapse (20 unseen spk)</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-val">0.22–0.26×</div>
+    <div class="stat-lbl">RTF p50 · 128–143 ms TTFA (RTX 3050 4 GB)</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-val">13–2</div>
+    <div class="stat-lbl">vs Stock Mini (n=1, 24-card blind pilot, p=0.0074)</div>
+  </div>
 </section>
 
-<section class="wrap controls-bar" aria-label="Deck and rater controls">
-  <div class="control-group">
-    <label for="raterInput" class="ctrl-label">Anonymous rater alias (optional):</label>
-    <input id="raterInput" type="text" maxlength="64" placeholder="e.g. listener-01" autocomplete="off" spellcheck="false">
+<section class="wrap toolbar" aria-label="Mode and category filters">
+  <div class="mode-tabs" role="tablist" aria-label="Showcase mode">
+    <button type="button" id="tabShowcase" class="mode-tab active" role="tab">Side-by-Side Showcase</button>
+    <button type="button" id="tabBlind" class="mode-tab" role="tab">Blind Ear Test</button>
   </div>
-  <div class="control-group">
-    <label for="deckFileInput" class="file-btn">Load local deck.json</label>
-    <input id="deckFileInput" class="sr-only" type="file" accept=".json,application/json">
-    <button type="button" id="resetBtn" class="ghost small-btn">Reset ratings</button>
+  <div id="filterBar" class="filters" aria-label="Prompt category filter"></div>
+</section>
+
+<section id="blindScoreboard" class="wrap scoreboard hidden" aria-label="Blind Ear Test scoreboard">
+  <div class="score-items">
+    <span class="score-badge vibrant">Vibrant: <b id="scoreVibrant">0</b></span>
+    <span class="score-badge teacher">61B Teacher: <b id="scoreTeacher">0</b></span>
+    <span class="score-badge">Stock Mini: <b id="scoreStock">0</b></span>
+    <span class="score-badge">Ties: <b id="scoreTies">0</b></span>
+    <span class="score-badge">Rated: <b id="scoreTotal">0 / 24</b></span>
+  </div>
+  <div class="score-actions">
+    <button type="button" id="revealAllBtn" class="btn">Reveal all</button>
+    <button type="button" id="reshuffleBtn" class="btn accent">Shuffle &amp; reset</button>
   </div>
 </section>
 
 <div id="statusNotice" class="wrap notice hidden" role="status" aria-live="polite"></div>
 
-<div class="wrap prog-wrap">
-  <progress id="progBar" max="100" value="0" aria-label="Ranking progress"></progress>
-  <div class="prog-meta">
-    <span id="progText">0 / 0 voted · Cue Hit 0 / 0</span>
-    <button type="button" id="jumpBtn" class="link-btn">Jump to unanswered</button>
-  </div>
-</div>
-
-<main class="wrap" id="app"></main>
-
-<footer class="wrap nav-bar">
-  <button type="button" id="prevBtn" class="ghost">← Previous</button>
-  <span id="cardCounter" class="counter">Card 0 of 0</span>
-  <button type="button" id="nextBtn" class="ghost">Next →</button>
-</footer>
+<main class="wrap cards" id="cardsContainer"></main>
 
 <footer class="wrap credits">
-  Credits: Built on <a href="https://huggingface.co/Zyphra/ZONOS3-Mini" target="_blank" rel="noopener noreferrer">Zyphra / ZONOS3-Mini</a>
-  (MIT License, © 2026 Zyphra, Inc.). Space code: Apache-2.0.
+  Built on <a href="https://huggingface.co/Zyphra/ZONOS3-Mini" target="_blank" rel="noopener noreferrer">Zyphra/ZONOS3-Mini</a>
+  and <a href="https://huggingface.co/Zyphra/ZONOS3-Small" target="_blank" rel="noopener noreferrer">Zyphra/ZONOS3-Small</a>
+  (Apache-2.0 weights; <code>Zyphra/ZONOS3</code> inference runtime MIT License, © 2026 Zyphra, Inc.).
+  All demo clips use synthetic Zyphra default voices only (zero real-human or private audio).
   See <a href="PROVENANCE_AND_PRIVACY.md">PROVENANCE_AND_PRIVACY.md</a>.
 </footer>
 

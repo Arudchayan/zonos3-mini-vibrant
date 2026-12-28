@@ -1,12 +1,12 @@
 # Distilling Expressive 61B Speech Acting into a 633 MiB Edge Model via Raw Direct ZAC-1 Codes and Layer-9 Activation Steering
 
-**ZONOS3-Mini-Vibrant — Technical Report / Preprint Draft (`v1.5.0`)**  
+**ZONOS3-Mini-Vibrant — Technical Report (`v1.5.0`)**  
 **Model:** [`ArudchayanMAN/ZONOS3-Mini-Vibrant`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant) · **GitHub:** [`arudchayan/zonos3-mini-vibrant`](https://github.com/arudchayan/zonos3-mini-vibrant) · **Space:** [`zonos3-vibrant-podium`](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium) · **Dataset:** [`zonos3-vibrant-zac1`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1)  
 **Date:** December 27, 2026  
 **License:** Apache-2.0 (this release; upstream `Zyphra/ZONOS3-Mini` weights are Apache-2.0 and `Zyphra/ZONOS3` inference runtime is MIT-licensed)  
 **Primary Artifacts:** `v15-q4_0-exp-q8_0-mix.gguf` (`632.71 MiB`), `steer_v15.gguf` (`25,152 B`), `benchmarks/tag_steer_adapter.py`, `benchmarks/generate_release_figures.py`
 
-> **Note:** This draft reports all runs, null results, and limits from `benchmarks/results/`. The 24-card blind listening pilot has `n = 1` listener (the author), with expressive `Cue Hit?` unrated (`0/10`); a static HF Space is included to gather independent ratings.
+> **Note:** This technical report documents all runs, null results, and limits from `benchmarks/results/`. The 24-card blind listening pilot has `n = 1` listener (the author), with expressive `Cue Hit?` unrated (`0/10`); all 24 side-by-side comparisons (Stock vs Vibrant vs 61B Teacher) are playable in the live [Hugging Face Space](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium).
 
 ---
 
@@ -248,7 +248,7 @@ This work builds directly on Zyphra's open-source **ZONOS3-Mini** and **ZONOS3-S
 }
 ```
 
-### Cite This Technical Report (Preprint Template)
+### Cite This Technical Report
 ```bibtex
 @misc{voiceai2026zonos3miniv15,
   title        = {Distilling Expressive 61B Speech Acting into a 633 MiB Edge Model via Raw Direct ZAC-1 Codes and Layer-9 Activation Steering},

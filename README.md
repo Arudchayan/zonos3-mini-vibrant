@@ -7,9 +7,9 @@
 
 It targets edge / laptop voice agents (Dell G15, `i5-11400H`, `RTX 3050 4 GB`, `zonos3-server` `--batch 1`: `632.71 MiB` mixed-quant backbone, `~128–143 ms` raw TTFA p50, `0.22–0.26×` RTF p50, zero shared-VRAM spill).
 
-> **Quick links:** [Technical Paper (`PAPER.md`)](PAPER.md) · [Figures (`assets/figures/`)](assets/figures/) · [Standalone Adapter (`tag_steer_adapter.py`)](tag_steer_adapter.py) · [Checksums & Repro](repro/REPRODUCE.md) · [Dataset Card (`hf_dataset_card/`)](hf_dataset_card/README.md) · [Podium Blind Space (`hf_space_podium/`)](hf_space_podium/README.md)
+> **Quick links:** **[Technical Report (PDF)](paper/ZONOS3-Mini-Vibrant_Technical_Report.pdf)** · [arXiv LaTeX Source (`paper/`)](paper/) · [Markdown Paper (`PAPER.md`)](PAPER.md) · [Figures (`assets/figures/`)](assets/figures/) · [Standalone Adapter (`tag_steer_adapter.py`)](tag_steer_adapter.py) · [Checksums & Repro](repro/REPRODUCE.md) · [Dataset Card (`hf_dataset_card/`)](hf_dataset_card/README.md) · [Audio Showcase Space (`hf_space_podium/`)](hf_space_podium/README.md)
 
-> **Hugging Face:** [Model (`ArudchayanMAN/ZONOS3-Mini-Vibrant`)](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant) · [Podium Space (`zonos3-vibrant-podium`)](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium) · [Dataset (`zonos3-vibrant-zac1`)](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1) · [Release Notes](RELEASE_NOTES.md)
+> **Hugging Face:** [Model (`ArudchayanMAN/ZONOS3-Mini-Vibrant`)](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant) · [Audio Showcase Space (`zonos3-vibrant-podium`)](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium) · [Dataset (`zonos3-vibrant-zac1`)](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1) · [Release Notes](RELEASE_NOTES.md)
 
 ---
 
