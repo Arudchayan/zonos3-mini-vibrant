@@ -97,10 +97,64 @@ def replay_whisper_paired() -> None:
         print(f"| {lbl} | {ms:+.4f} | {ss:+.4f} | {sum(ds)/len(ds):+.4f} | {down}/{len(ids)} |")
 
 
+def replay_bootstrap_and_loo() -> None:
+    import random
+
+    sota = load("v15_wave35_sota_61b_eval.json")
+    vmap = json.loads((ROOT / "repro" / "emergent_prompt_voices.json").read_text(encoding="utf-8"))
+    voice_by_id = {row["id"]: row["voice"] for row in vmap["prompts"]}
+    em = {e: sota["sota_public"]["emergent_tts"][e]["clips_by_id"] for e in ("stock", "v15_mix", "teacher_61b")}
+    ids = sorted(em["stock"].keys(), key=lambda x: int(x.split("_")[1]))
+
+    def rec_pct(sub_ids: list[str], key: str) -> float:
+        ms = sum(em["stock"][i][key] for i in sub_ids) / len(sub_ids)
+        mv = sum(em["v15_mix"][i][key] for i in sub_ids) / len(sub_ids)
+        mt = sum(em["teacher_61b"][i][key] for i in sub_ids) / len(sub_ids)
+        return 100.0 * (mv - ms) / (mt - ms)
+
+    print("\n## Clip-Level Bootstrap (B=10,000, seed=20261227, percentile 95% CI) & Leave-One-Voice-Out")
+    print("Note: each of the 4 reference-voice groups has distinct sentences; LOO cannot isolate voice from text.")
+    voices = sorted(set(voice_by_id.values()))
+    for key, label in [("audiobox_ce", "Audiobox CE"), ("wespk", "WeSpeaker")]:
+        point = rec_pct(ids, key)
+        rng = random.Random(20261227)
+        reps = []
+        for _ in range(10000):
+            b = [rng.choice(ids) for _ in ids]
+            ms = sum(em["stock"][i][key] for i in b) / len(b)
+            mv = sum(em["v15_mix"][i][key] for i in b) / len(b)
+            mt = sum(em["teacher_61b"][i][key] for i in b) / len(b)
+            if abs(mt - ms) > 1e-9:
+                reps.append(100.0 * (mv - ms) / (mt - ms))
+        reps.sort()
+        lo, hi = reps[250], reps[9750]
+        print(f"  {label:12s} all={point:.1f}%  95% CI [{lo:.1f}%, {hi:.1f}%]")
+        for dv in voices:
+            sub = [i for i in ids if voice_by_id[i] != dv]
+            print(f"    LOO excl {dv:24s} (n={len(sub)}): {rec_pct(sub, key):.1f}%")
+
+    w3 = load("v15_wave3_eval.json")
+    m_wh = {c["id"]: c for c in w3["real_human_20"]["v15_mix"]["clips"] if c["slot"] == "expressive_whisper"}
+    s_wh = {c["id"]: c for c in w3["real_human_20"]["v15_steer"]["clips"] if c["slot"] == "expressive_whisper"}
+    wids = sorted(set(m_wh) & set(s_wh))
+    print("\n## Paired Whisper Bootstrap 95% CIs (B=10,000, seed=20261227, percentile)")
+    for k, lbl in [
+        ("spectral_tilt_db", "Band ratio (dB)"),
+        ("wespk", "WeSpeaker"),
+        ("utmos22", "UTMOS22"),
+        ("lufs", "LUFS (dB)"),
+    ]:
+        ds = [s_wh[i][k] - m_wh[i][k] for i in wids]
+        rng = random.Random(20261227)
+        reps = sorted(sum(rng.choice(ds) for _ in ds) / len(ds) for _ in range(10000))
+        print(f"  {lbl:16s} mean={sum(ds)/len(ds):+.4f}  95% CI [{reps[250]:+.4f}, {reps[9750]:+.4f}]")
+
+
 def replay_podium_midranks() -> None:
     pod = load("v15_wave3_podium_unblind.json")
     engs = ["v1_teacher_61b_ceiling", "v15_steer_s1", "v1_base_stock_p3"]
     sums = {e: 0.0 for e in engs}
+    oc = {e: [0, 0, 0, 0] for e in engs}  # solo, shared, tie3, below
     for _pid, row in pod["by_prompt_id"].items():
         rks = row["ranks_by_engine"]
         vals = sorted(rks[e] for e in engs)
@@ -108,11 +162,23 @@ def replay_podium_midranks() -> None:
             v: sum(i + 1 for i, x in enumerate(vals) if x == v) / sum(1 for x in vals if x == v)
             for v in set(vals)
         }
+        min_r = min(rks[e] for e in engs)
+        winners = [e for e in engs if rks[e] == min_r]
         for e in engs:
             sums[e] += pmap[rks[e]]
+            if len(winners) == 3:
+                oc[e][2] += 1
+            elif e in winners:
+                oc[e][0 if len(winners) == 1 else 1] += 1
+            else:
+                oc[e][3] += 1
     print("\n## 24-Card Blind Listening Pilot (n=1 listener, cue_hit=0/10 unrated)")
     for e in engs:
-        print(f"  {e:26s} mean_midrank={sums[e]/len(pod['by_prompt_id']):.4f}  stored_mean={pod['engines'][e]['mean_rank']:.4f}")
+        s, sh, t3, bl = oc[e]
+        print(
+            f"  {e:26s} solo={s} shared={sh} tie3={t3} below={bl} (top={s+sh+t3}/24)  "
+            f"mean_midrank={sums[e]/len(pod['by_prompt_id']):.4f}"
+        )
     p_sv = pod["pairwise"]["v1_base_stock_p3_vs_v15_steer_s1"]
     p_tv = pod["pairwise"]["v15_steer_s1_vs_v1_teacher_61b_ceiling"]
     print(f"  v15_steer_s1 vs stock:   {p_sv['wins_b']}-{p_sv['wins_a']} ({p_sv['ties']} ties, binom_p={p_sv['binom_p']:.6f})")
@@ -140,6 +206,7 @@ def replay_gates() -> None:
 def main() -> None:
     check_adapter()
     replay_public_subsets()
+    replay_bootstrap_and_loo()
     replay_whisper_paired()
     replay_podium_midranks()
     replay_gates()

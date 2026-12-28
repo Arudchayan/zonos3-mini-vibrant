@@ -140,7 +140,7 @@ Full tables, CIs, Bonferroni flags, and 6 figures live in **[`PAPER.md`](PAPER.m
 | Seed-TTS EN (`200`) | WER ↓ | `0.0178` | `0.0164` | `0.0192` |
 | Seed-TTS EN (`200`) | Audiobox CE / PQ ↑ | `5.56 / 6.67` | `5.75 / 6.92` | `5.46 / 6.45` |
 
-*Notes: On EmergentTTS, model-predicted Audiobox CE improves by `+0.0868` (`p=1.09e-07`; `97.4%` gap recovery, bootstrap 95% CI `[77.6%, 119.0%]`, dropping to `55.8%` omitting `Cillian` — do not equate with human acting quality). WeSpeaker improves by `+0.0522` (`p=1.87e-29`; `39.2%`, CI `[35.5%, 43.0%]`). Neither student-vs-stock UTMOSv2 gain (`p=0.0081`, `0.0027`) survives Bonferroni correction. The `n=177` sensitivity check (`≤ 0.0022`) covers the 5 non-WER metrics only.*
+*Notes: On EmergentTTS, model-predicted Audiobox CE improves by `+0.0868` (`p=1.09e-07`; `97.4%` gap recovery, bootstrap 95% CI `[77.6%, 119.0%]`, dropping to `55.8%` omitting `Cillian` — do not equate with human acting quality). WeSpeaker improves by `+0.0522` (`p=1.87e-29`; `39.2%`, CI `[35.4%, 42.9%]`). Neither student-vs-stock UTMOSv2 gain (`p=0.0081`, `0.0027`) survives Bonferroni correction. The `n=177` sensitivity check (`≤ 0.0022`) covers the 5 non-WER metrics only.*
 
 | Pilot / Reliability | Stock | V1.5+steer | 61B Teacher |
 |---|---:|---:|---:|

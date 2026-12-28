@@ -419,10 +419,11 @@ def build_fig2() -> str:
             svg.rect(px0, py0, pw, ph, fill=C["panel"], stroke=C["grid"], rx=4)
             svg.text(px0 + 8, py0 + 17, m_label, size=10.6, weight="700", fill=C["ink"])
 
-            # Gap recovery badge
+            # Gap recovery badge (omit untested WER ratio to match Table 6)
             pct = row["gap_recovery_pct"]
             unstable_pq = (s_key == "emergent_tts" and m_key == "audiobox_pq")
-            if pct is not None and not unstable_pq:
+            untested_wer = (m_key == "wer_whisper_turbo" and s_key == "emergent_tts")
+            if pct is not None and not unstable_pq and not untested_wer:
                 b_text = f"{pct:.1f}% rec."
                 b_fill = C["green_bg"] if pct >= 35.0 else C["amber_bg"]
                 b_ink = "#065F46" if pct >= 35.0 else "#92400E"
@@ -431,7 +432,9 @@ def build_fig2() -> str:
                 svg.text(px1 - 37, py0 + 17, b_text, size=8.6, weight="700", fill=b_ink, anchor="middle")
             else:
                 svg.rect(px1 - 72, py0 + 5, 66, 17, fill=C["slate_bg"], stroke=C["grid"], rx=3)
-                if unstable_pq:
+                if untested_wer:
+                    txt = "untested"
+                elif unstable_pq:
                     txt = "n/a (Δ n.s.)"
                 elif row["status"] == "omitted_teacher_not_improving":
                     txt = "no 61B gain"
@@ -643,16 +646,19 @@ def build_fig4() -> str:
         size=9.7, fill="#92400E", anchor="middle", weight="600",
     )
 
-    # Panel A: Rank Distribution (stacked horizontal bars) (x: 170..500, y: 132..276)
-    svg.text(32, 122, "A. Podium Rank Distribution (24 cards; 1st = best, ties allowed)", size=12.0, weight="600", fill=C["ink"])
+    # Panel A: Mutually exclusive outcome breakdown (24 cards; ties resolved from by_prompt_id)
+    svg.text(32, 122, "A. Podium Outcome Breakdown (24 cards; mutually exclusive)", size=12.0, weight="600", fill=C["ink"])
     order = [
         ("v1_teacher_61b_ceiling", "61B Teacher", C["vermilion"]),
         ("v15_steer_s1", "V1.5 + steer (s1)", C["teal"]),
         ("v1_base_stock_p3", "Stock Mini", C["slate"]),
     ]
-    # Compute conventional midranks (ties split average positions in 1..3) directly from by_prompt_id
+    # Compute conventional midranks + mutually exclusive 4-category breakdown directly from by_prompt_id
     mid_by_engine: dict[str, list[float]] = {ek: [] for ek, _, _ in order}
     mid_by_bucket: dict[str, dict[str, list[float]]] = {}
+    outcome_counts: dict[str, dict[str, int]] = {
+        ek: {"solo": 0, "shared": 0, "tie3": 0, "below": 0} for ek, _, _ in order
+    }
     for _pid, _row in p["by_prompt_id"].items():
         _rks = _row["ranks_by_engine"]
         _bkt = _row["bucket"]
@@ -662,37 +668,51 @@ def build_fig4() -> str:
             v: sum(pos + 1 for pos, x in enumerate(_vals) if x == v) / sum(1 for x in _vals if x == v)
             for v in set(_vals)
         }
+        _min_r = min(_rks[ek] for ek, _, _ in order)
+        _winners = [ek for ek, _, _ in order if _rks[ek] == _min_r]
         for ek, _, _ in order:
             _mr = _pmap[_rks[ek]]
             mid_by_engine[ek].append(_mr)
             mid_by_bucket[_bkt][ek].append(_mr)
+            if len(_winners) == 3:
+                outcome_counts[ek]["tie3"] += 1
+            elif ek in _winners:
+                outcome_counts[ek]["solo" if len(_winners) == 1 else "shared"] += 1
+            else:
+                outcome_counts[ek]["below"] += 1
 
-    rank_cols = {"1": "#009E73", "2": "#E69F00", "3": "#94A3B8"}
-    bx0, bw = 152.0, 224.0
+    seg_specs = [
+        ("solo", "Solo 1st", "#009E73"),
+        ("shared", "Shared 1st", "#56B4E9"),
+        ("tie3", "3-way tie", "#E69F00"),
+        ("below", "Below top", "#94A3B8"),
+    ]
+    bx0, bw = 152.0, 212.0
     for i, (ek, elabel, ecol) in enumerate(order):
         y = 142.0 + i * 44.0
-        ed = p["engines"][ek]
-        rc = ed["rank_counts"]
+        oc = outcome_counts[ek]
         mid_mean = sum(mid_by_engine[ek]) / len(mid_by_engine[ek])
+        top_n = oc["solo"] + oc["shared"] + oc["tie3"]
         svg.text(142, y + 19, elabel, size=10.8, weight="700", fill=ecol, anchor="end")
         cur = bx0
-        for rk in ("1", "2", "3"):
-            cnt = rc.get(rk, 0)
+        for sk, _slbl, scol in seg_specs:
+            cnt = oc[sk]
             if cnt <= 0:
                 continue
             seg_w = cnt / 24.0 * bw
-            svg.rect(cur, y + 2, seg_w, 24, fill=rank_cols[rk], stroke="#FFFFFF", stroke_width=1.2)
-            if seg_w >= 20:
-                svg.text(cur + seg_w / 2, y + 18, f"{cnt}", size=10.0, fill="#FFFFFF", weight="700", anchor="middle")
+            svg.rect(cur, y + 2, seg_w, 24, fill=scol, stroke="#FFFFFF", stroke_width=1.2)
+            if seg_w >= 16:
+                svg.text(cur + seg_w / 2, y + 18, f"{cnt}", size=9.8, fill="#FFFFFF", weight="700", anchor="middle")
             cur += seg_w
-        svg.text(bx0 + bw + 8, y + 18, f"midrank {mid_mean:.2f}", size=9.5, fill=C["ink2"], weight="600")
+        svg.text(bx0 + bw + 7, y + 12, f"top {top_n}/24", size=8.9, fill=C["ink"], weight="700")
+        svg.text(bx0 + bw + 7, y + 24, f"midrank {mid_mean:.2f}", size=8.9, fill=C["muted"], weight="600")
 
-    # Legend for Panel A ranks
-    lx = 152.0
-    for rk, lbl in (("1", "Rank 1 (incl. ties)"), ("2", "Rank 2"), ("3", "Rank 3")):
-        svg.rect(lx, 276, 12, 12, fill=rank_cols[rk], rx=2)
-        svg.text(lx + 17, 286, lbl, size=9.4, fill=C["ink2"])
-        lx += 126.0 if rk == "1" else 68.0
+    # Legend for Panel A (4 swatches)
+    lx = 118.0
+    for _sk, slbl, scol in seg_specs:
+        svg.rect(lx, 276, 11, 11, fill=scol, rx=2)
+        svg.text(lx + 15, 285.5, slbl, size=9.0, fill=C["ink2"])
+        lx += 78.0 if _sk != "shared" else 88.0
 
     # Panel B: Pairwise Decisive Win-Rate with Clopper-Pearson 95% CIs
     px0, px1, py0, py1 = 626.0, 944.0, 140.0, 274.0
