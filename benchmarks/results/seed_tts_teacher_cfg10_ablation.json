@@ -1,0 +1,216 @@
+{
+  "schema": "voiceai.seed_tts_teacher_cfg10_ablation/1",
+  "n_matched": 200,
+  "bootstrap": {
+    "B": 10000,
+    "seed": 20261228
+  },
+  "summary": {
+    "teacher_61b_cfg10": {
+      "n": 200,
+      "wer_whisper_turbo": 0.0164,
+      "wespk_mean": 0.7062,
+      "utmosv2_mean": 3.1606,
+      "utmos22_mean": 3.966,
+      "audiobox_ce_mean": 5.5668,
+      "audiobox_pq_mean": 6.6304
+    },
+    "teacher_61b_cfg135": {
+      "n": 200,
+      "wer_whisper_turbo": 0.0192,
+      "wespk_mean": 0.7395,
+      "utmosv2_mean": 3.0895,
+      "utmos22_mean": 3.8224,
+      "audiobox_ce_mean": 5.4572,
+      "audiobox_pq_mean": 6.4495
+    },
+    "stock": {
+      "n": 200,
+      "wer_whisper_turbo": 0.0178,
+      "wespk_mean": 0.6871,
+      "utmosv2_mean": 3.2129,
+      "utmos22_mean": 4.0534,
+      "audiobox_ce_mean": 5.5643,
+      "audiobox_pq_mean": 6.6651
+    },
+    "v15_mix": {
+      "n": 200,
+      "wer_whisper_turbo": 0.0164,
+      "wespk_mean": 0.6902,
+      "utmosv2_mean": 3.2867,
+      "utmos22_mean": 4.1452,
+      "audiobox_ce_mean": 5.7548,
+      "audiobox_pq_mean": 6.915
+    }
+  },
+  "paired": {
+    "cfg10_minus_teacher_61b_cfg135": {
+      "wespk": {
+        "mean_diff": -0.0332,
+        "ci95": [
+          -0.0401,
+          -0.0265
+        ],
+        "wilcoxon_p": 0.0,
+        "n": 200
+      },
+      "utmosv2": {
+        "mean_diff": 0.0711,
+        "ci95": [
+          0.0238,
+          0.1157
+        ],
+        "wilcoxon_p": 0.00738662,
+        "n": 200
+      },
+      "utmos22": {
+        "mean_diff": 0.1436,
+        "ci95": [
+          0.11,
+          0.1765
+        ],
+        "wilcoxon_p": 0.0,
+        "n": 200
+      },
+      "audiobox_ce": {
+        "mean_diff": 0.1096,
+        "ci95": [
+          0.0804,
+          0.1393
+        ],
+        "wilcoxon_p": 0.0,
+        "n": 200
+      },
+      "audiobox_pq": {
+        "mean_diff": 0.181,
+        "ci95": [
+          0.1332,
+          0.2294
+        ],
+        "wilcoxon_p": 0.0,
+        "n": 200
+      },
+      "wer_item_mean": {
+        "mean_diff": -0.0038,
+        "ci95": [
+          -0.0097,
+          0.0017
+        ],
+        "wilcoxon_p": 0.3115148,
+        "n": 200
+      }
+    },
+    "cfg10_minus_stock": {
+      "wespk": {
+        "mean_diff": 0.0191,
+        "ci95": [
+          0.01,
+          0.0281
+        ],
+        "wilcoxon_p": 4.85e-06,
+        "n": 200
+      },
+      "utmosv2": {
+        "mean_diff": -0.0523,
+        "ci95": [
+          -0.1106,
+          0.0063
+        ],
+        "wilcoxon_p": 0.10752721,
+        "n": 200
+      },
+      "utmos22": {
+        "mean_diff": -0.0874,
+        "ci95": [
+          -0.1315,
+          -0.0422
+        ],
+        "wilcoxon_p": 5.915e-05,
+        "n": 200
+      },
+      "audiobox_ce": {
+        "mean_diff": 0.0026,
+        "ci95": [
+          -0.0444,
+          0.0497
+        ],
+        "wilcoxon_p": 0.90675199,
+        "n": 200
+      },
+      "audiobox_pq": {
+        "mean_diff": -0.0347,
+        "ci95": [
+          -0.1139,
+          0.0451
+        ],
+        "wilcoxon_p": 0.2169004,
+        "n": 200
+      },
+      "wer_item_mean": {
+        "mean_diff": -0.0014,
+        "ci95": [
+          -0.0075,
+          0.0044
+        ],
+        "wilcoxon_p": 0.86134876,
+        "n": 200
+      }
+    },
+    "cfg10_minus_v15_mix": {
+      "wespk": {
+        "mean_diff": 0.016,
+        "ci95": [
+          0.0072,
+          0.0248
+        ],
+        "wilcoxon_p": 0.0001767,
+        "n": 200
+      },
+      "utmosv2": {
+        "mean_diff": -0.1261,
+        "ci95": [
+          -0.1802,
+          -0.0708
+        ],
+        "wilcoxon_p": 1.351e-05,
+        "n": 200
+      },
+      "utmos22": {
+        "mean_diff": -0.1791,
+        "ci95": [
+          -0.2248,
+          -0.1348
+        ],
+        "wilcoxon_p": 0.0,
+        "n": 200
+      },
+      "audiobox_ce": {
+        "mean_diff": -0.1879,
+        "ci95": [
+          -0.2313,
+          -0.1451
+        ],
+        "wilcoxon_p": 0.0,
+        "n": 200
+      },
+      "audiobox_pq": {
+        "mean_diff": -0.2845,
+        "ci95": [
+          -0.3614,
+          -0.2064
+        ],
+        "wilcoxon_p": 0.0,
+        "n": 200
+      },
+      "wer_item_mean": {
+        "mean_diff": -0.0001,
+        "ci95": [
+          -0.0067,
+          0.0057
+        ],
+        "wilcoxon_p": 0.6828695,
+        "n": 200
+      }
+    }
+  }
+}

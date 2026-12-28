@@ -1,6 +1,6 @@
 # Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini on a 4 GB Laptop GPU
 
-**ZONOS3-Mini-Vibrant — Systems Technical Report (Preprint `v1.5.1`)**  
+**ZONOS3-Mini-Vibrant — Systems Technical Report (Preprint `v1.5.2`)**  
 **Model:** [`ArudchayanMAN/ZONOS3-Mini-Vibrant`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant) · **GitHub:** [`arudchayan/zonos3-mini-vibrant`](https://github.com/arudchayan/zonos3-mini-vibrant) · **Space:** [`zonos3-vibrant-podium`](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium) · **Dataset:** [`zonos3-vibrant-zac1`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1)  
 **Date:** December 27, 2026  
 **License:** Apache-2.0 (this release; upstream `Zyphra/ZONOS3-Mini` weights are Apache-2.0 and `Zyphra/ZONOS3` inference runtime is MIT-licensed)  
@@ -188,6 +188,33 @@ Token churn is large and speaker similarity, tilt, and loss worsen, though 500-s
 
 ---
 
+- **61B Teacher `reference_cfg=1.0` Ablation (`seed_tts_teacher_cfg10_ablation.json`, `v1.5.2`):** Lowering `reference_cfg` from `1.35 → 1.0` on all 200 Seed-TTS-eval EN clips (Modal H100 `130.4 s`, `$0.143`; Modal L4 scoring `218.7 s`, `$0.049`) closed the teacher's entire WER gap (`0.0192 → 0.0164`, tying `v15_mix`), raised `UTMOSv2` (`+0.0711`, `p=0.0074`), `UTMOS22` (`+0.1436`, `p<1e-8`), `CE` (`+0.1096`), and `PQ` (`+0.1810`), and reduced WeSpeaker (`0.7395 → 0.7062`, `−0.0332`, `p<1e-8`). Against `cfg=1.0`, `v15_mix` still leads on `UTMOSv2` (`+0.1261`), `UTMOS22` (`+0.1791`), `CE` (`+0.1879`), and `PQ` (`+0.2845`) with tied WER (`0.0164`) and `−0.0160` WeSpeaker.
+
+### 4.3 Controlled Multi-Layer Whisper Steering Study (`816` Clips, `v1.5.2`)
+
+![Figure 5: Controlled Whisper Steering Pareto and Dose-Response Curves](figures/fig6_whisper_pareto.png)
+
+Across 8 held-out LibriSpeech `test.clean` voices × 6 neutral sentences (`48` items, same `V1.5` checkpoint, matched seeds, `T=0.25`, `steer_hold=1.0`, `0` empties, `0` `"whisper"` read-alouds; `steer_v15_multilayer_report.json`, `whisper_steering_study_scores.json`):
+
+| Arm | `src` | Dose | `‖α·v‖` | Voiced ↓ | HNR ↓ | CPP ↓ | LUFS | WeSpk ↑ | WER% ↓ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `plain_neutral` | `—` | `0.00` | `0.000` | `0.656` | `+12.96` | `2.76` | `−29.8` | `0.6986` | `3.85` |
+| `plain + student_L9` (no tag) | `19` | `1.00` | `0.059` | `0.588` | `+11.56` | `2.04` | `−30.2` | `0.6775` | `4.01` |
+| `tag_only` (`[whisper]`) | `—` | `0.00` | `0.000` | `0.472` | `+8.77` | `1.78` | `−32.5` | `0.5949` | `3.85` |
+| `student_L8` (GDN neighbor) | `17` | `1.25` | `0.046` | `0.361` | `+6.46` | `1.54` | `−30.9` | `0.5044` | `3.85` |
+| `upstream_L9` (`steer.gguf`) | `19` | `1.00` | `0.041` | `0.299` | `+3.87` | `1.38` | `−31.3` | `0.4391` | `5.93` |
+| `upstream_L9` (norm-matched) | `19` | `1.45` | `0.059` | `0.136` | `−0.11` | `1.28` | `−31.6` | `0.3290` | `4.60` |
+| `student_L9` (shipped L9) | `19` | `1.00` | `0.059` | `0.131` | `−0.13` | `1.25` | `−36.4` | `0.3200` | `6.25` |
+| **`student_L7` (global attn)** | **`15`** | **`0.75`** | **`0.082`** | **`0.108`** | `+0.59` | **`1.28`** | `−35.9` | **`0.3458`** | **`4.16`** |
+
+1. **Super-additive tag × steering synergy:** Steering alone drops voicing `−0.068`, tag alone drops `−0.184`, combined drops **`−0.525`** (`2.1×` additive).
+2. **Norm-matched L9 correction:** At matched `‖α·v‖ ≈ 0.059`, `upstream_L9_d145` outperforms `student_L9_d100` (`WER 4.60%` vs `6.25%`, `WeSpk 0.3290` vs `0.3200`, `UTMOSv2 2.28` vs `1.96`, `−31.6` vs `−36.4 LUFS`).
+3. **Global-attention `L7` winner:** `steering/steer_v15_L7.gguf` (`src=15`, `dose=0.75`) achieves the deepest voicing (`0.108`), highest deep-whisper WeSpeaker (`0.3458`), and lowest WER (`4.16%`, `+0.31%` vs `tag_only`). A 56-trial `-23 LUFS` server-keyed blind study kit (`benchmarks/blind_whisper_study/`) is packaged for 12–16 independent listeners.
+
+### 4.4 Vulkan WDDM VRAM Root Cause (`vram_plateau_diag.json`, `v1.5.2`)
+
+`GGML_VK_MEMORY_LOGGER=1` proved `ggml-vulkan` holds a flat **`188.34 MiB`** across all 36 `sweep36` clips (freeing every transient `2.92–11.28 MiB` buffer); the `582–673 MiB` WDDM plateau is **NVIDIA WDDM driver slab retention**, not a `zac.cpp` graph leak. `GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM=1` lowered `sweep36` `ttfa_p50` `110.57 → 104.64 ms` and `rtf_p50` `0.2264 → 0.2059` at the same `581.8 MiB` plateau (`26.7 MiB` shared, zero spill).
+
 ## 5. Limitations
 
 1. **Single author-rater blind study (`n = 24`, wide CI):** The 24-card blind pilot has `n = 1` listener (the project author). The `6–7` comparison against the 61B Teacher has a Clopper-Pearson 95% CI of **`[0.19, 0.75]`** — compatible with moderate preference in either direction and inconclusive for equivalence. Larger multi-rater independent evaluation is required before claiming statistical human parity.
@@ -210,6 +237,7 @@ Token churn is large and speaker similarity, tilt, and loss worsen, though 500-s
 - `v15-q4_0-exp-q8_0-mix.gguf` (`632.71 MiB`): `334e47df523239c0d859bb65cef6d64abfbf28caee4bcf85ce2e777ab93eb3bb`
 - `v15-q8_0.gguf` (`999.34 MiB`): `1ac3cc188228ef8a0c86daf4673f77395e2dacbf7b4ea3a00782cc3b98903d68`
 - `steer_v15.gguf` (`25,152 B`): `432b180591463d15586f2c4151971a5d6b984f477e47f6e5c0f152175be0043b`
+- `steer_v15_L7.gguf` (`23,456 B`): `8fd4e0b121ce801af82489b44a71839473c1ddb845dbef4aa5efda200c4fe2d3`
 
 *(Note: raw JSON `v15_train_summary.json` records these binary MiB values under key `size_mb`.)*
 
@@ -241,8 +269,12 @@ uv run pytest tests/test_eval_v1.py tests/test_distill_pipeline.py -v
 - Unsteered gate eval (`$0.453`) + steering delta eval (`$0.417`, Modal L4): `$0.869`
 - 61B H200 Teacher public benchmark reference (`380` clips, `468.2 s`, HF Jobs H200 coupon): `$0.650`
 - Single-batch `1,140`-clip public-subset scoring (`2,227.2 s`, Modal L4): `$0.495`
+- Multi-layer steering extraction (`L7/L8/L9/L10`, `154.6 s`, Modal L4): `$0.034`
+- Controlled `816`-clip whisper study scoring (`676.3 s`, Modal L4): `$0.150`
+- 61B Teacher Seed-TTS `cfg=1.0` ablation (`200` clips, `130.4 s`, Modal H100): `$0.143`
+- Seed-TTS `cfg=1.0` neural scoring (`218.7 s`, Modal L4): `$0.049`
 
-**Total V1.5 Recipe + Paper Evaluations:** **`$19.19`** (`$19.187` exact sum). *Exploratory R&D excluded above (`~$13.4`): Stage 0 smoke (`$0.33`), Stage 1 10k H100 pilot (`$4.25` synth + `$2.94` QC/pack/LoRA/Muon), and V1 training/QC/pack (`$5.87`). HF Jobs ran under a `$20` prepaid coupon; Modal ran under promotional credits.*
+**Total V1.5 Recipe + Paper Evaluations:** **`$19.56`** (`$19.563` exact sum). *Exploratory R&D excluded above (`~$13.4`): Stage 0 smoke (`$0.33`), Stage 1 10k H100 pilot (`$4.25` synth + `$2.94` QC/pack/LoRA/Muon), and V1 training/QC/pack (`$5.87`). HF Jobs ran under a `$20` prepaid coupon; Modal ran under promotional credits.*
 
 ---
 
@@ -274,7 +306,7 @@ This work builds directly on Zyphra's open-source **ZONOS3-Mini** and **ZONOS3-S
   title        = {Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini on a 4 GB Laptop GPU},
   author       = {Pirabaharan, Arudchayan},
   year         = {2026},
-  howpublished = {Systems Technical Report, v1.5.0},
+  howpublished = {Systems Technical Report, Preprint v1.5.2},
   url          = {https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant},
   note         = {Built on Zyphra/ZONOS3-Mini (arXiv:2611.16525). Code: https://github.com/arudchayan/zonos3-mini-vibrant}
 }

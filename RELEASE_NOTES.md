@@ -1,3 +1,22 @@
+# ZONOS3-Mini-Vibrant `v1.5.2` — Controlled Whisper Steering Study, Teacher `cfg=1.0` Ablation & VRAM Root Cause
+
+**Adds three completed empirical follow-ups (`$0.376` Modal grant, `$0.00` HF coupon) plus the experimental `steer_v15_L7.gguf` global-attention whisper steering bundle and blinded listening study kit.** *(Prior immutable tags `v1.5.0` and `v1.5.1` are preserved unchanged.)*
+
+- **Controlled 816-clip whisper steering study (`8` unseen LibriSpeech voices × `6` neutral sentences, same V1.5 checkpoint):**
+  - **Super-additive tag × steering synergy:** `plain_neutral` `voiced=0.656` → `plain + student_L9 (1.0)` `0.588` (`−0.068`) → `tag_only` `0.472` (`−0.184`) → **`tag + student_L9 (1.0)` `0.131` (`−0.525`, `2.1×` additive)**; `0/816` `"whisper"` read-alouds.
+  - **Norm-matched L9 correction:** At matched `‖α·v‖ ≈ 0.059`, upstream `L9` (`dose=1.45`) beats student `L9` (`dose=1.00`) on WER (`4.60%` vs `6.25%`), WeSpeaker (`0.3290` vs `0.3200`), UTMOSv2 (`2.28` vs `1.96`), CE/PQ (`4.85/6.14` vs `4.60/6.10`), and loudness (`−31.6` vs `−36.4 LUFS`).
+  - **Global-attention `L7` winner:** Added `steering/steer_v15_L7.gguf` (`23,456 B`, `src=15`, SHA-256 `8fd4e0b121ce801af82489b44a71839473c1ddb845dbef4aa5efda200c4fe2d3`). At `dose=0.75`, it leads all deep-whisper arms (`voiced=0.108`, `WeSpk=0.3458`, **`WER=4.16%`**). Non-whisper directions remain untested at `L7`.
+  - **Blind listening study kit:** Added `benchmarks/blind_whisper_study/` (code/HTML only, zero audio) for a 56-trial `-23 LUFS` server-keyed study across 12–16 independent listeners.
+- **61B Teacher `reference_cfg=1.0` ablation (`200` Seed-TTS-eval EN clips, Modal H100 + L4):**
+  - Lowering `reference_cfg` from `1.35 → 1.0` closed the teacher's entire WER gap (`0.0192 → 0.0164`, tying `V1.5-mix`), raised `UTMOSv2` (`+0.0711`), `UTMOS22` (`+0.1436`), `CE` (`+0.1096`), and `PQ` (`+0.1810`), and lowered WeSpeaker (`0.7395 → 0.7062`, `−0.0332`). `V1.5-mix` still leads `cfg=1.0` on `UTMOSv2/UTMOS22/CE/PQ` (`+0.126` to `+0.285`).
+- **Vulkan WDDM VRAM root cause (`sweep36`, `$0` local):**
+  - `GGML_VK_MEMORY_LOGGER=1` proved `ggml-vulkan` holds a flat **`188.34 MiB`** across all 36 clips (the `582–673 MiB` plateau is NVIDIA WDDM driver slab retention).
+  - `GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM=1` lowered `sweep36` `ttfa_p50` `110.57 → 104.64 ms` and `rtf_p50` `0.2264 → 0.2059` with identical `581.8 MiB` plateau.
+- **Updated report:** Attached **14-page `ZONOS3-Mini-Vibrant_Technical_Report.pdf`** (new Table 8, Figure 5 `fig6_whisper_pareto.png`, updated Abstract, Sections 4.2/4.3/4.5/5/6, Appendix B) and rebuilt `arxiv_submission.tar.gz`.
+- **No backbone weights changed** (`v15-q4_0-exp-q8_0-mix.gguf`, `v15-q8_0.gguf`, `model.safetensors`, and `steer_v15.gguf` unchanged).
+
+---
+
 # ZONOS3-Mini-Vibrant `v1.5.1` — Preprint & Reproducibility Freeze
 
 **Immutable patch release freezing the final factual manuscript edits, `CITATION.cff`, and clean-checkout reproducibility tools.** *(Prior `v1.5.0` tag is preserved unchanged.)*

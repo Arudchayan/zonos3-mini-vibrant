@@ -1,4 +1,4 @@
-# Reproducing ZONOS3-Mini-Vibrant (`v1.5.0`)
+# Reproducing ZONOS3-Mini-Vibrant (`v1.5.2`)
 
 This guide separates workflows that run cleanly in a **fresh public checkout** (zero private modules or workstation paths) from **local inference**, **custom timing benchmarks**, and **full retraining**.
 

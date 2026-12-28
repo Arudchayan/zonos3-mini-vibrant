@@ -1,7 +1,8 @@
 {
   "schema": "voiceai.release_manifest/1",
-  "release": "ZONOS3-Mini-Vibrant (v1.5.0)",
-  "generated_utc": "2026-12-27T22:50:00Z",
+  "release": "ZONOS3-Mini-Vibrant (v1.5.2)",
+  "generated_utc": "2026-12-28T12:38:00Z",
+  "hf_model_revision": "5e143e40a710ff182c4cfbe5236694c3c73a0c17",
   "base_model": "Zyphra/ZONOS3-Mini",
   "upstream_license": "Zyphra/ZONOS3-Mini & Zyphra/ZONOS3-Small weights: Apache-2.0; Zyphra/ZONOS3 runtime: MIT (Copyright (c) 2026 Zyphra, Inc.)",
   "release_bundle_license": "Apache-2.0",
@@ -37,6 +38,14 @@
       "sha256": "432b180591463d15586f2c4151971a5d6b984f477e47f6e5c0f152175be0043b",
       "source_json": "benchmarks/results/steer_v15_report.json",
       "source_key": "gguf.sha256"
+    },
+    "steer_v15_L7_gguf": {
+      "filename": "steer_v15_L7.gguf",
+      "location": "hf_steering_experimental",
+      "bytes": 23456,
+      "sha256": "8fd4e0b121ce801af82489b44a71839473c1ddb845dbef4aa5efda200c4fe2d3",
+      "source_json": "benchmarks/results/steer_v15_multilayer_report.json",
+      "source_key": "layers.L7.gguf.sha256"
     }
   },
   "claims": {

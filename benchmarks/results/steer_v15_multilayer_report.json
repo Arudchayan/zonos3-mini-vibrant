@@ -1,0 +1,238 @@
+{
+  "schema": "voiceai.steer_v15_multilayer_report/1",
+  "timestamp_utc": "2026-12-28T11:58:04Z",
+  "gpu": "NVIDIA L4 (sm_89)",
+  "use_fla_gdn": true,
+  "parity": {
+    "L7": {
+      "max_abs_diff": 0.001357,
+      "min_cos": 0.999522,
+      "passed": true
+    },
+    "L8": {
+      "max_abs_diff": 0.000294,
+      "min_cos": 0.999964,
+      "passed": true
+    },
+    "L9": {
+      "max_abs_diff": 0.000359,
+      "min_cos": 0.99995,
+      "passed": true
+    },
+    "L10": {
+      "max_abs_diff": 0.002062,
+      "min_cos": 0.999917,
+      "passed": true
+    }
+  },
+  "clips_extracted": 10741,
+  "qualifying_speakers": 263,
+  "layers": {
+    "L7": {
+      "layer": 7,
+      "source_index": 15,
+      "source_name": "L7.attn",
+      "neutral_mean_l2_norm": 0.335689,
+      "directions": {
+        "expressive.61b_acting": {
+          "n_speakers": 263,
+          "l2_norm": 0.040985,
+          "relative_shift_pct": 12.209,
+          "split_half_speaker_cos": 0.98331,
+          "l2_norm_orth": 0.022693
+        },
+        "delivery.whisper": {
+          "n_speakers": 236,
+          "l2_norm": 0.109424,
+          "relative_shift_pct": 32.597,
+          "split_half_speaker_cos": 0.98866
+        },
+        "delivery.urgent_shout": {
+          "n_speakers": 149,
+          "l2_norm": 0.031937,
+          "relative_shift_pct": 9.514,
+          "split_half_speaker_cos": 0.905
+        },
+        "delivery.irony_warm": {
+          "n_speakers": 190,
+          "l2_norm": 0.026949,
+          "relative_shift_pct": 8.028,
+          "split_half_speaker_cos": 0.91662
+        },
+        "delivery.paralinguistic": {
+          "n_speakers": 257,
+          "l2_norm": 0.043558,
+          "relative_shift_pct": 12.976,
+          "split_half_speaker_cos": 0.97571
+        }
+      },
+      "gguf": {
+        "volume_path": "/vol/checkpoints/v15/multilayer/steer_v15_L7.gguf",
+        "bytes": 23456,
+        "sha256": "8fd4e0b121ce801af82489b44a71839473c1ddb845dbef4aa5efda200c4fe2d3"
+      }
+    },
+    "L8": {
+      "layer": 8,
+      "source_index": 17,
+      "source_name": "L8.attn",
+      "neutral_mean_l2_norm": 0.228001,
+      "directions": {
+        "expressive.61b_acting": {
+          "n_speakers": 263,
+          "l2_norm": 0.015214,
+          "relative_shift_pct": 6.673,
+          "split_half_speaker_cos": 0.98457,
+          "l2_norm_orth": 0.007899
+        },
+        "delivery.whisper": {
+          "n_speakers": 236,
+          "l2_norm": 0.036894,
+          "relative_shift_pct": 16.181,
+          "split_half_speaker_cos": 0.99095
+        },
+        "delivery.urgent_shout": {
+          "n_speakers": 149,
+          "l2_norm": 0.011405,
+          "relative_shift_pct": 5.002,
+          "split_half_speaker_cos": 0.89876
+        },
+        "delivery.irony_warm": {
+          "n_speakers": 190,
+          "l2_norm": 0.009869,
+          "relative_shift_pct": 4.329,
+          "split_half_speaker_cos": 0.9319
+        },
+        "delivery.paralinguistic": {
+          "n_speakers": 257,
+          "l2_norm": 0.017442,
+          "relative_shift_pct": 7.65,
+          "split_half_speaker_cos": 0.98189
+        }
+      },
+      "gguf": {
+        "volume_path": "/vol/checkpoints/v15/multilayer/steer_v15_L8.gguf",
+        "bytes": 23456,
+        "sha256": "8b6cff49c9a08693c24bb66389eafe09bee97303673eaeeebc884b8effecd243"
+      }
+    },
+    "L9": {
+      "layer": 9,
+      "source_index": 19,
+      "source_name": "L9.attn",
+      "neutral_mean_l2_norm": 0.231655,
+      "directions": {
+        "expressive.61b_acting": {
+          "n_speakers": 263,
+          "l2_norm": 0.017939,
+          "relative_shift_pct": 7.744,
+          "split_half_speaker_cos": 0.99092,
+          "l2_norm_orth": 0.007248
+        },
+        "delivery.whisper": {
+          "n_speakers": 236,
+          "l2_norm": 0.058564,
+          "relative_shift_pct": 25.281,
+          "split_half_speaker_cos": 0.99662
+        },
+        "delivery.urgent_shout": {
+          "n_speakers": 149,
+          "l2_norm": 0.008514,
+          "relative_shift_pct": 3.675,
+          "split_half_speaker_cos": 0.88059
+        },
+        "delivery.irony_warm": {
+          "n_speakers": 190,
+          "l2_norm": 0.006802,
+          "relative_shift_pct": 2.936,
+          "split_half_speaker_cos": 0.8677
+        },
+        "delivery.paralinguistic": {
+          "n_speakers": 257,
+          "l2_norm": 0.016523,
+          "relative_shift_pct": 7.133,
+          "split_half_speaker_cos": 0.98351
+        }
+      },
+      "ref_l9_crosscheck": {
+        "cosine": 1.0,
+        "norm_ratio": 1.0
+      }
+    },
+    "L10": {
+      "layer": 10,
+      "source_index": 21,
+      "source_name": "L10.attn",
+      "neutral_mean_l2_norm": 0.255149,
+      "directions": {
+        "expressive.61b_acting": {
+          "n_speakers": 263,
+          "l2_norm": 0.015144,
+          "relative_shift_pct": 5.935,
+          "split_half_speaker_cos": 0.979,
+          "l2_norm_orth": 0.004257
+        },
+        "delivery.whisper": {
+          "n_speakers": 236,
+          "l2_norm": 0.043598,
+          "relative_shift_pct": 17.087,
+          "split_half_speaker_cos": 0.98621
+        },
+        "delivery.urgent_shout": {
+          "n_speakers": 149,
+          "l2_norm": 0.006311,
+          "relative_shift_pct": 2.473,
+          "split_half_speaker_cos": 0.64738
+        },
+        "delivery.irony_warm": {
+          "n_speakers": 190,
+          "l2_norm": 0.005096,
+          "relative_shift_pct": 1.997,
+          "split_half_speaker_cos": 0.66673
+        },
+        "delivery.paralinguistic": {
+          "n_speakers": 257,
+          "l2_norm": 0.012116,
+          "relative_shift_pct": 4.749,
+          "split_half_speaker_cos": 0.95965
+        }
+      },
+      "gguf": {
+        "volume_path": "/vol/checkpoints/v15/multilayer/steer_v15_L10.gguf",
+        "bytes": 23456,
+        "sha256": "71a4d87ba53cc0d3306c38c1c89ebe22014707f8507e41b85a974f3bc536459d"
+      }
+    }
+  },
+  "whisper_cross_layer_cosine": {
+    "L7": {
+      "L7": 1.0,
+      "L8": 0.12332,
+      "L9": 0.41513,
+      "L10": 0.03271
+    },
+    "L8": {
+      "L7": 0.12332,
+      "L8": 1.0,
+      "L9": 0.14219,
+      "L10": 0.06937
+    },
+    "L9": {
+      "L7": 0.41513,
+      "L8": 0.14219,
+      "L9": 1.0,
+      "L10": 0.01542
+    },
+    "L10": {
+      "L7": 0.03271,
+      "L8": 0.06937,
+      "L9": 0.01542,
+      "L10": 1.0
+    }
+  },
+  "timing_s": {
+    "extraction_s": 84.92,
+    "total_s": 154.59
+  },
+  "est_modal_l4_usd": 0.0344
+}

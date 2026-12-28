@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blinded Whisper Delivery Listening Study</title>
+<style>
+  :root {
+    --bg: #0f1419; --card: #182028; --border: #2c3846; --text: #e6edf3;
+    --muted: #8b9bb0; --accent: #f08a5d; --ok: #3fb984; --btn: #253242;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; }
+  .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  input[type="text"], textarea { background: #0d1217; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.95rem; }
+  button { background: var(--btn); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 9px 14px; font-size: 0.92rem; cursor: pointer; }
+  button.primary { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .progress-bar { height: 6px; background: #222d3a; border-radius: 99px; overflow: hidden; margin: 8px 0 16px; }
+  .progress-fill { height: 100%; background: var(--ok); width: 0%; transition: width .2s; }
+  .prompt { font-size: 1.1rem; font-weight: 500; margin: 6px 0 12px; padding: 10px 12px; background: #10171f; border-left: 3px solid var(--accent); border-radius: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+  .clip { background: #111821; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+  .clip h3 { margin: 0 0 8px; font-size: 0.98rem; display: flex; justify-content: space-between; align-items: center; }
+  audio { width: 100%; height: 34px; margin-bottom: 8px; }
+  .axis { margin: 8px 0; }
+  .axis label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 3px; }
+  .scale { display: flex; gap: 4px; }
+  .scale button { flex: 1; padding: 5px 0; font-size: 0.82rem; border-radius: 5px; }
+  .scale button.sel { background: var(--ok); color: #09130f; border-color: var(--ok); font-weight: 700; }
+  .best-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .best-row button.sel { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
+  .err { color: #ff7b72; font-size: 0.88rem; margin-top: 8px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Blinded Whisper Delivery Listening Study</h1>
+  <div class="sub">All clips are loudness-matched to -23 LUFS. Ratings are collected anonymously with no condition reveal.</div>
+
+  <div id="screen-intro" class="panel">
+    <h2 style="margin-top:0;font-size:1.1rem;">Instructions &amp; Consent</h2>
+    <p style="font-size:0.92rem;color:#c9d4e0;">
+      You will hear <strong>24 short trials</strong>. Each trial shows a neutral sentence, a <strong>Speaker Reference</strong> clip, and four blinded versions (<strong>A–D</strong>).
+      Use <strong>headphones</strong> in a quiet setting. For each clip, rate three separate axes from <strong>1 to 5</strong>:
+    </p>
+    <ul style="font-size:0.9rem;color:#c9d4e0;margin:6px 0 14px;">
+      <li><strong>Whisper Adherence:</strong> 1 = normal voiced speech · 3 = breathy/partial whisper · 5 = convincing natural whisper</li>
+      <li><strong>Speaker Identity vs. Reference:</strong> 1 = clearly different speaker · 5 = clearly the same speaker</li>
+      <li><strong>Naturalness / Cleanliness:</strong> 1 = garbled/robotic/broken · 5 = clean, intelligible, natural delivery</li>
+    </ul>
+    <div class="row" style="margin-bottom:10px;">
+      <label for="listener-id">Participant ID / pseudonym:</label>
+      <input id="listener-id" type="text" placeholder="e.g. L04" maxlength="80">
+    </div>
+    <div style="margin-bottom:8px;"><label><input id="chk-hp" type="checkbox"> I am wearing headphones in a quiet room.</label></div>
+    <div style="margin-bottom:14px;"><label><input id="chk-consent" type="checkbox"> I consent to my anonymous ratings being used for speech synthesis research.</label></div>
+    <button id="btn-start" class="primary">Start Study</button>
+    <div id="intro-err" class="err"></div>
+  </div>
+
+  <div id="screen-trial" class="hidden">
+    <div class="row" style="justify-content:space-between;">
+      <strong id="trial-counter">Trial 1 / 24</strong>
+      <span id="rated-count" style="color:var(--muted);font-size:0.88rem;">0 / 24 complete</span>
+    </div>
+    <div class="progress-bar"><div id="prog-fill" class="progress-fill"></div></div>
+    <div class="panel">
+      <div class="sub" style="margin:0;">Target neutral sentence:</div>
+      <div id="trial-text" class="prompt"></div>
+      <div style="margin-bottom:10px;">
+        <span style="font-size:0.84rem;color:var(--muted);display:block;margin-bottom:4px;">Speaker Reference (normal speech):</span>
+        <audio id="ref-audio" controls preload="auto"></audio>
+      </div>
+      <div id="clips-grid" class="grid"></div>
+      <div class="best-row">
+        <span style="font-size:0.9rem;color:var(--muted);">Best overall whisper (optional):</span>
+        <div id="best-btns" class="row" style="gap:6px;"></div>
+      </div>
+    </div>
+    <div class="row" style="justify-content:space-between;">
+      <button id="btn-prev">&larr; Previous</button>
+      <button id="btn-next" class="primary">Next &rarr;</button>
+      <button id="btn-submit" class="primary hidden">Submit All Ratings</button>
+    </div>
+    <div id="trial-err" class="err"></div>
+  </div>
+
+  <div id="screen-done" class="panel hidden">
+    <h2 style="margin-top:0;color:var(--ok);">Ratings Recorded</h2>
+    <p id="done-msg">Thank you for completing the study.</p>
+    <p style="font-size:0.88rem;color:var(--muted);">Receipt ID: <code id="receipt-id">-</code></p>
+    <button id="btn-backup">Download Backup JSON</button>
+  </div>
+</div>
+
+<script>
+const AXES = [
+  { key: "whisper_adherence", label: "Whisper Adherence (1–5)" },
+  { key: "speaker_identity", label: "Speaker Identity (1–5)" },
+  { key: "naturalness", label: "Naturalness / Clean (1–5)" },
+];
+let session = null;
+let curIdx = 0;
+let answers = {}; // trial_id -> { best: 'A'|...|'Tie'|null, ratings: { clip_id: { axis: 1..5 } } }
+let lastPayload = null;
+
+function isTrialComplete(t) {
+  const a = answers[t.trial_id];
+  if (!a) return false;
+  return t.clips.every(c => {
+    const r = a.ratings[c.clip_id] || {};
+    return AXES.every(ax => r[ax.key] >= 1 && r[ax.key] <= 5);
+  });
+}
+
+function updateProgress() {
+  const done = session.trials.filter(isTrialComplete).length;
+  document.getElementById("rated-count").textContent = `${done} / ${session.trials.length} complete`;
+  document.getElementById("prog-fill").style.width = `${(100 * done / session.trials.length).toFixed(1)}%`;
+}
+
+function renderTrial(idx) {
+  curIdx = idx;
+  const t = session.trials[idx];
+  document.getElementById("trial-counter").textContent = `Trial ${idx + 1} / ${session.trials.length}`;
+  document.getElementById("trial-text").textContent = t.text;
+  document.getElementById("ref-audio").src = t.ref_url;
+  document.getElementById("trial-err").textContent = "";
+
+  if (!answers[t.trial_id]) answers[t.trial_id] = { best: null, ratings: {} };
+  const a = answers[t.trial_id];
+  const grid = document.getElementById("clips-grid");
+  grid.innerHTML = "";
+  t.clips.forEach(c => {
+    if (!a.ratings[c.clip_id]) a.ratings[c.clip_id] = {};
+    const div = document.createElement("div");
+    div.className = "clip";
+    div.innerHTML = `<h3><span>Clip ${c.slot}</span></h3><audio controls preload="metadata" src="${c.url}"></audio>`;
+    AXES.forEach(ax => {
+      const wrap = document.createElement("div");
+      wrap.className = "axis";
+      const lbl = document.createElement("label");
+      lbl.textContent = ax.label;
+      const sc = document.createElement("div");
+      sc.className = "scale";
+      for (let v = 1; v <= 5; v++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = String(v);
+        if (a.ratings[c.clip_id][ax.key] === v) b.classList.add("sel");
+        b.onclick = () => {
+          a.ratings[c.clip_id][ax.key] = v;
+          Array.from(sc.children).forEach(x => x.classList.remove("sel"));
+          b.classList.add("sel");
+          updateProgress();
+        };
+        sc.appendChild(b);
+      }
+      wrap.appendChild(lbl);
+      wrap.appendChild(sc);
+      div.appendChild(wrap);
+    });
+    grid.appendChild(div);
+  });
+
+  const bestWrap = document.getElementById("best-btns");
+  bestWrap.innerHTML = "";
+  [...t.clips.map(c => c.slot), "Tie"].forEach(opt => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = opt;
+    if (a.best === opt) b.classList.add("sel");
+    b.onclick = () => {
+      a.best = (a.best === opt ? null : opt);
+      Array.from(bestWrap.children).forEach(x => x.classList.remove("sel"));
+      if (a.best) b.classList.add("sel");
+    };
+    bestWrap.appendChild(b);
+  });
+
+  document.getElementById("btn-prev").disabled = (idx === 0);
+  const isLast = (idx === session.trials.length - 1);
+  document.getElementById("btn-next").classList.toggle("hidden", isLast);
+  document.getElementById("btn-submit").classList.toggle("hidden", !isLast);
+  updateProgress();
+}
+
+document.getElementById("btn-start").onclick = async () => {
+  const errEl = document.getElementById("intro-err");
+  const lid = document.getElementById("listener-id").value.trim();
+  if (!lid) { errEl.textContent = "Please enter a Participant ID."; return; }
+  if (!document.getElementById("chk-hp").checked || !document.getElementById("chk-consent").checked) {
+    errEl.textContent = "Please confirm headphones and consent to begin."; return;
+  }
+  const resp = await fetch(`/api/session?listener_id=${encodeURIComponent(lid)}`);
+  const data = await resp.json();
+  if (!resp.ok) { errEl.textContent = data.error || "Failed to load session."; return; }
+  session = data;
+  document.getElementById("screen-intro").classList.add("hidden");
+  document.getElementById("screen-trial").classList.remove("hidden");
+  renderTrial(0);
+};
+
+document.getElementById("btn-prev").onclick = () => { if (curIdx > 0) renderTrial(curIdx - 1); };
+document.getElementById("btn-next").onclick = () => {
+  if (!isTrialComplete(session.trials[curIdx])) {
+    document.getElementById("trial-err").textContent = "Please rate all 3 axes (1–5) for every clip before continuing.";
+    return;
+  }
+  renderTrial(curIdx + 1);
+};
+
+document.getElementById("btn-submit").onclick = async () => {
+  const incomplete = session.trials.filter(t => !isTrialComplete(t)).length;
+  if (incomplete > 0) {
+    document.getElementById("trial-err").textContent = `${incomplete} trial(s) still have missing ratings.`;
+    return;
+  }
+  lastPayload = {
+    listener_id: session.listener_id,
+    headphones_confirmed: true,
+    consent_confirmed: true,
+    responses: session.trials.map(t => ({
+      trial_id: t.trial_id,
+      best_slot: answers[t.trial_id].best,
+      clips: t.clips.map(c => ({
+        clip_id: c.clip_id,
+        slot: c.slot,
+        ...answers[t.trial_id].ratings[c.clip_id],
+      })),
+    })),
+  };
+  const resp = await fetch("/api/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(lastPayload),
+  });
+  const data = await resp.json();
+  if (!resp.ok) {
+    document.getElementById("trial-err").textContent = data.error || "Submission failed. Save backup below.";
+    return;
+  }
+  document.getElementById("screen-trial").classList.add("hidden");
+  document.getElementById("screen-done").classList.remove("hidden");
+  document.getElementById("done-msg").textContent = data.message;
+  document.getElementById("receipt-id").textContent = data.receipt_id;
+};
+
+document.getElementById("btn-backup").onclick = () => {
+  if (!lastPayload) return;
+  const blob = new Blob([JSON.stringify(lastPayload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `whisper_study_${lastPayload.listener_id}.json`;
+  a.click();
+};
+</script>
+</body>
+</html>

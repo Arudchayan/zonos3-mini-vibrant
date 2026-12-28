@@ -1,4 +1,4 @@
-# ZONOS3-Mini-Vibrant (`v1.5.1`)
+# ZONOS3-Mini-Vibrant (`v1.5.2`)
 
 **ZONOS3-Mini-Vibrant** is an Apache-2.0 English text-to-speech fine-tune of [`Zyphra/ZONOS3-Mini`](https://huggingface.co/Zyphra/ZONOS3-Mini) (886M total / ~100M active) trained on raw ZAC-1 tokens from [`Zyphra/ZONOS3-Small`](https://huggingface.co/Zyphra/ZONOS3-Small) (61B / 3.9B active teacher) plus `12.0%` CC-BY-4.0 real human speech, with optional Layer-9 steering controls for whispers, sighs, and other delivery cues.
 
@@ -18,6 +18,7 @@ The mixed backbone is **`632.71 MiB`**, and the full required edge file payload 
 |---|---|---|
 | **Listen** | [Audio Showcase Space](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium) | No setup; 24 prerecorded side-by-side clips |
 | **Run locally** | [`v15-q4_0-exp-q8_0-mix.gguf`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/v15-q4_0-exp-q8_0-mix.gguf) + [`steer_v15.gguf`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/steering/steer_v15.gguf) + [`steer_v15_wave3_cal.json`](steer_v15_wave3_cal.json) + [`tag_steer_adapter.py`](tag_steer_adapter.py) | `632.74 MiB` + `474.65 MiB` upstream companions from [`Zyphra/ZONOS3-Mini`](https://huggingface.co/Zyphra/ZONOS3-Mini) |
+| **Experimental L7 whisper** | [`steer_v15_L7.gguf`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/steering/steer_v15_L7.gguf) *(in place of `steer_v15.gguf`)* | `23,456 B`; `L7.attn` (`src=15`, dose `0.75`) wins whisper Pareto (`WER 4.16%` vs `6.25%` L9) |
 | **Compare precision** | [`v15-q8_0.gguf`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/v15-q8_0.gguf) *(in place of mixed)* | `999.34 MiB`; larger file, little evidence of general quality gain |
 | **Continue training** | [`model.safetensors`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/model.safetensors) + [`params.json`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/params.json) | `1,690.26 MiB` BF16 checkpoint; scrubbed dataset at [`zonos3-vibrant-zac1`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1) |
 
@@ -119,7 +120,9 @@ assert cal_payload["controls"] == {"delivery.whisper": 1.25}
 - **`0/3` combined reliability gate passes (`eval-v1`: 120 prompts total across 6 voices per seed):** Every seed failed the locked ITU-R BS.1770-4 K-weighted LUFS whisper check (`2/5`, `2/5`, `3/5`); `s1` missed `short_ack` WeSpeaker (`0.5431` vs `0.55`); `s3` missed `short_ack` EOS duration (`3/18` vs `≤2/18`) and dedicated VRAM (`582.1 MiB` vs `<500 MiB`, no spill).
 - **Whisper reduces speaker similarity:** On `real_human_20` (1 tagged sentence ×20 unseen speakers), `V1.5+steer` vs unsteered `V1.5-mix` drops the `<1 / 1–4 kHz` band ratio by `−8.74 dB` (`16/20`), **WeSpeaker by `−0.225` (`19/20`)**, and **UTMOS22 by `−1.259` (`17/20`)**. Whether listeners prefer that tradeoff requires perceptual validation.
 - **Single-rater pilot (`n=1`, `cue_hit=0/10` unrated):** Beats Stock `13–2` (`p=0.0074`), inconclusive vs 61B Teacher (`6–7`, `11` ties, `p=1.00`, CI `[0.19, 0.75]`).
-- **Teacher CFG confound:** `Zyphra/ZONOS3-Small` ran at uniform `reference_cfg=1.35` across all 380 public-subset prompts; Seed-TTS WER was higher (worse) for the teacher (`0.0192` vs `0.0178` Stock / `0.0164` V1.5-mix). Whether noise transfer explains this awaits a `reference_cfg=1.0` ablation.
+- **61B Teacher `reference_cfg=1.0` ablation (`v1.5.2`, resolved):** Lowering the 61B teacher from `reference_cfg=1.35` to `1.0` on all 200 Seed-TTS-eval EN prompts closed its entire WER gap (`0.0192 → 0.0164`, tying `V1.5-mix`), raised `UTMOSv2` (`+0.0711`), `UTMOS22` (`+0.1436`), `CE` (`+0.1096`), and `PQ` (`+0.1810`), and lowered WeSpeaker (`0.7395 → 0.7062`, `−0.0332`), confirming noise transfer from Common Voice refs. Even at `cfg=1.0`, `V1.5-mix` still leads on `UTMOSv2/UTMOS22/CE/PQ` (`+0.126` to `+0.285`).
+- **Controlled 816-clip whisper study (`v1.5.2`):** Across 8 unseen LibriSpeech voices × 6 neutral sentences, `[whisper]` + steering combine super-additively (`−0.525` YIN voicing drop vs `−0.184` tag-only and `−0.068` steer-only; `0` read-alouds). At L2-norm-matched `‖α·v‖ ≈ 0.059`, upstream `L9` beats student `L9` (`WER 4.60%` vs `6.25%`), whereas experimental student global-attention **`L7`** (`steer_v15_L7.gguf`, `src=15`, dose `0.75`) wins the Pareto frontier (`voiced=0.108`, `WeSpk=0.3458`, `WER=4.16%`). Non-whisper directions remain untested at `L7`, and a 56-trial `-23 LUFS` blind study kit is packaged under `benchmarks/blind_whisper_study/`.
+- **Vulkan WDDM VRAM root cause (`v1.5.2`):** `GGML_VK_MEMORY_LOGGER=1` proved `ggml-vulkan` holds a flat `188.34 MiB` across all 36 `sweep36` clips; the `582–673 MiB` WDDM plateau is NVIDIA driver slab retention. `GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM=1` lowered `sweep36` `ttfa_p50` `110.57 → 104.64 ms` and `rtf_p50` `0.2264 → 0.2059`.
 - **Standalone vs. production adapter:** `tag_steer_adapter.py` masks URLs (`0/180` triggers on EmergentTTS) but falls back to `expressive.61b_acting` on unknown alphabetic brackets (e.g. `[Note]`).
 
 ---
@@ -146,8 +149,8 @@ Full tables, CIs, Bonferroni flags, and 6 figures live in **[`PAPER.md`](PAPER.m
 | EmergentTTS (`180`, 4 studio voices) | WeSpeaker ↑ | `0.7883` | `0.8406` | `0.9216` |
 | EmergentTTS (`180`, 4 studio voices) | Audiobox CE ↑ | `6.1981` | `6.2849` | `6.2872` |
 | EmergentTTS (`180`, 4 studio voices) | WER ↓ | `0.1196` | `0.1161` | `0.0879` |
-| Seed-TTS EN (`200`) | WER ↓ | `0.0178` | `0.0164` | `0.0192` |
-| Seed-TTS EN (`200`) | Audiobox CE / PQ ↑ | `5.56 / 6.67` | `5.75 / 6.92` | `5.46 / 6.45` |
+| Seed-TTS EN (`200`) | WER ↓ | `0.0178` | `0.0164` | `0.0192` (`cfg=1.35`) / `0.0164` (`cfg=1.0`) |
+| Seed-TTS EN (`200`) | Audiobox CE / PQ ↑ | `5.56 / 6.67` | `5.75 / 6.92` | `5.46 / 6.45` (`1.35`) / `5.57 / 6.63` (`1.0`) |
 
 *Notes: On EmergentTTS, model-predicted Audiobox CE improves by `+0.0868` (`p=1.09e-07`; `97.4%` gap recovery, bootstrap 95% CI `[77.6%, 119.0%]`, dropping to `55.8%` omitting `Cillian` — do not equate with human acting quality). WeSpeaker improves by `+0.0522` (`p=1.87e-29`; `39.2%`, CI `[35.4%, 42.9%]`). Neither student-vs-stock UTMOSv2 gain (`p=0.0081`, `0.0027`) survives Bonferroni correction. The `n=177` sensitivity check (`≤ 0.0022`) covers the 5 non-WER metrics only.*
 
@@ -172,7 +175,7 @@ Full tables, CIs, Bonferroni flags, and 6 figures live in **[`PAPER.md`](PAPER.m
   title        = {Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini on a 4 GB Laptop GPU},
   author       = {Pirabaharan, Arudchayan},
   year         = {2026},
-  howpublished = {Systems Technical Report, Preprint v1.5.1},
+  howpublished = {Systems Technical Report, Preprint v1.5.2},
   url          = {https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant},
   note         = {Built on Zyphra/ZONOS3-Mini. Code: https://github.com/Arudchayan/zonos3-mini-vibrant}
 }
