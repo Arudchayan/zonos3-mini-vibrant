@@ -227,7 +227,7 @@ def build_fig1() -> str:
         "Monotonic validation loss drop for V1.5-mix over 2400 steps on A100-80GB alongside 500-step causal control comparing raw direct ZAC-1 codes vs FLAC-to-ZAC-1 re-encoded codes.",
     )
     svg.header_footer(
-        "Figure 1 · Full-Muon Distillation Curves & Causal Target-Space Control",
+        "Figure 1 · Full-Muon Distillation Curves & Matched Target-Space Control",
         "Raw direct ZAC-1 codes converge to 4.1066 val loss; 500-step gap is +0.360 (+0.087 at step 0).",
         (
             f"Sources: v15_train_summary.json (A100-80GB, {v15['steps']} steps, ${v15['est_a100_usd']:.2f}, "
@@ -290,7 +290,7 @@ def build_fig1() -> str:
 
     # Panel B: 500-step causal control (x: 654..948, y: 108..402)
     bx0, bx1, by0, by1 = 654.0, 948.0, 108.0, 402.0
-    svg.text(bx0, 88, "B. Causal Control: 500-Step Loss Floor", size=12.5, weight="600", fill=C["ink"])
+    svg.text(bx0, 88, "B. Matched Control: 500-Step Loss Floor", size=12.5, weight="600", fill=C["ink"])
     svg.rect(bx0, by0, bx1 - bx0, by1 - by0, fill=C["panel"], stroke=C["grid"])
 
     for yv in (3.5, 3.8, 4.1, 4.4, 4.7, 5.0, 5.3):
@@ -354,7 +354,7 @@ def build_fig2() -> str:
         "EmergentTTS-Eval (n=180/engine) and Seed-TTS-eval EN (n=200/engine) scored in a single Modal L4 batch across Stock Mini, V1.5-mix, and 61B Teacher.",
     )
     svg.header_footer(
-        "Figure 2 · Single-Batch Head-to-Head vs ZONOS3 61B Teacher on Public Benchmarks",
+        "Figure 2 · Single-Batch Head-to-Head vs ZONOS3 61B Teacher on Public Prompt Subsets",
         "1,140 clips scored together on Modal L4 (0 nulls). Zoomed dot tracks (scale shown per panel; not zero-based).",
         (
             f"Source: v15_wave35_sota_61b_eval.json (Modal L4, {data['elapsed_s']:.1f} s, ${data['est_l4_usd']:.4f}). "
@@ -372,9 +372,9 @@ def build_fig2() -> str:
         ("audiobox_pq", "Audiobox PQ ↑", ".4f", False),
     ]
     engines = [
-        ("stock", "Stock Mini (~800M+)", C["slate"]),
+        ("stock", "Stock Mini (886M/100M)", C["slate"]),
         ("v15_mix", "V1.5-mix (633 MiB)", C["blue"]),
-        ("teacher_61b", "61B Teacher (q8)†", C["vermilion"]),
+        ("teacher_61b", "61B/3.9B Teacher†", C["vermilion"]),
     ]
 
     # Top legend strip
@@ -391,8 +391,8 @@ def build_fig2() -> str:
     )
 
     suites = [
-        ("emergent_tts", "EmergentTTS-Eval (n=180 / engine, 6 ref voices)†", 108.0),
-        ("seed_tts_en", "Seed-TTS-eval EN (n=200 / engine, zero-shot Common Voice refs)†", 332.0),
+        ("emergent_tts", "EmergentTTS-Eval (n=180 / engine, 4 studio ref voices)†", 108.0),
+        ("seed_tts_en", "Seed-TTS-eval EN sample (n=200 / engine, Common Voice refs)†", 332.0),
     ]
 
     pw = 152.0
@@ -478,12 +478,12 @@ def build_fig3() -> str:
 
     svg = SVG(
         980, 520,
-        "Zero-Shot Whisper Steering & K-Weighted LUFS Diagnostic Paradox",
-        "Spectral tilt collapse on 20 unseen real human LibriSpeech speakers and per-voice 3-seed 120-prompt reliability whisper scatter showing why ΔLUFS under-counts true unvoiced whisper.",
+        "Zero-Shot Whisper Steering & K-Weighted LUFS Diagnostics",
+        "Band-ratio (<1 vs 1-4 kHz) shift on 20 unseen real human LibriSpeech speakers (1 tagged whisper sentence; Stock received plain text) and per-voice 3-seed whisper scatter.",
     )
     svg.header_footer(
-        "Figure 3 · steer_v15.gguf (L9.attn) Zero-Shot Whisper Collapse & Per-Voice Diagnostics",
-        "Steering shifts unseen LibriSpeech whisper tilt by −18.2 dB vs neutral; K-weighted ΔLUFS stays near 0 dB on Cillian/Wyatt despite strong tilt drop.",
+        "Figure 3 · steer_v15.gguf (L9.attn) Whisper Band-Ratio Shift & Per-Voice Diagnostics",
+        "Paired steered vs unsteered whisper band-ratio shift: −8.74 dB (WeSpk −0.225 in 19/20); Stock received plain text (1 sentence).",
         (
             f"Sources: v15_wave3_eval.json (real_human_20, n=20 unseen spk/slot), v15_wave3_gate.json (3 seeds × 5 voices), "
             f"steer_v15_report.json (whisper L2={steer['directions']['delivery.whisper']['l2_norm']:.4f}, "
@@ -502,12 +502,12 @@ def build_fig3() -> str:
         svg.line(ax0, py, ax1, py, stroke=C["axis"] if tv == 0 else C["grid"],
                  stroke_width=1.2 if tv == 0 else 1.0, dash="3,2" if tv == 0 else None)
         svg.text(ax0 - 8, py + 4, f"{tv:+d}", size=10.2, fill=C["muted"], anchor="end")
-    svg.text(22, (ay0 + ay1) / 2, "Spectral Tilt (dB, lower = breathier)", size=10.8, fill=C["ink2"], anchor="middle", rotate=-90)
+    svg.text(22, (ay0 + ay1) / 2, "Band ratio <1 / 1–4 kHz (dB, lower = brighter)", size=10.2, fill=C["ink2"], anchor="middle", rotate=-90)
 
     rh_engines = [
-        ("stock", "Stock Mini", C["slate"]),
-        ("v15_mix", "V1.5-mix", C["blue"]),
-        ("v15_steer", "V1.5 + steer", C["teal"]),
+        ("stock", "Stock (plain text)", C["slate"]),
+        ("v15_mix", "V1.5-mix [tag]", C["blue"]),
+        ("v15_steer", "V1.5 + steer [tag]", C["teal"]),
     ]
     grp_w = (ax1 - ax0) / 3.0
     for i, (ek, elabel, ecol) in enumerate(rh_engines):
@@ -608,8 +608,8 @@ def build_fig3() -> str:
     svg.rect(68, 444, 878, 34, fill=C["amber_bg"], stroke="#FDE68A", rx=4)
     svg.text(
         507, 465,
-        "Unvoiced whisper confound: drops real_human_20 whisper WeSpk (0.688→0.214), MOS & Audiobox; short_ack WeSpk 0.540→0.481 (4-slot non-wh.: 0.674→0.656; 3-slot: 0.719→0.715).",
-        size=9.2, fill="#78350F", anchor="middle", weight="500",
+        "Confound: Stock got plain text (no [whisper] tag); 1 sentence repeated ×20. Paired steered vs unsteered: band ratio −8.74 dB, WeSpk −0.225 (19/20), UTMOS22 −1.259, LUFS +0.20 dB.",
+        size=8.9, fill="#78350F", anchor="middle", weight="500",
     )
 
     return svg.render()
@@ -628,7 +628,7 @@ def build_fig4() -> str:
     )
     svg.header_footer(
         "Figure 4 · 24-Card Blind Listening Pilot (v15_steer_s1 vs Stock & 61B Teacher)",
-        "V1.5+steer beats Stock 13–2 (p=0.0074); statistically indistinguishable from 61B Teacher (6–7, 11 ties, p=1.00; n=1, CI [0.19, 0.75]).",
+        "V1.5+steer beats Stock 13–2 (p=0.0074); vs 61B Teacher inconclusive (6–7, 11 ties, p=1.00; n=1, CI [0.19, 0.75]).",
         (
             f"Source: v15_wave3_podium_unblind.json (seed={p['seed']}, n={p['n_answered']}/{p['n_groups']} answered, "
             "single author-rater, exact two-sided Clopper-Pearson 95% CIs on decisive pairs)."
@@ -650,12 +650,30 @@ def build_fig4() -> str:
         ("v15_steer_s1", "V1.5 + steer (s1)", C["teal"]),
         ("v1_base_stock_p3", "Stock Mini", C["slate"]),
     ]
+    # Compute conventional midranks (ties split average positions in 1..3) directly from by_prompt_id
+    mid_by_engine: dict[str, list[float]] = {ek: [] for ek, _, _ in order}
+    mid_by_bucket: dict[str, dict[str, list[float]]] = {}
+    for _pid, _row in p["by_prompt_id"].items():
+        _rks = _row["ranks_by_engine"]
+        _bkt = _row["bucket"]
+        mid_by_bucket.setdefault(_bkt, {ek: [] for ek, _, _ in order})
+        _vals = sorted(_rks[ek] for ek, _, _ in order)
+        _pmap = {
+            v: sum(pos + 1 for pos, x in enumerate(_vals) if x == v) / sum(1 for x in _vals if x == v)
+            for v in set(_vals)
+        }
+        for ek, _, _ in order:
+            _mr = _pmap[_rks[ek]]
+            mid_by_engine[ek].append(_mr)
+            mid_by_bucket[_bkt][ek].append(_mr)
+
     rank_cols = {"1": "#009E73", "2": "#E69F00", "3": "#94A3B8"}
     bx0, bw = 152.0, 224.0
     for i, (ek, elabel, ecol) in enumerate(order):
         y = 142.0 + i * 44.0
         ed = p["engines"][ek]
         rc = ed["rank_counts"]
+        mid_mean = sum(mid_by_engine[ek]) / len(mid_by_engine[ek])
         svg.text(142, y + 19, elabel, size=10.8, weight="700", fill=ecol, anchor="end")
         cur = bx0
         for rk in ("1", "2", "3"):
@@ -667,7 +685,7 @@ def build_fig4() -> str:
             if seg_w >= 20:
                 svg.text(cur + seg_w / 2, y + 18, f"{cnt}", size=10.0, fill="#FFFFFF", weight="700", anchor="middle")
             cur += seg_w
-        svg.text(bx0 + bw + 8, y + 18, f"mean {ed['mean_rank']:.2f}", size=9.8, fill=C["ink2"], weight="600")
+        svg.text(bx0 + bw + 8, y + 18, f"midrank {mid_mean:.2f}", size=9.5, fill=C["ink2"], weight="600")
 
     # Legend for Panel A ranks
     lx = 152.0
@@ -712,8 +730,8 @@ def build_fig4() -> str:
         anc = "middle" if 0.25 < rate < 0.72 else ("end" if rate >= 0.72 else "start")
         svg.text(tx, yc - 10, ci_lbl, size=8.5, fill=col, weight="700", anchor=anc)
 
-    # Panel C: Per-bucket mean rank matrix strip (y: 318..466)
-    svg.text(32, 318, "C. Mean Rank by Prompt Bucket (1.0 = unanimous 1st, 3.0 = unanimous 3rd)", size=12.0, weight="600", fill=C["ink"])
+    # Panel C: Per-bucket mean midrank matrix strip (y: 318..466)
+    svg.text(32, 318, "C. Mean Midrank by Prompt Bucket (1.0 = unanimous 1st, 3.0 = unanimous 3rd; ties split)", size=12.0, weight="600", fill=C["ink"])
     buckets = ["expressive", "short_ack", "neutral", "literal_negative", "adversarial"]
     tx0, ty0 = 175.0, 336.0
     col_w = 152.0
@@ -725,7 +743,7 @@ def build_fig4() -> str:
         ry = ty0 + 22.0 + i * row_h
         svg.text(165, ry + 20, elabel, size=10.6, weight="700", fill=ecol, anchor="end")
         for j, b in enumerate(buckets):
-            mr = p["by_bucket"][b]["mean_rank"][ek]
+            mr = sum(mid_by_bucket[b][ek]) / len(mid_by_bucket[b][ek])
             # Heatmap tint: 1.0 green -> 3.0 muted slate
             t = max(0.0, min(1.0, (mr - 1.0) / 2.0))
             bg = "#D1FAE5" if t < 0.2 else ("#ECFDF5" if t < 0.4 else ("#FEF3C7" if t < 0.65 else "#E2E8F0"))

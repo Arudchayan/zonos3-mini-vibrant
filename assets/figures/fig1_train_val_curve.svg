@@ -4,7 +4,7 @@
   <desc id="desc">Monotonic validation loss drop for V1.5-mix over 2400 steps on A100-80GB alongside 500-step causal control comparing raw direct ZAC-1 codes vs FLAC-to-ZAC-1 re-encoded codes.</desc>
   <rect x="0.00" y="0.00" width="980.00" height="500.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.00"/>
   <rect x="0.00" y="0.00" width="980.00" height="4.00" fill="#0072B2"/>
-  <text x="32.00" y="34.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0F172A" text-anchor="start">Figure 1 · Full-Muon Distillation Curves &amp; Causal Target-Space Control</text>
+  <text x="32.00" y="34.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0F172A" text-anchor="start">Figure 1 · Full-Muon Distillation Curves &amp; Matched Target-Space Control</text>
   <text x="32.00" y="54.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start">Raw direct ZAC-1 codes converge to 4.1066 val loss; 500-step gap is +0.360 (+0.087 at step 0).</text>
   <line x1="32.00" y1="468.00" x2="948.00" y2="468.00" stroke="#E2E8F0" stroke-width="1.00"/>
   <text x="32.00" y="486.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#64748B" text-anchor="start">Sources: v15_train_summary.json (A100-80GB, 2400 steps, $2.45, 20,414 synth + 2,783 real), stage1_pilot_v1_train_pilot_full_muon_v1.json, stage1_reencoded_control.json.</text>
@@ -93,7 +93,7 @@
   <text x="295.00" y="152.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#334155" text-anchor="start">Validation (grouped, deduped)</text>
   <line x1="266.00" y1="165.00" x2="288.00" y2="165.00" stroke="#56B4E9" stroke-width="1.60" stroke-dasharray="3,2"/>
   <text x="295.00" y="169.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#334155" text-anchor="start">Mini-batch Train Loss</text>
-  <text x="654.00" y="88.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start">B. Causal Control: 500-Step Loss Floor</text>
+  <text x="654.00" y="88.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start">B. Matched Control: 500-Step Loss Floor</text>
   <rect x="654.00" y="108.00" width="294.00" height="294.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00"/>
   <line x1="654.00" y1="386.53" x2="948.00" y2="386.53" stroke="#E2E8F0" stroke-width="1.00"/>
   <text x="648.00" y="390.53" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#64748B" text-anchor="end">3.5</text>
