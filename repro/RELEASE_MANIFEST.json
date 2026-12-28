@@ -1,8 +1,8 @@
 {
   "schema": "voiceai.release_manifest/1",
-  "release": "ZONOS3-Mini-Vibrant (v1.5.2)",
-  "generated_utc": "2026-12-28T12:38:00Z",
-  "hf_model_revision": "5e143e40a710ff182c4cfbe5236694c3c73a0c17",
+  "release": "ZONOS3-Mini-Vibrant (v1.5.3)",
+  "generated_utc": "2026-12-28T12:58:00Z",
+  "hf_model_revision": "0045df767230223e5a536528344769b519c3c0d3",
   "base_model": "Zyphra/ZONOS3-Mini",
   "upstream_license": "Zyphra/ZONOS3-Mini & Zyphra/ZONOS3-Small weights: Apache-2.0; Zyphra/ZONOS3 runtime: MIT (Copyright (c) 2026 Zyphra, Inc.)",
   "release_bundle_license": "Apache-2.0",

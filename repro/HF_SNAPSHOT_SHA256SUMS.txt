@@ -1,5 +1,5 @@
-# ZONOS3-Mini-Vibrant (v1.5.2) — Hugging Face Snapshot SHA-256 Manifest
-# Revision: 5e143e40a710ff182c4cfbe5236694c3c73a0c17
+# ZONOS3-Mini-Vibrant (v1.5.3) — Hugging Face Snapshot SHA-256 Manifest
+# Revision: 0045df767230223e5a536528344769b519c3c0d3
 # Layout matches: https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant
 # Format: <sha256>  <relative-path-under-hf-snapshot>
 #

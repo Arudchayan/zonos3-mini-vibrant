@@ -1,6 +1,6 @@
 # Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini on a 4 GB Laptop GPU
 
-**ZONOS3-Mini-Vibrant — Systems Technical Report (Preprint `v1.5.2`)**  
+**ZONOS3-Mini-Vibrant — Systems Technical Report (Preprint `v1.5.3`)**  
 **Model:** [`ArudchayanMAN/ZONOS3-Mini-Vibrant`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant) · **GitHub:** [`arudchayan/zonos3-mini-vibrant`](https://github.com/arudchayan/zonos3-mini-vibrant) · **Space:** [`zonos3-vibrant-podium`](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium) · **Dataset:** [`zonos3-vibrant-zac1`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1)  
 **Date:** December 27, 2026  
 **License:** Apache-2.0 (this release; upstream `Zyphra/ZONOS3-Mini` weights are Apache-2.0 and `Zyphra/ZONOS3` inference runtime is MIT-licensed)  
@@ -190,13 +190,13 @@ Token churn is large and speaker similarity, tilt, and loss worsen, though 500-s
 
 - **61B Teacher `reference_cfg=1.0` Ablation (`seed_tts_teacher_cfg10_ablation.json`, `v1.5.2`):** Lowering `reference_cfg` from `1.35 → 1.0` on all 200 Seed-TTS-eval EN clips (Modal H100 `130.4 s`, `$0.143`; Modal L4 scoring `218.7 s`, `$0.049`) closed the teacher's entire WER gap (`0.0192 → 0.0164`, tying `v15_mix`), raised `UTMOSv2` (`+0.0711`, `p=0.0074`), `UTMOS22` (`+0.1436`, `p<1e-8`), `CE` (`+0.1096`), and `PQ` (`+0.1810`), and reduced WeSpeaker (`0.7395 → 0.7062`, `−0.0332`, `p<1e-8`). Against `cfg=1.0`, `v15_mix` still leads on `UTMOSv2` (`+0.1261`), `UTMOS22` (`+0.1791`), `CE` (`+0.1879`), and `PQ` (`+0.2845`) with tied WER (`0.0164`) and `−0.0160` WeSpeaker.
 
-### 4.3 Controlled Multi-Layer Whisper Steering Study (`816` Clips, `v1.5.2`)
+### 4.3 Controlled Multi-Layer Whisper Steering Study (`816` Clips, `v1.5.2`/`v1.5.3`)
 
 ![Figure 5: Controlled Whisper Steering Pareto and Dose-Response Curves](figures/fig6_whisper_pareto.png)
 
-Across 8 held-out LibriSpeech `test.clean` voices × 6 neutral sentences (`48` items, same `V1.5` checkpoint, matched seeds, `T=0.25`, `steer_hold=1.0`, `0` empties, `0` `"whisper"` read-alouds; `steer_v15_multilayer_report.json`, `whisper_steering_study_scores.json`):
+Across 8 held-out LibriSpeech `test.clean` voices × 6 neutral sentences (`48` items, same `V1.5` checkpoint, matched seeds, `T=0.25`, `steer_hold=1.0`, `0` empties, `0` `"whisper"` read-alouds; `steer_v15_multilayer_report.json`, `whisper_steering_study_scores.json`). YIN voiced fraction is an *acoustic estimate of periodicity* (not direct vocal-fold activity or perceived whisper quality). **WER is the mean of per-utterance WERs.**
 
-| Arm | `src` | Dose | `‖α·v‖` | Voiced ↓ | HNR ↓ | CPP ↓ | LUFS | WeSpk ↑ | WER% ↓ |
+| Arm | `src` | Dose | `‖α·v‖` | Voiced ↓ | HNR ↓ | CPP ↓ | LUFS | WeSpk ↑ | Mean Utt. WER% ↓ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `plain_neutral` | `—` | `0.00` | `0.000` | `0.656` | `+12.96` | `2.76` | `−29.8` | `0.6986` | `3.85` |
 | `plain + student_L9` (no tag) | `19` | `1.00` | `0.059` | `0.588` | `+11.56` | `2.04` | `−30.2` | `0.6775` | `4.01` |
@@ -205,11 +205,13 @@ Across 8 held-out LibriSpeech `test.clean` voices × 6 neutral sentences (`48` i
 | `upstream_L9` (`steer.gguf`) | `19` | `1.00` | `0.041` | `0.299` | `+3.87` | `1.38` | `−31.3` | `0.4391` | `5.93` |
 | `upstream_L9` (norm-matched) | `19` | `1.45` | `0.059` | `0.136` | `−0.11` | `1.28` | `−31.6` | `0.3290` | `4.60` |
 | `student_L9` (shipped L9) | `19` | `1.00` | `0.059` | `0.131` | `−0.13` | `1.25` | `−36.4` | `0.3200` | `6.25` |
-| **`student_L7` (global attn)** | **`15`** | **`0.75`** | **`0.082`** | **`0.108`** | `+0.59` | **`1.28`** | `−35.9` | **`0.3458`** | **`4.16`** |
+| `upstream_L9` (sim. voicing) | `19` | `1.80` | `0.073` | `0.107` | `−0.39` | `1.27` | `−30.0` | `0.2923` | `4.01` |
+| `student_L7` (global attn) | `15` | `0.75` | `0.082` | `0.108` | `+0.59` | `1.28` | `−35.9` | `0.3458` | `4.16` |
+| `student_L9` (highest dose) | `19` | `1.25` | `0.073` | `0.069` | `−0.78` | `1.23` | `−35.0` | `0.2727` | `7.02` |
 
-1. **Super-additive tag × steering synergy:** Steering alone drops voicing `−0.068`, tag alone drops `−0.184`, combined drops **`−0.525`** (`2.1×` additive).
-2. **Norm-matched L9 correction:** At matched `‖α·v‖ ≈ 0.059`, `upstream_L9_d145` outperforms `student_L9_d100` (`WER 4.60%` vs `6.25%`, `WeSpk 0.3290` vs `0.3200`, `UTMOSv2 2.28` vs `1.96`, `−31.6` vs `−36.4 LUFS`).
-3. **Global-attention `L7` winner:** `steering/steer_v15_L7.gguf` (`src=15`, `dose=0.75`) achieves the deepest voicing (`0.108`), highest deep-whisper WeSpeaker (`0.3458`), and lowest WER (`4.16%`, `+0.31%` vs `tag_only`). A 56-trial `-23 LUFS` server-keyed blind study kit (`benchmarks/blind_whisper_study/`) is packaged for 12–16 independent listeners.
+1. **Tag × steering interaction (primary finding):** `combined − tag_only − steer_only + plain` at student `L9` dose `1.00` yields **`−0.273`** YIN voiced fraction (95% CI `[−0.392, −0.136]`), **`−7.51 dB`** HNR (`[−10.94, −3.65]`, `n=47`), and **`−0.254`** WeSpeaker (`[−0.343, −0.155]`).
+2. **Norm-matched L9 comparison (`‖α·v‖ ≈ 0.059`):** `upstream_L9_d145 − student_L9_d100` gave **lower observed WER** by `−1.65 pp` (95% CI `[−4.83, +0.60]`) and WeSpeaker `+0.009` (`[−0.054, +0.063]`); both intervals include zero and do not establish superiority (`UTMOSv2 +0.313`, CI `[+0.118, +0.503]`; `LUFS +4.81 dB`, CI `[+1.52, +8.21]`).
+3. **Similar-observed-voicing comparison (`L7 0.75` vs `upstream L9 1.80`):** At similar voiced fractions (`0.1085` vs `0.1069`), `student_L7` at `0.75` had higher mean WeSpeaker similarity (`0.3458` vs `0.2923`, diff `+0.053`, CI `[−0.009, +0.127]`) and slightly higher mean utterance WER (`4.16%` vs `4.01%`, diff `+0.15 pp`, CI `[−0.34, +0.66]`). Both intervals include zero, and neither setting has the lowest voicing (`student_L9` `1.25`: `0.0689`) or lowest WER (`3.85–4.01%`). A balanced 12-listener (`20` main + `4` catch) `-23 LUFS` server-keyed blind study kit (`benchmarks/blind_whisper_study/`) compares `tag_only`, `upstream_L9_d180`, `student_L9_d100`, and `student_L7_d075`.
 
 ### 4.4 Vulkan WDDM VRAM Root Cause (`vram_plateau_diag.json`, `v1.5.2`)
 
@@ -306,7 +308,7 @@ This work builds directly on Zyphra's open-source **ZONOS3-Mini** and **ZONOS3-S
   title        = {Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini on a 4 GB Laptop GPU},
   author       = {Pirabaharan, Arudchayan},
   year         = {2026},
-  howpublished = {Systems Technical Report, Preprint v1.5.2},
+  howpublished = {Systems Technical Report, Preprint v1.5.3},
   url          = {https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant},
   note         = {Built on Zyphra/ZONOS3-Mini (arXiv:2611.16525). Code: https://github.com/arudchayan/zonos3-mini-vibrant}
 }

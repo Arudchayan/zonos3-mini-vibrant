@@ -127,8 +127,8 @@ def main() -> None:
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 
-    # Render clean 3-panel Pareto + Dose-Response figure
-    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.6), dpi=180)
+    # Render clean enlarged 3-panel Pareto + Dose-Response figure
+    fig, axes = plt.subplots(1, 3, figsize=(15.2, 5.4), dpi=220)
     styles = {
         "upstream_L9": ("#3b82f6", "o", "Upstream L9 (steer.gguf)"),
         "student_L9": ("#e05a2b", "s", "Student L9 (steer_v15.gguf)"),
@@ -136,7 +136,7 @@ def main() -> None:
         "student_L7": ("#8b5cf6", "D", "Student L7 (global attn)"),
     }
 
-    # Panel A: Pareto — Voiced Fraction (lower = more whispered) vs WeSpeaker Identity (higher = better)
+    # Panel A: Voiced Fraction (YIN periodicity estimate) vs WeSpeaker Identity
     ax = axes[0]
     for grp, (col, mk, lbl) in styles.items():
         pts = sorted(
@@ -147,10 +147,15 @@ def main() -> None:
             continue
         xs = [p["metrics"]["voiced_frac"] for p in pts]
         ys = [p["metrics"]["wespk_sim"] for p in pts]
-        ax.plot(xs, ys, color=col, marker=mk, linewidth=1.8, markersize=6.5, label=lbl)
+        ax.plot(xs, ys, color=col, marker=mk, linewidth=2.0, markersize=7.2, label=lbl)
         for p in pts:
+            dx, dy = (4, 5)
+            if grp == "upstream_L9" and abs(p["dose"] - 1.80) < 0.01:
+                dx, dy = (5, -10)
+            elif grp == "student_L7" and abs(p["dose"] - 0.75) < 0.01:
+                dx, dy = (-16, 7)
             ax.annotate(f"{p['dose']:.2f}", (p["metrics"]["voiced_frac"], p["metrics"]["wespk_sim"]),
-                        textcoords="offset points", xytext=(4, 4), fontsize=7, color=col)
+                        textcoords="offset points", xytext=(dx, dy), fontsize=8.0, color=col)
     for special, col, mk, lbl in (
         ("plain_neutral", "#6b7280", "X", "Plain neutral"),
         ("tag_only", "#111827", "*", "Tag only ([whisper])"),
@@ -158,12 +163,13 @@ def main() -> None:
     ):
         if special in arm_summaries:
             m = arm_summaries[special]["metrics"]
-            ax.scatter([m["voiced_frac"]], [m["wespk_sim"]], color=col, marker=mk, s=90, zorder=5, label=lbl)
-    ax.set_xlabel("Voiced Frame Fraction (YIN, lower = more unvoiced)")
-    ax.set_ylabel("WeSpeaker Cosine vs. Ref (higher = better identity)")
-    ax.set_title("A. Whisper vs. Identity Pareto")
+            ax.scatter([m["voiced_frac"]], [m["wespk_sim"]], color=col, marker=mk, s=110, zorder=5, label=lbl)
+    ax.set_xlabel("Voiced Frame Fraction (YIN periodicity est.)", fontsize=10.5)
+    ax.set_ylabel("WeSpeaker Cosine vs. Ref", fontsize=10.5)
+    ax.set_title("A. Voicing Est. vs. Speaker Similarity", fontsize=11.5, fontweight="bold")
+    ax.tick_params(labelsize=9.5)
     ax.grid(True, alpha=0.25)
-    ax.legend(fontsize=7, loc="best")
+    ax.legend(fontsize=8.2, loc="upper left")
 
     # Panel B: Perturbation L2 Norm vs Voiced Fraction
     ax = axes[1]
@@ -175,21 +181,22 @@ def main() -> None:
         if not pts:
             continue
         ax.plot([p["perturbation_l2_norm"] for p in pts], [p["metrics"]["voiced_frac"] for p in pts],
-                color=col, marker=mk, linewidth=1.8, markersize=6.5, label=lbl)
+                color=col, marker=mk, linewidth=2.0, markersize=7.2, label=lbl)
     if "tag_only" in arm_summaries:
-        ax.axhline(arm_summaries["tag_only"]["metrics"]["voiced_frac"], color="#111827", linestyle="--", linewidth=1.0, label="Tag only")
+        ax.axhline(arm_summaries["tag_only"]["metrics"]["voiced_frac"], color="#111827", linestyle="--", linewidth=1.2, label="Tag only")
     if "plain_neutral" in arm_summaries:
-        ax.axhline(arm_summaries["plain_neutral"]["metrics"]["voiced_frac"], color="#6b7280", linestyle=":", linewidth=1.0, label="Plain neutral")
+        ax.axhline(arm_summaries["plain_neutral"]["metrics"]["voiced_frac"], color="#6b7280", linestyle=":", linewidth=1.2, label="Plain neutral")
     if "plain_plus_student_L9_d100" in arm_summaries:
         pns = arm_summaries["plain_plus_student_L9_d100"]
-        ax.scatter([pns["perturbation_l2_norm"]], [pns["metrics"]["voiced_frac"]], color="#f59e0b", marker="P", s=95, zorder=5, label="No tag + Student L9 (1.0)")
-    ax.set_xlabel("Perturbation L2 Norm ||dose · v||")
-    ax.set_ylabel("Voiced Frame Fraction (YIN)")
-    ax.set_title("B. Voicing Drop vs. Perturbation Norm")
+        ax.scatter([pns["perturbation_l2_norm"]], [pns["metrics"]["voiced_frac"]], color="#f59e0b", marker="P", s=110, zorder=5, label="No tag + Student L9 (1.0)")
+    ax.set_xlabel("Perturbation L2 Norm ||dose · v||", fontsize=10.5)
+    ax.set_ylabel("Voiced Frame Fraction (YIN)", fontsize=10.5)
+    ax.set_title("B. Voicing Drop vs. Perturbation Norm", fontsize=11.5, fontweight="bold")
+    ax.tick_params(labelsize=9.5)
     ax.grid(True, alpha=0.25)
-    ax.legend(fontsize=6.5, loc="upper right")
+    ax.legend(fontsize=8.0, loc="upper right")
 
-    # Panel C: Perturbation L2 Norm vs Whisper WER
+    # Panel C: Perturbation L2 Norm vs Mean Utterance WER
     ax = axes[2]
     for grp, (col, mk, lbl) in styles.items():
         pts = sorted(
@@ -199,18 +206,19 @@ def main() -> None:
         if not pts:
             continue
         ax.plot([p["perturbation_l2_norm"] for p in pts], [100.0 * p["metrics"]["wer"] for p in pts],
-                color=col, marker=mk, linewidth=1.8, markersize=6.5, label=lbl)
+                color=col, marker=mk, linewidth=2.0, markersize=7.2, label=lbl)
     if "plain_plus_student_L9_d100" in arm_summaries:
         pns = arm_summaries["plain_plus_student_L9_d100"]
-        ax.scatter([pns["perturbation_l2_norm"]], [100.0 * pns["metrics"]["wer"]], color="#f59e0b", marker="P", s=95, zorder=5, label="No tag + Student L9 (1.0)")
+        ax.scatter([pns["perturbation_l2_norm"]], [100.0 * pns["metrics"]["wer"]], color="#f59e0b", marker="P", s=110, zorder=5, label="No tag + Student L9 (1.0)")
     if "tag_only" in arm_summaries:
-        ax.axhline(100.0 * arm_summaries["tag_only"]["metrics"]["wer"], color="#111827", linestyle="--", linewidth=1.0, label="Tag only")
-    ax.set_xlabel("Perturbation L2 Norm ||dose · v||")
-    ax.set_ylabel("Whisper large-v3-turbo WER (%)")
-    ax.set_title("C. Intelligibility Cost vs. Perturbation Norm")
+        ax.axhline(100.0 * arm_summaries["tag_only"]["metrics"]["wer"], color="#111827", linestyle="--", linewidth=1.2, label="Tag only")
+    ax.set_xlabel("Perturbation L2 Norm ||dose · v||", fontsize=10.5)
+    ax.set_ylabel("Mean Utterance WER (%)", fontsize=10.5)
+    ax.set_title("C. Mean Utt. WER vs. Perturbation Norm", fontsize=11.5, fontweight="bold")
+    ax.tick_params(labelsize=9.5)
     ax.grid(True, alpha=0.25)
 
-    fig.suptitle("Controlled Whisper Steering Study — 8 Held-Out LibriSpeech Voices × 6 Neutral Sentences (V1.5 Checkpoint)", fontsize=11, y=1.01)
+    fig.suptitle("Controlled Whisper Steering Study — 8 Held-Out LibriSpeech Voices × 6 Neutral Sentences (V1.5 Checkpoint)", fontsize=12.2, fontweight="bold", y=1.01)
     fig.tight_layout()
     fig.savefig(args.out_png, bbox_inches="tight")
     fig.savefig(args.out_pdf, bbox_inches="tight")

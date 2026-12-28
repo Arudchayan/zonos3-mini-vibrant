@@ -1,3 +1,21 @@
+# ZONOS3-Mini-Vibrant `v1.5.3` — Final PI Review Patch & Balanced Listening Study
+
+**Corrects the L7 whisper ranking wording, reports direct paired 8-speaker cluster-bootstrap CIs and the tag × steering interaction, tightens the Abstract, enlarges the 3-panel figure, fixes GitHub mobile table width, adds a standalone L7 invocation snippet, and upgrades the blind listening study server to a balanced 12-listener collision-free schedule with two-way bootstrap analysis.**
+
+*(Prior reviewed immutable release **`v1.5.2`** remains preserved at GitHub commit `b0d5d0bf5456e8312d6cd5762819f209651edb7f` / HF model revision `5e143e40a710ff182c4cfbe5236694c3c73a0c17`; `v1.5.1` and `v1.5.0` also unchanged.)*
+
+## Changes in `v1.5.3`
+- **Corrected L7 ranking & uncertainty (`main.tex`, `PAPER.md`, both READMEs, 15-page PDF):**
+  - Leads with the **tag × steering interaction** at student L9 dose `1.00`: `−0.273` YIN acoustic periodicity estimate (95% CI `[−0.392, −0.136]`), `−7.51 dB` HNR (`[−10.94, −3.65]`, `n=47`), `−0.254` WeSpeaker (`[−0.343, −0.155]`). Clarifies YIN does not measure vocal-fold activity or perceived whisper quality.
+  - Reports norm-matched `upstream_L9` (`1.45`) minus `student_L9` (`1.00`) as **lower observed mean utterance WER** (`−1.65 pp`, CI `[−4.83, +0.60]`, inconclusive).
+  - Adds `upstream_L9` (`1.80`) and `student_L9` (`1.25`) to Table 8; replaces "L7 wins" with the direct similar-voicing comparison (`student_L7` `0.75` vs `upstream_L9` `1.80`: voiced `0.1085` vs `0.1069`, WeSpeaker `+0.053`, CI `[−0.009, +0.127]`, mean utterance WER `+0.15 pp`, CI `[−0.34, +0.66]`).
+  - Shortened plain-text Abstract to **`1,551` chars** and enlarged the 3-panel Figure 5 (`fig6_whisper_pareto.png`).
+- **README usability:** Fixed narrow-screen table width in both READMEs and added a separate **Experimental L7 Quickstart** snippet (`steering/steer_v15_L7.gguf`, `src=15`, `dose=0.75`, without L9 calibration table).
+- **Blind listening study (`benchmarks/blind_whisper_study/`):** Replaced naive shuffle with an exact deterministic 12-listener quota scheduler (`20` main + `4` catch per listener, `48×5` main coverage, `8×6` catch coverage, `0` `(speaker, sentence)` collisions, verified via 12-listener dry-run) and upgraded `analyze_study.py` to a **two-way listener × speaker cluster bootstrap** with pseudonymized listener IDs and per-listener catch QC.
+- **No model weights, steering vectors, or raw audio scores changed.**
+
+---
+
 # ZONOS3-Mini-Vibrant `v1.5.2` — Controlled Whisper Steering Study, Teacher `cfg=1.0` Ablation & VRAM Root Cause
 
 **Adds three completed empirical follow-ups (`$0.376` Modal grant, `$0.00` HF coupon) plus the experimental `steer_v15_L7.gguf` global-attention whisper steering bundle and blinded listening study kit.** *(Prior immutable tags `v1.5.0` and `v1.5.1` are preserved unchanged.)*
