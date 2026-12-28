@@ -26,13 +26,18 @@
 \clubpenalty=10000
 \displaywidowpenalty=10000
 
-% --- Float Tuning (No rigid [H] voids) ---
+% --- Float Tuning (No rigid [H] voids; top-align float-only pages) ---
 \renewcommand{\topfraction}{0.90}
 \renewcommand{\bottomfraction}{0.82}
 \renewcommand{\textfraction}{0.10}
 \renewcommand{\floatpagefraction}{0.75}
 \setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
 \setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{10pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 
 % --- Color System (Unified with Okabe-Ito SVG Palette) ---
 \usepackage[table]{xcolor}
@@ -510,7 +515,7 @@ Figure~\ref{fig:pareto} situates V1.5+steer inside the interactive laptop Pareto
 \section{Conclusion}
 \label{sec:conclusion}
 
-We demonstrated that expressive, 61B-class acting and controllable unvoiced whispering can be distilled into a 632.71\,MiB mixed-quantized ZONOS3-Mini GGUF for consumer 4\,GB laptops by combining pre-vocoder raw ZAC-1 token supervision, ITN-aware QC and anchor-swapped packing, 12.0\% CC-BY-4.0 real-human mixing, and a 25\,KB student-native Layer-9 activation-steering pack requiring zero C++ changes. For \$2.45 of A100-80GB training compute (\$6.91 total cloud spend including all teacher synthesis, controls, and scoring), V1.5-mix recovers 97.4\% of the 61B Audiobox CE gap and 39.2\% of the WeSpeaker gap on EmergentTTS-Eval while keeping edge latency at 0.22--0.26$\times$ RTF p50 and 128--143\,ms raw TTFA p50. Concrete next steps include multi-rater independent evaluation through the public Audio Showcase Space, v1.1 fine-tuning on deduplicated data plus minimal-pair teacher clips, ablating teacher \code{reference\_cfg=1.0}, and bounding the Vulkan decoder graph cache to cut laptop WDDM VRAM below 350\,MiB.
+We demonstrated that expressive, 61B-class acting and controllable unvoiced whispering can be distilled into a 632.71\,MiB mixed-quantized ZONOS3-Mini GGUF for consumer 4\,GB laptops by combining pre-vocoder raw ZAC-1 token supervision, ITN-aware QC and anchor-swapped packing, 12.0\% CC-BY-4.0 real-human mixing, and a 25\,KB student-native Layer-9 activation-steering pack requiring zero C++ changes. For \$2.45 of A100-80GB training compute (\$3.80 starting from our released ZAC-1 dataset; \$16.08 end-to-end including 61B H200 teacher synthesis, or \$19.19 including all paper evaluations and causal controls; see Appendix~B), V1.5-mix recovers 97.4\% of the 61B Audiobox CE gap and 39.2\% of the WeSpeaker gap on EmergentTTS-Eval while keeping edge latency at 0.22--0.26$\times$ RTF p50 and 128--143\,ms raw TTFA p50. Concrete next steps include multi-rater independent evaluation through the public Audio Showcase Space, v1.1 fine-tuning on deduplicated data plus minimal-pair teacher clips, ablating teacher \code{reference\_cfg=1.0}, and bounding the Vulkan decoder graph cache to cut laptop WDDM VRAM below 350\,MiB.
 
 \section*{Acknowledgments and Licensing}
 
@@ -598,6 +603,7 @@ Rupert (\code{en-British\_M\_1}) & 0.90 & 0.95 & 0.95 & 1.00 & 0.90 \\
 
 \textbf{IPv6 regex postmortem.} The pre-fix adapter matched any bracketed substring via \code{r"\textbackslash[([\^{}\textbackslash]]+)\textbackslash]"}, causing 1 false trigger on EmergentTTS prompt \code{em\_101} (containing an IPv6 URL literal \code{[2001:0db8:85a3::8a2e:0370:7334]}) alongside 39 bare-exclamation steers (all 40 changed clips shifted WeSpk $-0.0208$, $p=0.936$; CE $-0.0267$, $p=0.354$; PQ $+0.0033$, $p=0.162$). The shipped standalone adapter masks \code{https?://} URLs with equal-length spaces to preserve character offsets for \code{control\_spans} and restricts matches to alphabetic cue syntax (0/180 triggers on EmergentTTS). The production VoiceAIDecison adapter additionally restricts matches to explicit known delivery, paralinguistic, and acting keywords so prose brackets such as \code{[TODO]} or \code{[Note]} never trigger steering.
 
+\clearpage
 \section{Reproducibility, SHA-256 Checksums, and Cloud Compute}
 \label{app:repro}
 
@@ -621,7 +627,7 @@ Artifact & Size & SHA-256 \\
 
 \begin{table}[!htbp]
 \centering
-\caption{Cloud compute accounting across all V1.5 stages (USD; teacher synthesis used HF coupon).}
+\caption{Audited cloud compute accounting across the V1.5 recipe and paper evaluations (USD). HF Jobs ran under a \$20 prepaid coupon; Modal ran under promotional hackathon credits (\$0 out-of-pocket).}
 \label{tab:cost}
 \sffamily\footnotesize
 \begin{tabular}{@{}llr@{}}
@@ -629,20 +635,30 @@ Artifact & Size & SHA-256 \\
 \rowcolor{CardBg}
 Stage & Hardware & Est.\ Cost (USD) \\
 \midrule
-Synthetic QC (26,250 candidates, 1,581.7\,s) & HF L40S & \$0.791 \\
-Balanced synthetic packing (164.9\,s) & HF L40S & \$0.082 \\
-CC-BY-4.0 real human packing (2,026.6\,s) & Modal L4 & \$0.450 \\
+\rowcolor{SubRowBg}
+\multicolumn{3}{@{}l}{\textbf{A.\;Direct V1.5 Reproduction Recipe}} \\
+61B Teacher synthesis, base 9 shards (22,500 clips + eval/unseen, 7,145\,s) & HF Jobs H200 (coupon) & \$10.080 \\
+61B Teacher synthesis, extra 2 V1.5 shards (3,750 clips, 1,581\,s) & HF Jobs H200 (coupon) & \$2.196 \\
+Synthetic ITN-aware QC (26,250 candidates, 1,581.7\,s) & Modal L40S & \$0.791 \\
+Balanced synthetic packing (164.9\,s) & Modal L40S & \$0.082 \\
+CC-BY-4.0 real human packing (4,395 clips, 2,026.6\,s) & Modal L4 & \$0.450 \\
 Full-Muon V1.5 training (2,400 steps, 3,529.7\,s) & Modal A100-80GB & \textbf{\$2.451} \\
 \code{steer\_v15.gguf} extraction (131.4\,s) & Modal L4 & \$0.029 \\
+\emph{Subtotal --- End-to-end V1.5 recipe} (\emph{\$3.80 from released dataset}) & & \textbf{\$16.079} \\
+\midrule
+\rowcolor{SubRowBg}
+\multicolumn{3}{@{}l}{\textbf{B.\;Paper Evaluations \& Causal Ablations}} \\
 Codec round-trip + 500-step control + \code{sweep36} & Modal L4 / A100-40GB & \$1.094 \\
 Unsteered gate + steering delta evaluations & Modal L4 & \$0.869 \\
-61B Teacher public reference (380 clips, 468.2\,s) & HF H200 (coupon) & \$0.650 \\
-Single-batch 1,140-clip comparison scoring & Modal L4 & \$0.495 \\
+61B Teacher public benchmark reference (380 clips, 468.2\,s) & HF Jobs H200 (coupon) & \$0.650 \\
+Single-batch 1,140-clip SOTA scoring (2,227.2\,s) & Modal L4 & \$0.495 \\
+\emph{Subtotal --- Paper evaluations \& causal controls} & & \textbf{\$3.108} \\
 \midrule
 \rowcolor{CardBg}
-\textbf{Total Cloud Compute} & & \textbf{\$6.911} \\
+\textbf{Total V1.5 Recipe + Paper Evaluations} & & \textbf{\$19.187} \\
 \bottomrule
 \end{tabular}
+\par\vspace{2.5pt}{\sffamily\scriptsize\color{InkMuted}\emph{Exploratory R\&D excluded above ($\sim$\$13.4):} Stage~0 smoke (\$0.33), Stage~1 10k H100 pilot (\$4.25 synth + \$2.94 QC/pack/LoRA/Muon), and V1 training/QC/pack (\$5.87). Starting from our released \code{zonos3-vibrant-zac1} dataset skips both H200 teacher-synthesis rows (\$12.276).}
 \end{table}
 
 \begin{table}[htbp]

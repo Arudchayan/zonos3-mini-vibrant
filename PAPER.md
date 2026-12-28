@@ -218,11 +218,23 @@ uv run pytest tests/test_eval_v1.py tests/test_distill_pipeline.py -v
 ```
 
 ### Cloud Compute Cost Summary
-- V1.5 Synthetic QC (HF L40S): `$0.791` · Balanced Pack (HF L40S): `$0.082` · Real Human Pack (Modal L4): `$0.450`
-- V1.5 Full-Muon Training (Modal A100-80GB, `2,400` steps): **`$2.451`**
-- `steer_v15.gguf` Extraction (Modal L4): **`$0.0292`**
-- Codec round-trip re-encoding + 500-step Control + `sweep36` Eval (Modal L4/A100): `$0.224 + $0.758 + $0.1121`
-- Unsteered gate eval (`$0.4526`), steering delta eval (`$0.4168`), 61B H200 Teacher synthesis (`$0.6503` coupon), single-batch L4 comparison (`$0.4949`)
+
+**A. Direct V1.5 Reproduction Recipe (`$16.08` end-to-end; `$3.80` starting from released `zonos3-vibrant-zac1` dataset):**
+- 61B Teacher synthesis, base 9 shards (`22,500` clips + eval/unseen, `7,145 s`, HF Jobs H200 coupon): **`$10.080`**
+- 61B Teacher synthesis, extra 2 V1.5 shards (`3,750` clips, `1,581 s`, HF Jobs H200 coupon): **`$2.196`**
+- Synthetic ITN-aware QC (`26,250` candidates, `1,581.7 s`, Modal L40S): `$0.791`
+- Balanced synthetic packing (`164.9 s`, Modal L40S): `$0.082`
+- CC-BY-4.0 real human packing (`4,395` clips, `2,026.6 s`, Modal L4): `$0.450`
+- V1.5 Full-Muon Training (Modal A100-80GB, `2,400` steps, `3,529.7 s`): **`$2.451`**
+- `steer_v15.gguf` Extraction (`131.4 s`, Modal L4): **`$0.029`**
+
+**B. Paper Evaluations & Causal Ablations (`$3.11`):**
+- Codec round-trip re-encoding + 500-step Control + `sweep36` Eval (Modal L4/A100-40GB): `$0.224 + $0.758 + $0.112 = $1.094`
+- Unsteered gate eval (`$0.453`) + steering delta eval (`$0.417`, Modal L4): `$0.869`
+- 61B H200 Teacher public benchmark reference (`380` clips, `468.2 s`, HF Jobs H200 coupon): `$0.650`
+- Single-batch `1,140`-clip SOTA scoring (`2,227.2 s`, Modal L4): `$0.495`
+
+**Total V1.5 Recipe + Paper Evaluations:** **`$19.19`** (`$19.187` exact sum). *Exploratory R&D excluded above (`~$13.4`): Stage 0 smoke (`$0.33`), Stage 1 10k H100 pilot (`$4.25` synth + `$2.94` QC/pack/LoRA/Muon), and V1 training/QC/pack (`$5.87`). HF Jobs ran under a `$20` prepaid coupon; Modal ran under promotional credits.*
 
 ---
 
