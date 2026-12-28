@@ -7,7 +7,7 @@ sdk: static
 app_file: index.html
 pinned: false
 license: apache-2.0
-short_description: Side-by-side audio: 633 MiB Vibrant vs Stock & 61B
+short_description: "Side-by-side audio: 633 MiB Vibrant vs Stock & 61B"
 tags:
   - tts
   - audio-showcase
