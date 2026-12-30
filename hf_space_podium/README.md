@@ -22,7 +22,7 @@ base_model: Zyphra/ZONOS3-Mini
 
 > **Independent release:** This Space showcases an unofficial, community fine-tune. It is not affiliated with, sponsored by, or endorsed by Zyphra, Inc.
 
-Zero-GPU static Space comparing **ZONOS3-Mini-Vibrant (`633 MiB` Q4_0/Q8_0-mix GGUF + `25 KB` Layer-9 `steer_v15.gguf`)** directly against **Stock `Zyphra/ZONOS3-Mini`** and the **61B Teacher (`Zyphra/ZONOS3-Small`)** across all 24 loudness-matched (`-23 LUFS`, `44.1 kHz`) synthetic demo prompts (72 WAV clips). These are pre-recorded Seed 1 showcase clips generated before later adapter fixes and include failure cases. The card 01 Vibrant clip trims 0.45 s of low-level lead-in with a 40 ms fade-in.
+Zero-GPU static Space comparing **ZONOS3-Mini-Vibrant (`633 MiB` Q4_0/Q8_0-mix GGUF + `25 KB` Layer-9 `steer_v15.gguf`)** directly against **Stock `Zyphra/ZONOS3-Mini`** and the **61B Teacher (`Zyphra/ZONOS3-Small`)** across all 24 loudness-matched (`-23 LUFS`, `44.1 kHz`) synthetic demo prompts (72 WAV clips). These are pre-recorded Seed 1 showcase clips generated before later adapter fixes and include failure cases. The card 01 Vibrant clip was regenerated with the released v1.5.3 checkpoint (Savannah, seed 4), with 0.14 s of leading silence trimmed and a 20 ms fade-in.
 
 ## Two Modes
 
