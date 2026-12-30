@@ -20,7 +20,9 @@ base_model: Zyphra/ZONOS3-Mini
 
 # ZONOS3-Mini-Vibrant — Audio Showcase
 
-Zero-GPU static Space comparing **ZONOS3-Mini-Vibrant (`633 MiB` Q4_0/Q8_0-mix GGUF + `25 KB` Layer-9 `steer_v15.gguf`)** directly against **Stock `Zyphra/ZONOS3-Mini`** and the **61B Teacher (`Zyphra/ZONOS3-Small`)** across all 24 loudness-matched (`-23 LUFS`, `44.1 kHz`) synthetic demo prompts.
+> **Independent release:** This Space showcases an unofficial, community fine-tune. It is not affiliated with, sponsored by, or endorsed by Zyphra, Inc.
+
+Zero-GPU static Space comparing **ZONOS3-Mini-Vibrant (`633 MiB` Q4_0/Q8_0-mix GGUF + `25 KB` Layer-9 `steer_v15.gguf`)** directly against **Stock `Zyphra/ZONOS3-Mini`** and the **61B Teacher (`Zyphra/ZONOS3-Small`)** across all 24 loudness-matched (`-23 LUFS`, `44.1 kHz`) synthetic demo prompts (72 WAV clips). These are pre-recorded Seed 1 showcase clips generated before later adapter fixes and include failure cases.
 
 ## Two Modes
 
@@ -42,4 +44,4 @@ Zero-GPU static Space comparing **ZONOS3-Mini-Vibrant (`633 MiB` Q4_0/Q8_0-mix G
 
 ## Attribution
 
-Built on **Zyphra's [`ZONOS3-Mini`](https://huggingface.co/Zyphra/ZONOS3-Mini)** and **[`ZONOS3-Small`](https://huggingface.co/Zyphra/ZONOS3-Small)** (Apache-2.0 weights; [`Zyphra/ZONOS3`](https://github.com/Zyphra/ZONOS3) MIT-licensed runtime, Copyright (c) 2026 Zyphra, Inc.).
+Built on **Zyphra's [`ZONOS3-Mini`](https://huggingface.co/Zyphra/ZONOS3-Mini)** and **[`ZONOS3-Small`](https://huggingface.co/Zyphra/ZONOS3-Small)** (Apache-2.0 weights; [`Zyphra/ZONOS3`](https://github.com/Zyphra/ZONOS3) MIT-licensed runtime, Copyright (c) 2026 Zyphra, Inc.). This is an independent, unaffiliated fine-tune and is not endorsed by Zyphra.

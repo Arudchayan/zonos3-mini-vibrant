@@ -20,6 +20,8 @@ tags:
 
 This dataset card documents the **scrubbed, synthetic-only** portion of the V1.5 distillation corpus used to train **`ZONOS3-Mini-Vibrant`** (`ArudchayanMAN/ZONOS3-Mini-Vibrant`) from **`Zyphra/ZONOS3-Small`** (61B MoE teacher, **Apache-2.0**) into **`Zyphra/ZONOS3-Mini`** (**Apache-2.0**).
 
+> **Independent release:** This is an unofficial, community dataset released alongside an independent fine-tune. It is not affiliated with, sponsored by, or endorsed by Zyphra, Inc. Upstream model weights are Apache-2.0; the `Zyphra/ZONOS3` runtime is MIT-licensed (© 2026 Zyphra, Inc.).
+
 > **Scope & Redistribution Notice:**
 > - This dataset card covers **ONLY synthetic ZAC-1 token/prompt/metadata rows** generated from `Zyphra/ZONOS3-Small` (Apache-2.0).
 > - **Zero real-human audio** is redistributed in this dataset.
@@ -39,6 +41,7 @@ Sources: [`v15_qc_report.json`](v15_qc_report.json), [`v15_pack_report.json`](v1
 | After independent QC (`v15_qc_report.json`) | `19,270` (`73.41%` yield) | `28.18 h` | — | `978` whisper clips kept |
 | Unique base rows after dedupe / speaker cap (`v15_pack_report.json`) | **`16,304`** | — | `272` | Primary reference-voice cap: `366/spk` (`2,196 / 16,304 = 13.47%` pre-upsampling; `2,966` dropped; `13.04%` of the `20,414` post-upsampling packed rows) |
 | Packed balanced training tensor (`v15_synth_balanced.pt`, `63.48 MiB`) | **`20,414`** | `30.71 h` | `272` | Includes **`4,110` upsampled duplicate rows** (see note below) |
+| **Public released file** (`v15_synth_dedup_16304.pt`, `53.19 MB` / `50.73 MiB`) | **`16,304` unique rows** | **`23.53 h`** | `272` | Deduplicated release: `4,110` upsampled duplicates removed; `0` exact duplicate rows; codes/text/embeddings/metadata only |
 
 ### Note on the `4,110` Duplicate Rows
 
@@ -65,24 +68,39 @@ Additional pack transforms (`v15_pack_report.json`):
 - `anchor_swaps`: `11,330` (`100%` neutral-anchor swaps on expressive & `short_ack`)
 - `tagged_conditions_cleared`: `6,310`
 - `short_ack_clips_trimmed`: `2,123`
-- `max_seq_len`: `309` frames (`15 Hz` ZAC-1)
+- `max_seq_len`: `309` is the maximum packed training sequence length (text/condition rows plus codec frames), not an audio-frame count; released rows span `F = 6–266` codec frames (max `17.73 s` at 15 Hz)
 
 ---
 
 ## Schema (Synthetic ZAC-1 Records)
 
-Each row in the scrubbed synthetic corpus stores discrete codec targets and sanitized metadata (no raw user audio or private paths):
+The public file is a single PyTorch pickle, `v15_synth_dedup_16304.pt` (`53,191,195` bytes), with top-level keys `metadata`, `examples`, and `dedup_info`. All `16,304` rows have these 11 keys:
 
-| Field | Type | Description |
+| Field | Type (observed in the public file) | Description |
 |---|---|---|
-| `id` | `string` | Unique synthetic utterance identifier (no PII or local file paths) |
-| `bucket` | `string` | One of `neutral`, `expressive`, `adversarial`, `short_ack`, `literal_negative` |
-| `speaker_id` | `string` | Synthetic speaker label (Voice-Design ID or generic stock alias) |
-| `text` | `string` | Prompt text (inline acting cue tags for `expressive`, plain untagged text for `literal_negative` / `neutral` / `short_ack` / `adversarial`) |
-| `codes` | `int16[F, 10]` | Un-delayed 15 Hz dual-codec ZAC-1 audio tokens produced by `Zyphra/ZONOS3-Small` |
-| `speaker_embedding` | `float32[192]` | MECT-B2 speaker embedding (neutral-anchor swapped for expressive/`short_ack`) |
-| `duration_s` | `float` | Audio duration in seconds (`F / 15.0`) |
-| `conditions` | `dict / tensor` | Condition rows (cleared on `6,310` tagged rows) |
+| `codes` | `torch.int16[F, 10]` | Un-delayed 15 Hz dual-codec ZAC-1 audio tokens produced by `Zyphra/ZONOS3-Small` |
+| `text` | `str` | Prompt text (inline acting cue tags retained) |
+| `text_raw` | `str` | Raw prompt text (identical to `text` in the public rows) |
+| `text_ids` | `list[int]` | Tokenized prompt IDs |
+| `speaker` | `str` | Synthetic speaker label (272 unique labels: named stock voices, `v1_syn_*`, `v15_syn_*`) |
+| `speaker_embedding` | `torch.float32[192]` | MECT-B2 speaker embedding (neutral-anchor swapped for expressive/`short_ack`) |
+| `conditions` | `list[int]` length 3, or `None` | Three condition bucket IDs on untagged rows; `None` on all `6,310` tagged rows |
+| `measurements` | `dict` | `loudness`, `fmax`, `speaking_rate` on untagged rows; `{}` on tagged rows |
+| `duration` | `float` | Audio duration in seconds (`F / 15.0`) |
+| `segment_id` | `int` | Unique packed position (`0–20,413`); `4,110` gaps mark removed duplicate rows |
+| `source` | `str` | Unique synthetic prompt/utterance identifier (no PII or local paths) |
+
+Notes:
+- There is **no `bucket` or `id` field** in the public rows; bucket labels are not stored per row. No exact duplicate row or duplicate code tensor remains (`16,304` unique rows, `16,304` unique `source` IDs).
+- The public file contains `1,270,814` codec frames (`12,708,140` tokens) = **`23.5336 h`**; `6,310` tagged rows, `978` rows containing `[whisper]`, `73` unique tag strings.
+- The `metadata` dict inside the `.pt` retains `hours=30.714722...` and `tag=v15_synth_balanced_v2` from the larger packed training tensor (`20,414` rows, including `4,110` removed duplicates). Use the row `duration` sum for the actual public total (`23.5336 h`); `dedup_info` records `raw_rows=20414`, `unique_rows=16304`, `duplicates_removed=4110`.
+
+```python
+import torch
+data = torch.load("v15_synth_dedup_16304.pt", map_location="cpu", weights_only=False)
+rows = data["examples"]  # 16,304 rows; only load this trusted pickle
+print(len(rows), sum(row["duration"] for row in rows) / 3600)  # 16304 23.5336...
+```
 
 ---
 
@@ -108,4 +126,4 @@ Exact thresholds applied across all `26,250` raw synthetic candidates:
 | `Seed-TTS-eval` / `Common Voice` / `LibriSpeech test.clean` | Eval-only upstream | Various | **Strictly excluded** (eval only; all 20 `real_human_20` speaker IDs excluded from training) |
 | `Expresso` / `ESD` | — | CC-BY-NC | **Strictly excluded** |
 
-See [`PRIVACY_SCRUB_AUDIT.md`](PRIVACY_SCRUB_AUDIT.md) for the exact allow/deny audit rules.
+See [`PRIVACY_SCRUB_AUDIT.md`](PRIVACY_SCRUB_AUDIT.md) for the exact allow/deny audit rules. This repository includes the full Apache License 2.0 text in [`LICENSE`](LICENSE) and upstream attribution in [`NOTICE`](NOTICE).

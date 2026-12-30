@@ -1,5 +1,7 @@
 # ZONOS3-Mini-Vibrant (`v1.5.3`)
 
+> **Independent release.** ZONOS3-Mini-Vibrant is an unofficial, community fine-tune of `Zyphra/ZONOS3-Mini`. It is not affiliated with, sponsored by, or endorsed by Zyphra, Inc. Upstream weights are Apache-2.0; the `Zyphra/ZONOS3` inference runtime is MIT-licensed (© 2026 Zyphra, Inc.).
+
 **ZONOS3-Mini-Vibrant** is an Apache-2.0 English text-to-speech fine-tune of [`Zyphra/ZONOS3-Mini`](https://huggingface.co/Zyphra/ZONOS3-Mini) (886M total / ~100M active) trained on raw ZAC-1 tokens from [`Zyphra/ZONOS3-Small`](https://huggingface.co/Zyphra/ZONOS3-Small) (61B / 3.9B active teacher) plus `12.0%` CC-BY-4.0 real human speech, with optional Layer-9 steering controls for whispers, sighs, and other delivery cues.
 
 **[▶ Hear 24 comparisons](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium)** · **[Download models on HF](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant)** · **[First playable WAV](#quickstart--first-playable-wav)** · **[Read PDF report](paper/ZONOS3-Mini-Vibrant_Technical_Report.pdf)**
@@ -16,8 +18,8 @@ The mixed backbone is **`632.71 MiB`**, and the full required edge file payload 
 
 | Goal | Recommended download | Notes |
 |---|---|---|
-| **Listen** | [Audio Showcase Space](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium) | No setup; 24 prerecorded side-by-side clips |
-| **Run locally** | [`v15-q4_0-exp-q8_0-mix.gguf`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/v15-q4_0-exp-q8_0-mix.gguf) + [`steer_v15.gguf`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/steering/steer_v15.gguf) + [`steer_v15_wave3_cal.json`](steer_v15_wave3_cal.json) + [`tag_steer_adapter.py`](tag_steer_adapter.py) | `632.74 MiB` + `474.65 MiB` upstream companions from [`Zyphra/ZONOS3-Mini`](https://huggingface.co/Zyphra/ZONOS3-Mini) |
+| **Listen** | [Audio Showcase Space](https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium) | No setup; 24 prompts (72 prerecorded clips) |
+| **Run locally** | [`v15-q4_0-exp-q8_0-mix.gguf`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/v15-q4_0-exp-q8_0-mix.gguf) + [`steer_v15.gguf`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/steering/steer_v15.gguf) + [`steer_v15_wave3_cal.json`](steer_v15_wave3_cal.json) + [`tag_steer_adapter.py`](tag_steer_adapter.py) | `632.71 MiB` + `474.65 MiB` upstream companions from [`Zyphra/ZONOS3-Mini`](https://huggingface.co/Zyphra/ZONOS3-Mini) |
 | **Experimental L7 whisper** | [`steer_v15_L7.gguf`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/steering/steer_v15_L7.gguf) *(in place of `steer_v15.gguf`)* | `23,456 B`; `L7.attn` (`src=15`, dose `0.75`); see separate snippet below |
 | **Compare precision** | [`v15-q8_0.gguf`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/v15-q8_0.gguf) *(in place of mixed)* | `999.34 MiB`; larger file, little evidence of general quality gain |
 | **Continue training** | [`model.safetensors`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/model.safetensors) + [`params.json`](https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant/blob/main/params.json) | `1,690.26 MiB` BF16 checkpoint; scrubbed dataset at [`zonos3-vibrant-zac1`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1) |
@@ -135,6 +137,7 @@ l7_payload = {
 ## Known Limitations
 
 - **`0/3` combined reliability gate passes (`eval-v1`: 120 prompts total across 6 voices per seed):** Every seed failed the locked ITU-R BS.1770-4 K-weighted LUFS whisper check (`2/5`, `2/5`, `3/5`); `s1` missed `short_ack` WeSpeaker (`0.5431` vs `0.55`); `s3` missed `short_ack` EOS duration (`3/18` vs `≤2/18`) and dedicated VRAM (`582.1 MiB` vs `<500 MiB`, no spill).
+- **Unsteered Gate A also failed (`v15_wave3_gate.json`):** the unsteered `V1.5-mix` gate reports `overall_passed = false` because `real_human_20` WeSpeaker is `0.6143` against the locked `>= 0.667` threshold (Stock `0.6768`). Stock received plain text without a `[whisper]` tag on that test (disclosed confound), but the gate result itself is a fail.
 - **Whisper reduces speaker similarity:** On `real_human_20` (1 tagged sentence ×20 unseen speakers), `V1.5+steer` vs unsteered `V1.5-mix` drops the `<1 / 1–4 kHz` band ratio by `−8.74 dB` (`16/20`), **WeSpeaker by `−0.225` (`19/20`)**, and **UTMOS22 by `−1.259` (`17/20`)**. Whether listeners prefer that tradeoff requires perceptual validation.
 - **Single-rater pilot (`n=1`, `cue_hit=0/10` unrated):** Beats Stock `13–2` (`p=0.0074`), inconclusive vs 61B Teacher (`6–7`, `11` ties, `p=1.00`, CI `[0.19, 0.75]`).
 - **61B Teacher `reference_cfg=1.0` ablation (`v1.5.2`, resolved):** Lowering the 61B teacher from `reference_cfg=1.35` to `1.0` on all 200 Seed-TTS-eval EN prompts closed its entire WER gap (`0.0192 → 0.0164`, tying `V1.5-mix`), raised `UTMOSv2` (`+0.0711`), `UTMOS22` (`+0.1436`), `CE` (`+0.1096`), and `PQ` (`+0.1810`), and lowered WeSpeaker (`0.7395 → 0.7062`, `−0.0332`), confirming noise transfer from Common Voice refs. Even at `cfg=1.0`, `V1.5-mix` still leads on `UTMOSv2/UTMOS22/CE/PQ` (`+0.126` to `+0.285`).
@@ -147,7 +150,7 @@ l7_payload = {
 ## Reproducibility (Clean Checkout, Zero Private Deps)
 
 ```bash
-python tag_steer_adapter.py                                  # 30-pair calibration + regex self-test
+python tag_steer_adapter.py                                  # regex + controls self-test
 python repro/replay_results.py                               # rebuild tables + midranks from JSON
 python benchmarks/generate_release_figures.py                # regenerate assets/figures/fig*.svg
 python repro/VERIFY_CHECKSUMS.py --sums repro/HF_SNAPSHOT_SHA256SUMS.txt --model-root . --allow-missing
