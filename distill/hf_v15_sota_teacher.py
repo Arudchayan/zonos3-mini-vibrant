@@ -41,6 +41,33 @@ EXPECTED_SOTA_COUNT = 380
 MIN_REMAINING_FOR_MINIMAL_PAIRS_S = 180.0
 UPLOAD_SAFETY_MARGIN_S = 60.0
 
+
+def sota_done_ok(payload: dict[str, Any] | None, expected: int = EXPECTED_SOTA_COUNT) -> bool:
+    if not isinstance(payload, dict) or expected <= 0:
+        return False
+    return (
+        payload.get("expected") == expected
+        and payload.get("completed") == expected
+        and payload.get("nonempty_wavs") == expected
+        and int(payload.get("errors", 0)) == 0
+        and not payload.get("failed_ids")
+        and int(payload.get("tar_bytes", 0)) > 0
+    )
+
+
+def mp_done_ok(payload: dict[str, Any] | None) -> bool:
+    if not isinstance(payload, dict):
+        return False
+    return (
+        payload.get("pairs_expected") == 40
+        and payload.get("clips_expected") == 80
+        and payload.get("completed") == 80
+        and payload.get("codes") == 80
+        and int(payload.get("errors", 0)) == 0
+        and not payload.get("stopped_early_cap")
+        and int(payload.get("tar_bytes", 0)) > 0
+    )
+
 ALLOW_Q8 = [
     "zonos3/config.json",
     "zonos3/tokenizer.json",
@@ -231,8 +258,24 @@ def run_live(args: argparse.Namespace) -> None:
         flush=True,
     )
 
-    sota_done = "sota_teacher/sota_teacher_61b.done.json" in remote_files
-    mp_done = "sota_teacher/minimal_pairs_v11.done.json" in remote_files
+    def _remote_json(remote_path: str) -> dict[str, Any] | None:
+        if remote_path not in remote_files:
+            return None
+        try:
+            local = hf_hub_download(repo_id=STAGING_REPO, filename=remote_path, repo_type="dataset", token=token)
+            return json.loads(pathlib.Path(local).read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"[resume] ignoring invalid sentinel {remote_path}: {exc}", flush=True)
+            return None
+
+    sota_done = (
+        "sota_teacher/sota_teacher_61b.tar" in remote_files
+        and sota_done_ok(_remote_json("sota_teacher/sota_teacher_61b.done.json"))
+    )
+    mp_done = (
+        "sota_teacher/minimal_pairs_v11.tar" in remote_files
+        and mp_done_ok(_remote_json("sota_teacher/minimal_pairs_v11.done.json"))
+    )
     print(f"[hf-sota-teacher] resume: sota_done={sota_done} mp_done={mp_done}", flush=True)
     if sota_done and mp_done:
         print("[hf-sota-teacher] ALL phases already complete!", flush=True)
@@ -478,7 +521,6 @@ def run_live(args: argparse.Namespace) -> None:
             el_phase = time.monotonic() - t0
             tar_p = tars_root / "sota_teacher_61b.tar"
             tar_b = _tar_dir(out_dir, tar_p)
-            _upload_file(tar_p, "sota_teacher/sota_teacher_61b.tar", "upload sota_teacher_61b.tar")
 
             wav_nonempty = sum(1 for v in manifest_by_id.values() if v.get("audio") and not v.get("empty"))
             done_payload = {
@@ -503,18 +545,28 @@ def run_live(args: argparse.Namespace) -> None:
                 "pauses": True,
                 "precision": "q8",
             }
-            done_p = tars_root / "sota_teacher_61b.done.json"
-            done_p.write_text(json.dumps(done_payload, indent=2) + "\n", encoding="utf-8")
-            _upload_file(done_p, "sota_teacher/sota_teacher_61b.done.json", "mark sota_teacher_61b done")
-            print(
-                f"[hf-sota-teacher] COMMITTED sota_teacher_61b ({tar_b/(1024*1024):.1f} MB) "
-                f"nonempty={wav_nonempty}/{len(prompts)} total={container_elapsed_s():.1f}s "
-                f"remaining={remaining_wall_s():.1f}s",
-                flush=True,
+            sota_completed_all = (
+                wav_nonempty == len(prompts) and stats["errors"] == 0 and not failed_ids
             )
+            if sota_completed_all:
+                _upload_file(tar_p, "sota_teacher/sota_teacher_61b.tar", "upload sota_teacher_61b.tar")
+                done_p = tars_root / "sota_teacher_61b.done.json"
+                done_p.write_text(json.dumps(done_payload, indent=2) + "\n", encoding="utf-8")
+                _upload_file(done_p, "sota_teacher/sota_teacher_61b.done.json", "mark sota_teacher_61b done")
+                print(
+                    f"[hf-sota-teacher] COMMITTED sota_teacher_61b ({tar_b/(1024*1024):.1f} MB) "
+                    f"nonempty={wav_nonempty}/{len(prompts)} total={container_elapsed_s():.1f}s "
+                    f"remaining={remaining_wall_s():.1f}s",
+                    flush=True,
+                )
+            else:
+                print(
+                    f"[hf-sota-teacher] NOT marking complete: nonempty={wav_nonempty}/{len(prompts)} "
+                    f"errors={stats['errors']} failed_ids={len(failed_ids)}",
+                    flush=True,
+                )
             shutil.rmtree(out_dir, ignore_errors=True)
             tar_p.unlink(missing_ok=True)
-            sota_completed_all = (wav_nonempty == len(prompts) and stats["errors"] == 0)
 
         # --- Phase 2 (optional): 40 matched-text 61B minimal pairs for v1.1 ---
         rem_before_mp = remaining_wall_s()
@@ -629,7 +681,6 @@ def run_live(args: argparse.Namespace) -> None:
             )
             tar_p = tars_root / "minimal_pairs_v11.tar"
             tar_b = _tar_dir(mp_dir, tar_p)
-            _upload_file(tar_p, "sota_teacher/minimal_pairs_v11.tar", "upload minimal_pairs_v11.tar")
             mp_done_payload = {
                 "pairs_expected": 40,
                 "clips_expected": 80,
@@ -641,14 +692,28 @@ def run_live(args: argparse.Namespace) -> None:
                 "remaining_wall_s": round(remaining_wall_s(), 1),
                 "tar_bytes": tar_b,
             }
-            done_p = tars_root / "minimal_pairs_v11.done.json"
-            done_p.write_text(json.dumps(mp_done_payload, indent=2) + "\n", encoding="utf-8")
-            _upload_file(done_p, "sota_teacher/minimal_pairs_v11.done.json", "mark minimal_pairs_v11 done")
-            print(
-                f"[hf-sota-teacher] COMMITTED minimal_pairs_v11 ({tar_b/(1024*1024):.1f} MB) "
-                f"clean={mp_stats['clean']}/80 codes={mp_stats['codes']}/80 total={container_elapsed_s():.1f}s",
-                flush=True,
+            mp_complete = (
+                mp_stats["completed"] == 80
+                and mp_stats["codes"] == 80
+                and mp_stats["errors"] == 0
+                and not stop_mp.is_set()
             )
+            if mp_complete:
+                _upload_file(tar_p, "sota_teacher/minimal_pairs_v11.tar", "upload minimal_pairs_v11.tar")
+                done_p = tars_root / "minimal_pairs_v11.done.json"
+                done_p.write_text(json.dumps(mp_done_payload, indent=2) + "\n", encoding="utf-8")
+                _upload_file(done_p, "sota_teacher/minimal_pairs_v11.done.json", "mark minimal_pairs_v11 done")
+                print(
+                    f"[hf-sota-teacher] COMMITTED minimal_pairs_v11 ({tar_b/(1024*1024):.1f} MB) "
+                    f"clean={mp_stats['clean']}/80 codes={mp_stats['codes']}/80 total={container_elapsed_s():.1f}s",
+                    flush=True,
+                )
+            else:
+                print(
+                    f"[hf-sota-teacher] NOT marking minimal_pairs_v11 complete: "
+                    f"completed={mp_stats['completed']}/80 errors={mp_stats['errors']} stopped={stop_mp.is_set()}",
+                    flush=True,
+                )
             shutil.rmtree(mp_dir, ignore_errors=True)
             tar_p.unlink(missing_ok=True)
     finally:

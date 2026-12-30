@@ -19,12 +19,10 @@ import argparse
 import json
 import pathlib
 import subprocess
-import sys
 from typing import Any
 
 ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
 CONVERT_GGUF = pathlib.Path(r"E:\C-overflow\zonos3-mini\tools\convert_gguf.py")
-R4_BASELINE_JSON = ROOT_DIR / "benchmarks" / "results" / "r4_zonos3_baseline.json"
 
 # Stock-anchored WeSpeaker per-voice floors from R4 r4_stock_gpu
 STOCK_WESPK_FLOORS = {
@@ -43,16 +41,18 @@ def evaluate_kill_gates(results_payload: dict[str, Any], *, stage: str = "pilot"
     wer_cap = 0.030 if stage == "pilot" else 0.025
     max_rtf = 0.35 if stage == "pilot" else 0.30
     lit_rows = [r for r in rows if r.get("literal_word_retained") is not None]
-    lit_frac = (sum(bool(r["literal_word_retained"]) for r in lit_rows) / len(lit_rows)) if lit_rows else 1.0
-    wyatt_empty = sum(1 for r in rows if r["voice"].startswith("Wyatt") and r.get("empty_or_silent"))
+    lit_frac = (sum(bool(r["literal_word_retained"]) for r in lit_rows) / len(lit_rows)) if lit_rows else 0.0
+    wyatt_rows = [r for r in rows if str(r["voice"]).startswith("Wyatt")]
+    wyatt_empty = sum(1 for r in wyatt_rows if r.get("empty_or_silent"))
 
-    # Per-voice WeSpeaker delta vs stock Mini
+    # Per-voice WeSpeaker delta vs stock Mini. Missing voices must fail, not silently pass.
     voice_deltas: dict[str, float] = {}
     voice_pass = True
     tol = 0.03 if stage == "pilot" else 0.02
     for vname, stock_sim in STOCK_WESPK_FLOORS.items():
-        v_rows = [r for r in rows if r["voice"].startswith(vname) and not r.get("empty_or_silent")]
+        v_rows = [r for r in rows if str(r["voice"]).startswith(vname) and not r.get("empty_or_silent")]
         if not v_rows:
+            voice_pass = False
             continue
         mean_sim = sum(float(r["sim_independent"]) for r in v_rows) / len(v_rows)
         delta = round(mean_sim - stock_sim, 4)
@@ -61,11 +61,11 @@ def evaluate_kill_gates(results_payload: dict[str, Any], *, stage: str = "pilot"
             voice_pass = False
 
     checks = {
-        "zero_empty_and_errors": s["empty_or_silent"] == 0 and s["errors"] == 0,
-        "zero_wyatt_empty": wyatt_empty == 0,
+        "zero_empty_and_errors": bool(rows) and s["empty_or_silent"] == 0 and s["errors"] == 0,
+        "zero_wyatt_empty": bool(wyatt_rows) and wyatt_empty == 0,
         "zero_eos_runaway": s["eos_runaway"] == 0,
         "zero_tag_read_aloud": s["tag_read_aloud"] == 0,
-        "literal_retained_ge_95pct": lit_frac >= 0.95,
+        "literal_retained_ge_95pct": bool(lit_rows) and lit_frac >= 0.95,
         "wer_parakeet_and_whisper_ok": s["wer_parakeet"] <= wer_cap and s["wer_whisper"] <= wer_cap,
         "per_voice_wespk_ok": voice_pass,
         "rtf_p50_ok": s["rtf_p50"] <= max_rtf,

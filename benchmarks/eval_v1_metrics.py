@@ -261,7 +261,7 @@ def _pause_spoken_patterns(tags: list[str], plain_text: str) -> list[re.Pattern[
         candidates: list[str] = []
         if frac is not None:
             dec = f"{whole}.{frac}"
-            candidates.append(re.escape(dec))
+            candidates.append(rf"(?<!\d){re.escape(dec)}(?!\d)")
             if whole == "0" and len(frac) == 1 and frac in _PAUSE_NUM_WORDS:
                 w = _PAUSE_NUM_WORDS[frac]
                 candidates.append(rf"\b(?:zero|oh)\s+point\s+{w}\b")

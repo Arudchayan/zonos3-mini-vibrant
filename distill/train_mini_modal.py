@@ -58,7 +58,8 @@ def assert_non_hopper(capability: tuple[int, int], *, allow_hopper: bool = False
     if capability == (9, 0) and not allow_hopper:
         raise RuntimeError(
             "KILL-SWITCH 3: Refusing to run ZONOS3_finetuning FLA Triton GDN backward on Hopper sm_90! "
-            "Use A100 (8, 0) or L4 (8, 9), or install TileLang CUDA 12.8 and pass --allow-hopper."
+            "Use A100 (8, 0) or L4 (8, 9), or install TileLang CUDA 12.8 and call "
+            "assert_non_hopper(cap, allow_hopper=True)."
         )
 
 

@@ -27,9 +27,6 @@ REFS_DIR = ROOT_DIR / "data" / "voice_lab" / "eval_v1_refs"
 sys.path.insert(0, str(BENCH_DIR))
 sys.path.insert(0, str(ROOT_DIR / "src"))
 
-from utils import normalize_text  # noqa: E402
-from voice_lab.voices import VOICES, embedding_digest, stock_dir  # noqa: E402
-
 _TAG_RE = re.compile(r"\[[^\]]+\]")
 _WS_RE = re.compile(r"\s+")
 
@@ -219,6 +216,7 @@ def extract_tags(text: str) -> list[str]:
 
 def _existing_prompt_norms() -> set[str]:
     from bench_voice_quality import CONTRAST_TEXT, TTS_PROMPTS
+    from utils import normalize_text
 
     norms = {normalize_text(CONTRAST_TEXT)}
     for item in TTS_PROMPTS:
@@ -235,6 +233,8 @@ def _file_sha256(path: pathlib.Path) -> str:
 
 
 def build_rows() -> list[dict[str, Any]]:
+    from voice_lab.voices import VOICES
+
     rows: list[dict[str, Any]] = []
     for v_idx, voice in enumerate(VOICES):
         short_name = voice.split("_", 1)[0].lower()
@@ -267,6 +267,9 @@ def build_rows() -> list[dict[str, Any]]:
 
 
 def validate_eval_v1(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    from utils import normalize_text
+    from voice_lab.voices import VOICES
+
     if len(rows) != 120:
         raise ValueError(f"Expected 120 rows, got {len(rows)}")
     ids = [r["id"] for r in rows]
@@ -316,6 +319,8 @@ def validate_eval_v1(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def _find_voice_ref(voice: str) -> pathlib.Path:
+    from voice_lab.voices import stock_dir
+
     base = stock_dir()
     for ext in (".wav", ".mp3", ".ogg"):
         cand = base / f"{voice}{ext}"
@@ -325,6 +330,8 @@ def _find_voice_ref(voice: str) -> pathlib.Path:
 
 
 def prepare_reference_wavs() -> dict[str, dict[str, Any]]:
+    from voice_lab.voices import VOICES, embedding_digest
+
     REFS_DIR.mkdir(parents=True, exist_ok=True)
     voice_info: dict[str, dict[str, Any]] = {}
     for voice in VOICES:
@@ -376,6 +383,8 @@ def build_and_freeze() -> dict[str, Any]:
 
 
 def verify_frozen() -> dict[str, Any]:
+    from voice_lab.voices import embedding_digest
+
     rows = load_eval_v1()
     stats = validate_eval_v1(rows)
     manifest = json.loads(EVAL_MANIFEST.read_text(encoding="utf-8"))

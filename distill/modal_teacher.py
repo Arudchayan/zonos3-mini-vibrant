@@ -21,7 +21,6 @@ import argparse
 import dataclasses
 import hashlib
 import json
-import math
 import pathlib
 import sys
 import time
@@ -74,11 +73,10 @@ class WatchdogState:
         should_audit = (self.completed in WATCHDOG_POINTS) or (self.completed >= 200 and self.completed % 200 == 0)
         if not should_audit:
             return True, "ok"
-        if self.completed > 0:
-            if (self.runaways / self.completed) > MAX_RUNAWAY_FRAC:
-                return False, f"runaway_rate_exceeded ({self.runaways}/{self.completed})"
-            if (self.empties / self.completed) > MAX_EMPTY_FRAC:
-                return False, f"empty_rate_exceeded ({self.empties}/{self.completed})"
+        if (self.runaways / self.completed) > MAX_RUNAWAY_FRAC:
+            return False, f"runaway_rate_exceeded ({self.runaways}/{self.completed})"
+        if (self.empties / self.completed) > MAX_EMPTY_FRAC:
+            return False, f"empty_rate_exceeded ({self.empties}/{self.completed})"
         # After clip 60 (past warmup), verify throughput >= 10 clean audio-h / GPU-h
         if self.completed >= 60:
             audio_h_per_gpu_h = (self.total_clean_audio_s / 3600.0) / (elapsed / 3600.0)

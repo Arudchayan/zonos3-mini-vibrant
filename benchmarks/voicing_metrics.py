@@ -143,17 +143,6 @@ def compute_voicing_metrics(wav: np.ndarray, sr: int, lufs_fn=None) -> dict[str,
         frames.append(fr)
         rmss.append(r)
 
-    if not frames:
-        return {
-            "active_frames": 0,
-            "voiced_frac": 0.0,
-            "hnr_db": None,
-            "cpp_db": None,
-            "band_ratio_db": None,
-            "lufs": None,
-            "yin_min_median": None,
-        }
-
     rmss_arr = np.asarray(rmss, dtype=np.float64)
     max_rms = float(np.max(rmss_arr))
     abs_floor = 10.0 ** (-45.0 / 20.0)

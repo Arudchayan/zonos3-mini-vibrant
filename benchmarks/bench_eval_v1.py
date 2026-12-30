@@ -52,8 +52,6 @@ from eval_v1_metrics import (  # noqa: E402
     compute_literal_word_retained,
     compute_lufs,
     compute_prosody_features,
-    compute_quiet_gaps,
-    compute_soft_breath_floor_ratio,
     compute_tag_read_aloud,
     compute_ttfa_audible_ms,
     cosine_similarity,
@@ -529,7 +527,6 @@ class Zonos3LeanAdapter(EngineAdapter):
                     payload["controls"] = controls
                     applied_controls = dict(controls)
 
-        comp = _build_compressor(self.compressor_mode, sr)
         psutil.cpu_percent()
         _, _, cpu0 = _proc_mem_cpu(self._proc.pid)
         chunks: list[np.ndarray] = []
@@ -538,15 +535,17 @@ class Zonos3LeanAdapter(EngineAdapter):
         ttfa_raw_ms = 0.0
         t0 = time.perf_counter()
         err: str | None = None
+        comp = None
         try:
             with self._client.stream("POST", "/v2/generate", json=payload) as resp:
                 if resp.status_code != 200:
                     body = resp.read().decode("utf-8", "replace")[:200]
                     err = f"HTTP {resp.status_code}: {body}"
                 else:
-                    hdr_sr = resp.headers.get("X-Sample-Rate")
+                    hdr_sr = resp.headers.get("X-Audio-Sample-Rate")
                     if hdr_sr and hdr_sr.isdigit():
                         sr = int(hdr_sr)
+                    comp = _build_compressor(self.compressor_mode, sr)
                     for data in resp.iter_raw():
                         if not data:
                             continue
@@ -714,14 +713,14 @@ def _select_rows(
 ) -> list[dict[str, Any]]:
     by_id = {r["id"]: r for r in rows}
     if subset == "smoke":
-        return [by_id[i] for i in _SMOKE_IDS]
-    if subset == "sweep36":
-        return [by_id[i] for i in SWEEP36_IDS]
-    if subset == "short_ack":
-        return [r for r in rows if r.get("bucket") == "short_ack"]
-    if limit is not None:
-        return rows[:limit]
-    return rows
+        selected = [by_id[i] for i in _SMOKE_IDS]
+    elif subset == "sweep36":
+        selected = [by_id[i] for i in SWEEP36_IDS]
+    elif subset == "short_ack":
+        selected = [r for r in rows if r.get("bucket") == "short_ack"]
+    else:
+        selected = list(rows)
+    return selected[:limit] if limit is not None else selected
 
 
 # Stratified 18-clip MECT sample (3 per voice: #01 neutral, #05/#06 expressive, #11 adversarial).
@@ -965,6 +964,14 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
             compressor=args.compressor,
             temperature=args.temperature,
             expressive_temperature=args.expressive_temperature,
+            top_p=args.top_p,
+            min_p=args.min_p,
+            repetition_penalty=args.repetition_penalty,
+            repetition_window=args.repetition_window,
+            expressive_repetition_penalty=args.expressive_repetition_penalty,
+            expressive_repetition_window=args.expressive_repetition_window,
+            text_normalization=args.text_normalization,
+            strip_trailing_pause=args.strip_trailing_pause,
             short_text=args.short_text,
             silence_prefill_frames=args.silence_prefill,
             use_steer=bool(args.steer or args.steer_gguf is not None),
@@ -1079,6 +1086,14 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
         "compressor": args.compressor,
         "temperature": args.temperature,
         "expressive_temperature": args.expressive_temperature,
+        "top_p": args.top_p,
+        "min_p": args.min_p,
+        "repetition_penalty": args.repetition_penalty,
+        "repetition_window": args.repetition_window,
+        "expressive_repetition_penalty": args.expressive_repetition_penalty,
+        "expressive_repetition_window": args.expressive_repetition_window,
+        "text_normalization": args.text_normalization,
+        "strip_trailing_pause": args.strip_trailing_pause,
         "short_text": args.short_text,
         "silence_prefill": args.silence_prefill,
         "steer": bool(args.steer or args.steer_gguf is not None),

@@ -1,11 +1,13 @@
 """Fast offline unit tests for R1-R3 eval-v1 benchmark & blind room tooling."""
 from __future__ import annotations
 
+import copy
 import json
 import pathlib
 import sys
 
 import numpy as np
+import pytest
 import soundfile as sf
 
 ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -30,6 +32,16 @@ from eval_v1_spec import verify_frozen
 
 
 def test_eval_v1_frozen_integrity() -> None:
+    data_dir = ROOT_DIR / "benchmarks" / "data"
+    refs_dir = ROOT_DIR / "data" / "voice_lab" / "eval_v1_refs"
+    if (
+        not (data_dir / "eval_v1.jsonl").is_file()
+        or not (data_dir / "eval_v1.manifest.json").is_file()
+        or not refs_dir.is_dir()
+    ):
+        pytest.skip("private eval_v1 dataset/manifest/refs not shipped in the public checkout")
+    pytest.importorskip("voice_lab.voices", reason="private voice_lab module is not in the public checkout")
+    pytest.importorskip("bench_voice_quality", reason="private bench_voice_quality module is not in the public checkout")
     info = verify_frozen()
     assert info["ok"] is True
     assert info["total"] == 120
@@ -122,12 +134,17 @@ def test_blind_room_mixed_sample_rates(tmp_path: pathlib.Path) -> None:
 
 
 def test_r5_tag_translators_and_wddm_parser() -> None:
+    pytest.importorskip("r5_adapters", reason="private R5 adapter module is not in the public checkout")
     from r5_adapters import (
         translate_for_lure,
         translate_for_ming3,
         translate_for_supertonic3,
         translate_for_tiny_speech,
     )
+    import utils as utils_mod
+
+    if getattr(utils_mod, "parse_wddm_gpu_mem_rows", None) is None:
+        pytest.skip("private utils.parse_wddm_gpu_mem_rows is not in the public checkout")
     from utils import parse_wddm_gpu_mem_rows
 
     lit = {
@@ -183,9 +200,7 @@ def test_r5_tag_translators_and_wddm_parser() -> None:
     assert "200" not in wddm["per_pid"]
 
 
-def test_babble_prosody_stats_and_penalized_wer() -> None:
-    from bench_eval_v1 import _summarize
-
+def test_babble_prosody_and_stats() -> None:
     # Short-ack babble vs clean short ack
     assert (
         compute_babble_or_runaway(
@@ -215,6 +230,11 @@ def test_babble_prosody_stats_and_penalized_wer() -> None:
     assert ci["ci_low"] > 0.0 and ci["ci_high"] > 0.0
     pval = wilcoxon_pvalue([0.1, 0.2, 0.3, 0.4, 0.5, 0.6], [0.0, 0.1, 0.2, 0.3, 0.4, 0.5])
     assert pval is not None and pval < 0.05
+
+def test_penalized_wer_summarize() -> None:
+    pytest.importorskip("voice_lab.voices", reason="bench_eval_v1 requires private voice_lab")
+    pytest.importorskip("voiceai", reason="bench_eval_v1 requires private voiceai runtime")
+    from bench_eval_v1 import _summarize
 
     # Penalized WER includes empty/failed clip as 100% deletion penalty
     rows = [
@@ -288,6 +308,7 @@ def test_p0_eval_fixes_pause_leak_babble_and_studio_guard(tmp_path: pathlib.Path
     # Spoken numeric [pause:0.x] detection (while word "pause" alone stays False)
     assert compute_tag_read_aloud(["[pause:0.6]"], "Hold on.", "hold on zero point six") is True
     assert compute_tag_read_aloud(["[pause:0.5]"], "Hold on.", "hold on 0.5") is True
+    assert compute_tag_read_aloud(["[pause:0.5]"], "Hold on.", "hold on 10.5 seconds") is False
     assert compute_tag_read_aloud(["[pause:0.5]"], "Hold on.", "hold on point five") is True
     assert compute_tag_read_aloud(["[pause:0.5]"], "Hold on.", "pause hold on") is False
 
@@ -337,7 +358,6 @@ def _make_synthetic_eval_v1_run(
     rtf: float = 0.24,
     ttfa_raw_ms: float = 135.0,
     literal_fail_id: str | None = None,
-    extra_wer_override: dict[str, dict] | None = None,
 ) -> pathlib.Path:
     """Build a compact synthetic 120-row eval-v1 results.json for unit testing verify_v15_gate."""
     voices = [
@@ -459,8 +479,6 @@ def _make_synthetic_eval_v1_run(
                 "spectral_tilt_db": 10.5,
                 "error": None,
             }
-            if extra_wer_override and pid in extra_wer_override:
-                rec.update(extra_wer_override[pid])
             rows.append(rec)
         # 3 short_ack (18 total across 6 voices)
         for idx, phrase in ((15, "Okay, stop."), (16, "Let me speak."), (17, "Got it, thanks.")):
@@ -558,6 +576,7 @@ def test_verify_v15_gate_pass_fail_and_id_keyed_attribution(tmp_path: pathlib.Pa
         _find_bare_numeric_lists,
         evaluate_eval_v1_run,
         evaluate_gate_a,
+        evaluate_wave1,
         format_report,
         is_whisper_fire,
         verify_v15_gates,
@@ -628,6 +647,32 @@ def test_verify_v15_gate_pass_fail_and_id_keyed_attribution(tmp_path: pathlib.Pa
     assert ev_fail["gates"]["edge_vram"]["passed"] is False  # 500.0 is NOT < 500.0 + spill=True
     assert ev_fail["gates"]["edge_rtf_p50"]["passed"] is False
     assert ev_fail["gates"]["edge_ttfa_raw_p50_ms"]["passed"] is False
+
+    # Truncated runs and summary-only literal claims must not pass.
+    pass_payload = json.loads((pass_dir / "results.json").read_text(encoding="utf-8"))
+    trunc_dir = tmp_path / "run_truncated"
+    trunc_dir.mkdir()
+    trunc_payload = copy.deepcopy(pass_payload)
+    short_rows = [r for r in trunc_payload["results"] if r.get("bucket") == "short_ack"]
+    trunc_payload["results"] = [r for r in trunc_payload["results"] if r.get("bucket") != "short_ack"] + short_rows[:1]
+    (trunc_dir / "results.json").write_text(json.dumps(trunc_payload), encoding="utf-8")
+    ev_trunc = evaluate_eval_v1_run(trunc_dir)
+    assert ev_trunc["gates"]["short_ack_eos_runaway"]["passed"] is False
+    assert ev_trunc["gates"]["short_ack_eos_runaway"]["value"] == "0/1"
+
+    lit_dir = tmp_path / "run_no_literal_rows"
+    lit_dir.mkdir()
+    lit_payload = copy.deepcopy(pass_payload)
+    lit_payload["results"] = [r for r in lit_payload["results"] if r.get("bucket") != "literal_negative"]
+    lit_payload["summary"]["literal_retained"] = "18/18"
+    (lit_dir / "results.json").write_text(json.dumps(lit_payload), encoding="utf-8")
+    ev_lit = evaluate_eval_v1_run(lit_dir)
+    assert ev_lit["gates"]["integrity_literal_retained"]["passed"] is False
+    assert ev_lit["gates"]["integrity_literal_retained"]["value"] == "0/0"
+
+    assert evaluate_wave1({})["id_keyed_clean"] is False
+    assert evaluate_wave1({"wave1a": [0.1, 0.2]})["id_keyed_clean"] is False
+    assert evaluate_wave1({"wave1a": {"savannah_15": {"wespk": 0.61}}})["id_keyed_clean"] is True
 
     # 3) Gate A PASS & null-audiobox FAIL checks
     gate_a_pass = {

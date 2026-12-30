@@ -14,7 +14,7 @@ from typing import Any
 
 from build_space_deck import BLOCKED_PREFIXES, ZYPHRA_DEFAULT_VOICES
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 BLIND_DIR = REPO_ROOT / "data" / "voice_lab" / "eval_v1_runs" / "v15_wave3_podium_blind"
 BLIND_HTML = BLIND_DIR / "blind_room.html"
 BLIND_KEY = BLIND_DIR / "blind_key.json"
@@ -113,7 +113,7 @@ def main() -> None:
 
     # Ensure we always have a balanced set of 8 featured cards even if IDs differ slightly.
     feat_count = sum(1 for c in cards if c["featured"])
-    if feat_count < 6:
+    if feat_count < 8:
         for c in cards:
             if c["bucket"] == "expressive" and not c["featured"]:
                 c["featured"] = True

@@ -23,10 +23,10 @@ import base64
 import datetime as dt
 import io
 import json
-import math
 import pathlib
 import re
 import sys
+from collections import Counter
 from typing import Any
 
 import numpy as np
@@ -496,6 +496,17 @@ def _digit_groups(text: str) -> list[str]:
     return re.findall(r"\d+", clean)
 
 
+def _count_digit_hits(hyp_w: str, expect_digits: list[str]) -> int:
+    hyp_groups = Counter(g.lstrip("0") or "0" for g in _digit_groups(hyp_w))
+    hits = 0
+    for d in expect_digits:
+        key = str(d).lstrip("0") or "0"
+        if hyp_groups[key] > 0:
+            hits += 1
+            hyp_groups[key] -= 1
+    return hits
+
+
 def run_stress_tests(
     parakeet: ParakeetTranscribeCppASR,
     whisper: WhisperLocalASR,
@@ -654,9 +665,8 @@ def run_stress_tests(
                 if not empty:
                     sf.write(mdir / f"{p['id']}.wav", np.clip(audio, -1.0, 1.0), sr, subtype="PCM_16")
                     hyp_w = whisper.transcribe(audio, sr)
-                    hyp_digits = "".join(re.findall(r"\d+", re.sub(r",(?=\d{3}\b)", "", hyp_w)))
                     exp = p["expect_digits"]
-                    hits = sum(1 for d in exp if d in hyp_digits)
+                    hits = _count_digit_hits(hyp_w, exp)
                 else:
                     hyp_w, exp, hits = "", p["expect_digits"], 0
                 itn_recs.append({

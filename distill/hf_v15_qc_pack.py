@@ -12,16 +12,17 @@ Five surgical V1.5 fixes baked in:
      requires digit-sequence recall >= 95% AND normalized WER <= 0.15 for `adversarial` (keeps strict
      WER 0.0 on `short_ack`/`literal_negative`, <= 0.05 on `neutral`/`expressive`).
   2. **Anchor-Conditioned MECT at pack time:** Computes 192-d MECT on every clean neutral anchor.
-     Replaces clip self-MECT with that speaker's neutral anchor MECT at p=0.60 on `expressive` and
+     Replaces clip self-MECT with that speaker's neutral anchor MECT at p=1.00 on `expressive` and
      `short_ack`, and p=0.30 on `neutral`/`adversarial`/`literal_negative` (seed 20261227).
      (Avoids random noisy sibling collapse while fixing same-clip leakage!)
   3. **Kill [whisper]/expressive conditioning shortcut:** On 100% of clips containing inline `[...]`
      tags, sets `conditions = None` (mapped by `ZONOS3_finetuning/data.py` to all `unknown_ids`)
      so the LM cannot explain away `[whisper]` via loudness/fmax buckets.
-  4. **Cap 6 VoiceAI refs to <= 2,200 clips (~366/voice, <= 8% of final V1.5 mix)**, stratified
+  4. **Cap 6 VoiceAI refs to <= 2,200 base clips (~366/voice) before upsampling**, stratified
      across buckets (prioritizing [whisper], custom cues, short_ack, adversarial, literal_negative).
-  5. **short_ack tail-trim (-50 dBFS) + 2x upsampling** AND **2x `[whisper]` upsampling** so both
-     weak V1 buckets get strong balanced gradient share.
+     Because upsampling duplicates rows afterward, VoiceAI's share of the final mix can exceed 8%.
+  5. **short_ack tail-trim (-50 dBFS)** with no short_ack upsampling; non-whisper expressive 1.5x
+     and `[whisper]` 2.5x upsampling so weak V1 buckets get stronger balanced gradient share.
 
 Outputs uploaded to `${ZONOS3_STAGING_REPO}`:
   - `v15/v15_qc_report.json`
@@ -89,6 +90,9 @@ _SPOKEN_NUM_MAP = {
     "twenty": "20", "thirty": "30", "forty": "40", "fifty": "50", "sixty": "60",
     "seventy": "70", "eighty": "80", "ninety": "90",
 }
+_NUM_UNITS = {w: int(v) for w, v in _SPOKEN_NUM_MAP.items() if int(v) <= 19}
+_NUM_TENS = {w: int(v) for w, v in _SPOKEN_NUM_MAP.items() if 20 <= int(v) <= 90}
+_NUM_SCALES = {"thousand": 1000, "million": 1000000}
 _MONTH_MAP = {
     "jan": "1", "january": "1", "feb": "2", "february": "2", "mar": "3", "march": "3",
     "apr": "4", "april": "4", "may": "5", "jun": "6", "june": "6", "jul": "7", "july": "7",
@@ -102,6 +106,54 @@ def _normalize_text(text: str) -> str:
     text = re.sub(r"[^a-z0-9'\s]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
+
+
+def _parse_under_100(tokens: list[str], start: int) -> tuple[int | None, int]:
+    if start >= len(tokens):
+        return None, start
+    tok = tokens[start]
+    if tok in _NUM_TENS:
+        val = _NUM_TENS[tok]
+        nxt = start + 1
+        if nxt < len(tokens) and tokens[nxt] in _NUM_UNITS and 1 <= _NUM_UNITS[tokens[nxt]] <= 9:
+            val += _NUM_UNITS[tokens[nxt]]
+            nxt += 1
+        return val, nxt
+    if tok in _NUM_UNITS and _NUM_UNITS[tok] < 20:
+        return _NUM_UNITS[tok], start + 1
+    return None, start
+
+
+def _parse_under_1000(tokens: list[str], start: int) -> tuple[int | None, int]:
+    val, j = _parse_under_100(tokens, start)
+    if j < len(tokens) and tokens[j] == "hundred" and val is not None:
+        val *= 100
+        j += 1
+        if j < len(tokens) and tokens[j] == "and":
+            j += 1
+        rem, k = _parse_under_100(tokens, j)
+        if rem is not None:
+            val += rem
+            j = k
+        return val, j
+    return val, j
+
+
+def _parse_spoken_number(tokens: list[str], start: int) -> tuple[str | None, int]:
+    """Parse the longest valid English integer phrase at `start` (no digit-by-digit merge)."""
+    val, j = _parse_under_1000(tokens, start)
+    if val is None:
+        return None, start
+    while j < len(tokens) and tokens[j] in _NUM_SCALES:
+        val *= _NUM_SCALES[tokens[j]]
+        j += 1
+        if j < len(tokens) and tokens[j] == "and":
+            j += 1
+        rem, k = _parse_under_1000(tokens, j)
+        if rem is not None:
+            val += rem
+            j = k
+    return str(val), j
 
 
 def _normalize_for_itn_qc(text: str) -> str:
@@ -124,16 +176,35 @@ def _normalize_for_itn_qc(text: str) -> str:
     t = re.sub(r"\b(\d+)(?:st|nd|rd|th)\b", r"\1", t)
     # Remove filler words Whisper emits inconsistently on symbols
     drop_toks = {"dollars", "dollar", "euros", "euro", "pounds", "pound", "cents", "cent", "pence", "percent", "point", "dot", "dash", "slash", "number", "and", "o"}
-    toks = []
-    for tok in re.sub(r"[^a-z0-9\s]", " ", t).split():
+    raw_toks = re.sub(r"[^a-z0-9\s]", " ", t).split()
+    toks: list[str] = []
+    i = 0
+    while i < len(raw_toks):
+        tok = raw_toks[i]
+        num, j = _parse_spoken_number(raw_toks, i)
+        if num is not None:
+            toks.append(num)
+            if j < len(raw_toks) and raw_toks[j] == "point":
+                k = j + 1
+                frac: list[str] = []
+                while k < len(raw_toks):
+                    fv = _NUM_UNITS.get(raw_toks[k])
+                    if fv is None or fv > 9:
+                        break
+                    frac.append(str(fv))
+                    k += 1
+                if frac:
+                    toks.append("".join(frac))
+                    j = k
+            i = j
+            continue
+        i += 1
         if tok in drop_toks:
             continue
         if tok in _MONTH_MAP:
             toks.append(_MONTH_MAP[tok])
-        elif tok in _SPOKEN_NUM_MAP:
-            toks.append(_SPOKEN_NUM_MAP[tok])
-        elif tok in ("am", "a.m", "pm", "p.m"):
-            toks.append(tok.replace(".", ""))
+        elif tok in ("am", "pm"):
+            toks.append(tok)
         else:
             toks.append(tok)
     return " ".join(toks)
@@ -147,13 +218,35 @@ def _digit_groups(text: str) -> list[str]:
     return [g.lstrip("0") or "0" for g in groups if g]
 
 
+def _match_digit_group(expected: str, hyp_groups: list[str], used: list[bool]) -> bool:
+    for i in range(len(hyp_groups)):
+        if used[i]:
+            continue
+        acc = ""
+        for j in range(i, len(hyp_groups)):
+            if used[j]:
+                break
+            acc += hyp_groups[j]
+            if acc == expected:
+                for k in range(i, j + 1):
+                    used[k] = True
+                return True
+            if len(acc) >= len(expected):
+                break
+    return False
+
+
 def _digit_recall(ref: str, hyp: str) -> float:
     exp = _digit_groups(ref)
     if not exp:
         return 1.0
     hyp_norm = _normalize_for_itn_qc(hyp)
-    hyp_digits = "".join(re.findall(r"\d+", hyp_norm))
-    hits = sum(1 for d in exp if d in hyp_digits)
+    hyp_groups = _digit_groups(hyp_norm)
+    used = [False] * len(hyp_groups)
+    hits = 0
+    for g in sorted(exp, key=len, reverse=True):
+        if _match_digit_group(g, hyp_groups, used):
+            hits += 1
     return round(hits / len(exp), 4)
 
 

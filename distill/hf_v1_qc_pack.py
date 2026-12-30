@@ -195,6 +195,7 @@ def _evaluate_keep(
     literal_ok: bool | None,
     wespk: float | None,
     missing_anchor: bool,
+    asr_checked: bool = True,
 ) -> tuple[bool, list[str]]:
     reasons: list[str] = []
     bucket = row.get("bucket", "neutral")
@@ -217,7 +218,7 @@ def _evaluate_keep(
         reasons.append("missing_anchor")
 
     wer_limit = 0.0 if bucket in ("short_ack", "literal_negative") else MAX_WER_GENERAL
-    if wer_w > wer_limit:
+    if asr_checked and wer_w > wer_limit:
         reasons.append(f"wer_exceeded(w={wer_w:.3f})")
     if tag_leak:
         reasons.append("tag_read_aloud")
@@ -563,6 +564,7 @@ def run_qc(
             literal_ok=literal_ok,
             wespk=wespk_val,
             missing_anchor=missing_anc,
+            asr_checked=not pre_fail,
         )
         return {
             "row": r,

@@ -21,7 +21,6 @@ import os
 import pathlib
 import random
 import shutil
-import sys
 import tarfile
 import threading
 import time
@@ -68,6 +67,37 @@ def estimate_expected_seconds(plain_text: str) -> float:
 
 def check_runaway(plain_text: str, audio_s: float) -> bool:
     return bool(audio_s > 25.0 or audio_s > max(6.0, 3.0 * estimate_expected_seconds(plain_text)))
+
+
+def resolve_reference_cfg(row: dict[str, Any]) -> float:
+    """Honor the prompt row's reference_cfg; fall back only for legacy rows missing it."""
+    raw = row.get("reference_cfg")
+    if raw is None:
+        raw = 1.35 if row.get("speaker_type") == "voiceai_ref" else 1.0
+    return float(raw)
+
+
+def rows_done_ok(payload: dict[str, Any] | None, expected_total: int) -> bool:
+    """Validate a teacher phase/shard done sentinel before treating it as resumable."""
+    if not isinstance(payload, dict) or expected_total <= 0:
+        return False
+    return (
+        payload.get("total") == expected_total
+        and payload.get("completed") == expected_total
+        and int(payload.get("errors", 0)) == 0
+        and int(payload.get("tar_bytes", 0)) > 0
+        and not payload.get("anchor_failures")
+    )
+
+
+def anchors_done_ok(payload: dict[str, Any] | None, expected_total: int) -> bool:
+    if not isinstance(payload, dict) or expected_total <= 0:
+        return False
+    return (
+        payload.get("total") == expected_total
+        and not payload.get("failures")
+        and int(payload.get("wav_count", payload.get("total", -1))) == expected_total
+    )
 
 
 def map_eval_row_for_teacher(row: dict[str, Any]) -> dict[str, Any]:
@@ -125,36 +155,6 @@ def _tar_dir(src_dir: pathlib.Path, out_tar: pathlib.Path) -> int:
     return out_tar.stat().st_size
 
 
-def dry_run(staging_dir: pathlib.Path) -> dict[str, Any]:
-    eval_path = staging_dir / "eval" / "eval_v1.jsonl"
-    unseen_path = staging_dir / "prompts" / "v1_unseen_synth_150.jsonl"
-    exp_path = staging_dir / "prompts" / "v1_expansion_30k.jsonl"
-    eval_rows = [json.loads(l) for l in eval_path.read_text(encoding="utf-8").splitlines() if l.strip()]
-    unseen_rows = [json.loads(l) for l in unseen_path.read_text(encoding="utf-8").splitlines() if l.strip()]
-    exp_rows = [json.loads(l) for l in exp_path.read_text(encoding="utf-8").splitlines() if l.strip()]
-    shards = make_balanced_shards(exp_rows)
-    s0_buckets: dict[str, int] = {}
-    for r in shards[0]:
-        s0_buckets[r["bucket"]] = s0_buckets.get(r["bucket"], 0) + 1
-    est_raw_h = (len(exp_rows) * 4.66 + len(eval_rows) * 4.2 + len(unseen_rows) * 4.66) / 3600.0
-    return {
-        "dry_run": True,
-        "staging_repo": STAGING_REPO,
-        "eval_v1_count": len(eval_rows),
-        "unseen_count": len(unseen_rows),
-        "unseen_speakers": len({r["voice"] for r in unseen_rows}),
-        "v1_30k_count": len(exp_rows),
-        "v1_synth_speakers": len({r["voice"] for r in exp_rows if r["speaker_type"] == "voice_design"}),
-        "n_shards": len(shards),
-        "shard_sizes": [len(s) for s in shards],
-        "shard_0_buckets": s0_buckets,
-        "est_total_raw_hours": round(est_raw_h, 2),
-        "est_h200_hours_at_24h_per_h": round(est_raw_h / 24.0 + 0.10, 2),
-        "est_h200_usd": round((est_raw_h / 24.0 + 0.10) * H200_HOURLY_USD, 2),
-        "sample_eval_mapped": map_eval_row_for_teacher(eval_rows[0]),
-    }
-
-
 def run_live(args: argparse.Namespace) -> None:
     import numpy as np
     import soundfile as sf
@@ -177,11 +177,35 @@ def run_live(args: argparse.Namespace) -> None:
     remote_files = set(api.list_repo_files(repo_id=STAGING_REPO, repo_type="dataset"))
     print(f"[hf-teacher] staging repo has {len(remote_files)} files; gpu={torch.cuda.get_device_name(0)}", flush=True)
 
-    # 1. Check which phases are already complete (skip boot if everything done!)
-    eval_done = "teacher_eval_v1/done.json" in remote_files
-    unseen_done = "unseen_synth_150/done.json" in remote_files
-    anchors_done = "v1_teacher/synth_anchors.done.json" in remote_files
-    done_shards = {i for i in range(N_SHARDS) if f"v1_teacher/shard_{i:02d}.done.json" in remote_files}
+    def _remote_json(remote_path: str) -> dict[str, Any] | None:
+        if remote_path not in remote_files:
+            return None
+        try:
+            local = hf_hub_download(repo_id=STAGING_REPO, filename=remote_path, repo_type="dataset", token=token)
+            return json.loads(pathlib.Path(local).read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"[resume] ignoring invalid sentinel {remote_path}: {exc}", flush=True)
+            return None
+
+    # 1. Check which phases are already complete (validate sentinel contents + tar presence)
+    eval_done = (
+        "teacher_eval_v1/teacher_eval_v1.tar" in remote_files
+        and rows_done_ok(_remote_json("teacher_eval_v1/done.json"), 120)
+    )
+    unseen_done = (
+        "unseen_synth_150/unseen_synth_150.tar" in remote_files
+        and rows_done_ok(_remote_json("unseen_synth_150/done.json"), 150)
+    )
+    anchors_done = (
+        "v1_teacher/synth_anchors.tar" in remote_files
+        and anchors_done_ok(_remote_json("v1_teacher/synth_anchors.done.json"), 120)
+    )
+    done_shards = {
+        i
+        for i in range(N_SHARDS)
+        if f"v1_teacher/shard_{i:02d}.tar" in remote_files
+        and rows_done_ok(_remote_json(f"v1_teacher/shard_{i:02d}.done.json"), SHARD_SIZE)
+    }
     print(f"[hf-teacher] resume state: eval={eval_done} unseen={unseen_done} anchors={anchors_done} shards={sorted(done_shards)}", flush=True)
     if eval_done and unseen_done and anchors_done and len(done_shards) == N_SHARDS:
         print("[hf-teacher] ALL phases already complete!", flush=True)
@@ -239,6 +263,9 @@ def run_live(args: argparse.Namespace) -> None:
             engine.register_voice(vname, v_obj)
             voices_cache[vname] = v_obj
     print(f"[hf-teacher] registered {len(voices_cache)} VoiceAI ref voices", flush=True)
+    missing_refs = sorted(set(refs_meta) - set(voices_cache))
+    if missing_refs:
+        raise RuntimeError(f"[hf-teacher] missing VoiceAI ref WAVs: {missing_refs}")
 
     def _upload_file(local_path: pathlib.Path, remote_path: str, msg: str) -> None:
         for attempt in range(3):
@@ -315,6 +342,11 @@ def run_live(args: argparse.Namespace) -> None:
         stop = threading.Event()
         stats = {"completed": 0, "clean": 0, "runaways": 0, "empties": 0, "errors": 0, "codes": 0, "clean_s": 0.0}
         manifest_lines: list[str] = []
+        missing_voices = sorted({str(r["voice"]) for r in rows if r["voice"] not in voices_cache})
+        if missing_voices:
+            raise RuntimeError(
+                f"[{label}] missing registered anchors for {len(missing_voices)} voices: {missing_voices[:10]}"
+            )
 
         def _one(row: dict[str, Any]) -> None:
             if stop.is_set():
@@ -323,14 +355,15 @@ def run_live(args: argparse.Namespace) -> None:
             t_r = time.monotonic()
             rid: str | None = None
             try:
-                voices = [voices_cache[row["voice"]]] if row["voice"] in voices_cache else ()
+                voices = [voices_cache[row["voice"]]]
+                reference_cfg = resolve_reference_cfg(row)
                 stream = engine.speak(
                     row["teacher_text"],
                     voices=voices,
                     instructions=row.get("instructions") or None,
                     pauses=True,
                     language="en",
-                    reference_cfg=1.35 if voices else None,
+                    reference_cfg=reference_cfg,
                     instruction_cfg=row.get("instruction_cfg"),
                     tag_cfg=row.get("tag_cfg"),
                 )
@@ -358,6 +391,7 @@ def run_live(args: argparse.Namespace) -> None:
                         has_codes = True
                 meta = {
                     **row,
+                    "reference_cfg": reference_cfg,
                     "audio": f"{pid}.flac",
                     "codes": f"{pid}.codes.npy" if has_codes else None,
                     "sample_rate": 44100,
@@ -414,12 +448,20 @@ def run_live(args: argparse.Namespace) -> None:
             "synth_h_per_gpu_h": round(clean_h / (el / 3600.0), 2),
         }
 
+    def _assert_complete(res: dict[str, Any], label: str) -> None:
+        if int(res.get("errors", 0)) != 0 or int(res.get("completed", 0)) != int(res.get("total", -1)):
+            raise RuntimeError(
+                f"[{label}] incomplete teacher phase: completed={res.get('completed')}/{res.get('total')} "
+                f"errors={res.get('errors')}"
+            )
+
     # --- Phase A: 120-clip 61B Teacher eval-v1 ceiling ---
     if not eval_done:
         eval_src = [json.loads(l) for l in (staging / "eval" / "eval_v1.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
         eval_rows = [map_eval_row_for_teacher(r) for r in eval_src]
         d = work_root / "teacher_eval_v1"
         res = _synth_rows(eval_rows, d, "teacher_eval_v1")
+        _assert_complete(res, "teacher_eval_v1")
         tar_p = tars_root / "teacher_eval_v1.tar"
         tar_b = _tar_dir(d, tar_p)
         _upload_file(tar_p, "teacher_eval_v1/teacher_eval_v1.tar", "upload teacher_eval_v1.tar")
@@ -438,7 +480,10 @@ def run_live(args: argparse.Namespace) -> None:
         d = work_root / "unseen_synth_150"
         anc_dir = d / "synth_anchors"
         anc_fail = _synth_anchors(u_spks, anc_dir, "unseen_anchors")
+        if anc_fail:
+            raise RuntimeError(f"[unseen_anchors] anchor failures: {anc_fail[:10]}")
         res = _synth_rows(u_rows, d, "unseen_synth_150")
+        _assert_complete(res, "unseen_synth_150")
         res["anchor_failures"] = anc_fail
         tar_p = tars_root / "unseen_synth_150.tar"
         tar_b = _tar_dir(d, tar_p)
@@ -455,26 +500,56 @@ def run_live(args: argparse.Namespace) -> None:
     exp_rows = [json.loads(l) for l in (staging / "prompts" / "v1_expansion_30k.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     v1_spks = {r["voice"]: r["voice_description"] for r in exp_rows if r.get("speaker_type") == "voice_design" and r.get("voice_description")}
     anc_dir = work_root / "v1_synth_anchors"
+    anchors_done = anchors_done and anchors_done_ok(
+        _remote_json("v1_teacher/synth_anchors.done.json"), len(v1_spks)
+    )
     if not anchors_done:
         anc_fail = _synth_anchors(v1_spks, anc_dir, "v1_anchors")
+        if anc_fail:
+            raise RuntimeError(f"[v1_anchors] anchor failures: {anc_fail[:10]}")
         tar_p = tars_root / "synth_anchors.tar"
         tar_b = _tar_dir(anc_dir, tar_p)
         _upload_file(tar_p, "v1_teacher/synth_anchors.tar", "upload v1 synth_anchors.tar")
         done_p = tars_root / "synth_anchors.done.json"
-        done_p.write_text(json.dumps({"total": len(v1_spks), "failures": anc_fail, "tar_bytes": tar_b}, indent=2) + "\n", encoding="utf-8")
+        done_p.write_text(
+            json.dumps(
+                {
+                    "total": len(v1_spks),
+                    "wav_count": len(v1_spks) - len(anc_fail),
+                    "failures": anc_fail,
+                    "tar_bytes": tar_b,
+                },
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         _upload_file(done_p, "v1_teacher/synth_anchors.done.json", "mark v1 synth_anchors done")
         tar_p.unlink(missing_ok=True)
-        if len(anc_fail) > 6:
-            raise RuntimeError(f"Too many V1 anchor failures: {anc_fail[:10]}")
     else:
         local_tar = hf_hub_download(repo_id=STAGING_REPO, filename="v1_teacher/synth_anchors.tar", repo_type="dataset", token=token)
         anc_dir.mkdir(parents=True, exist_ok=True)
         with tarfile.open(local_tar, "r") as tf:
             tf.extractall(anc_dir)
-        _synth_anchors(v1_spks, anc_dir, "v1_anchors_reload")
+        missing_anchor_wavs = [sid for sid in v1_spks if not (anc_dir / f"{sid}.wav").is_file()]
+        if missing_anchor_wavs:
+            raise RuntimeError(
+                f"[v1_anchors_reload] sentinel/tar incomplete; missing {len(missing_anchor_wavs)} "
+                f"anchor wavs: {missing_anchor_wavs[:10]}"
+            )
+        reload_fail = _synth_anchors(v1_spks, anc_dir, "v1_anchors_reload")
+        if reload_fail:
+            raise RuntimeError(f"[v1_anchors_reload] anchor failures: {reload_fail[:10]}")
 
     # --- Phase D: 12 balanced shards x 2,500 = 30,000 clips with background upload ---
     shards = make_balanced_shards(exp_rows)
+    done_shards = {
+        idx
+        for idx in done_shards
+        if idx < len(shards)
+        and f"v1_teacher/shard_{idx:02d}.tar" in remote_files
+        and rows_done_ok(_remote_json(f"v1_teacher/shard_{idx:02d}.done.json"), len(shards[idx]))
+    }
     upload_pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
     pending_uploads: list[tuple[str, concurrent.futures.Future]] = []
 
@@ -501,6 +576,7 @@ def run_live(args: argparse.Namespace) -> None:
                 break
             sdir = work_root / f"shard_{idx:02d}"
             res = _synth_rows(srows, sdir, f"shard_{idx:02d}")
+            _assert_complete(res, f"shard_{idx:02d}")
             # Shard 0 throughput & quality gate!
             if idx == 0:
                 comp = max(1, res["completed"])
@@ -514,9 +590,9 @@ def run_live(args: argparse.Namespace) -> None:
                 )
                 res["shard0_gate_ok"] = gate_ok
                 print(f"[shard0-gate] ok={gate_ok} h/GPU-h={res['synth_h_per_gpu_h']} run_f={run_f:.4f} emp_f={emp_f:.4f} err={res['errors']}", flush=True)
-                _pack_upload_and_clean(idx, sdir, res)
                 if not gate_ok:
                     raise RuntimeError(f"SHARD 0 GATE FAILED: {json.dumps(res)}")
+                _pack_upload_and_clean(idx, sdir, res)
                 continue
             fut = upload_pool.submit(_pack_upload_and_clean, idx, sdir, res)
             pending_uploads.append((f"shard_{idx:02d}", fut))

@@ -543,10 +543,21 @@ def main() -> None:
     # Pick winning expressive temp (prefer exp=0.35 only if WER <= 0.05 & WeSpk drop <= 0.02 & DR improves meaningfully)
     u25 = temp_ab_arms["t025_uniform"]
     e35 = temp_ab_arms["t025_exp035"]
+    u25_wer = u25.get("expressive_wer_whisper_mean")
+    e35_wer = e35.get("expressive_wer_whisper_mean")
+    u25_wespk = u25.get("expressive_wespk_mean")
+    e35_wespk = e35.get("expressive_wespk_mean")
+    u25_dr = u25.get("expressive_rms_dr_mean")
+    e35_dr = e35.get("expressive_rms_dr_mean")
     use_exp035 = bool(
-        (e35["expressive_wer_whisper_mean"] or 1.0) <= max(0.05, float(u25["expressive_wer_whisper_mean"] or 0.0) + 0.01)
-        and (float(e35["expressive_wespk_mean"] or 0.0) >= float(u25["expressive_wespk_mean"] or 0.0) - 0.02)
-        and (float(e35["expressive_rms_dr_mean"] or 0.0) >= float(u25["expressive_rms_dr_mean"] or 0.0) + 0.5)
+        e35_wer is not None
+        and float(e35_wer) <= max(0.05, (float(u25_wer) + 0.01) if u25_wer is not None else 0.05)
+        and e35_wespk is not None
+        and u25_wespk is not None
+        and float(e35_wespk) >= float(u25_wespk) - 0.02
+        and e35_dr is not None
+        and u25_dr is not None
+        and float(e35_dr) >= float(u25_dr) + 0.5
     )
     winning_exp_temp = 0.35 if use_exp035 else None
 

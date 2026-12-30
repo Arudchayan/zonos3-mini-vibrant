@@ -153,6 +153,13 @@ python benchmarks/generate_release_figures.py                # regenerate assets
 python repro/VERIFY_CHECKSUMS.py --sums repro/HF_SNAPSHOT_SHA256SUMS.txt --model-root . --allow-missing
 ```
 
+Offline test suite (public dependencies; tests needing private workstation data/modules report `SKIPPED`):
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m pytest -q
+```
+
 See **[`repro/REPRODUCE.md`](repro/REPRODUCE.md)** for full HF snapshot verification, `zonos3-lean` timing flags, and which historical training/evaluation scripts require external dependencies or non-redistributed CC-BY-4.0 datasets.
 
 ---

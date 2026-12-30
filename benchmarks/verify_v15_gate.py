@@ -345,12 +345,9 @@ def evaluate_eval_v1_run(run_path: pathlib.Path | str) -> dict[str, Any]:
         sr = int(row.get("sample_rate") or 44100)
         wav_path = _resolve_wav_path(row.get("raw_wav"), run_dir)
         if ok_row and wav_path is not None:
-            try:
-                audio_arr, sr = sf.read(wav_path, dtype="float32", always_2d=False)
-                if audio_arr.ndim == 2:
-                    audio_arr = audio_arr.mean(axis=1)
-            except Exception:
-                audio_arr = None
+            audio_arr, sr = sf.read(wav_path, dtype="float32", always_2d=False)
+            if audio_arr.ndim == 2:
+                audio_arr = audio_arr.mean(axis=1)
         babble_text_dual = compute_babble_or_runaway(
             plain,
             hyp_w,
@@ -401,7 +398,7 @@ def evaluate_eval_v1_run(run_path: pathlib.Path | str) -> dict[str, Any]:
     n_short_ack = len(short_ack_by_id)
     short_ack_eos = sum(1 for v in short_ack_by_id.values() if v["eos_runaway"])
     short_ack_eos_pass = (
-        n_short_ack > 0
+        n_short_ack == SHORT_ACK_EXPECTED_TOTAL
         and short_ack_eos <= SHORT_ACK_MAX_EOS_RUNAWAY
         and (short_ack_eos / n_short_ack) <= (SHORT_ACK_MAX_EOS_RUNAWAY / SHORT_ACK_EXPECTED_TOTAL + 1e-9)
     )
@@ -467,7 +464,7 @@ def evaluate_eval_v1_run(run_path: pathlib.Path | str) -> dict[str, Any]:
     tag_read_aloud_count = len(tag_leak_by_id)
     lit_ok = sum(1 for v in literal_by_id.values() if v["retained"])
     lit_tot = len(literal_by_id)
-    literal_retained_str = f"{lit_ok}/{lit_tot}" if lit_tot > 0 else str(summary.get("literal_retained") or "0/0")
+    literal_retained_str = f"{lit_ok}/{lit_tot}"
 
     all_refs = [str(r.get("plain_text") or "") for r in results]
     wer_parakeet = (
@@ -821,8 +818,9 @@ def evaluate_wave1(wave1_payload: dict[str, Any]) -> dict[str, Any]:
                 "keys": sorted(str(k) for k in val.keys()),
                 "n_entries": len(val),
             }
+    has_id_keyed_sections = any(isinstance(v, dict) and len(v) > 0 for v in wave1_payload.values())
     return {
-        "id_keyed_clean": len(bare_lists) == 0,
+        "id_keyed_clean": len(bare_lists) == 0 and has_id_keyed_sections,
         "bare_numeric_lists": bare_lists,
         "sections": sections_summary,
     }

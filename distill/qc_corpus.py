@@ -11,10 +11,8 @@ Example (local smoke check on R5 Ming-3.0 44.1 kHz clips):
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import pathlib
-import random
 import sys
 from typing import Any
 
@@ -30,8 +28,6 @@ from eval_v1_metrics import (  # noqa: E402
     WhisperLocalASR,
     compute_clause_or_repeat_drop,
     compute_literal_word_retained,
-    compute_lufs,
-    compute_soft_breath_floor_ratio,
     compute_tag_read_aloud,
     cosine_similarity,
     resample_audio,
@@ -78,12 +74,15 @@ def evaluate_clip_keep(
         reasons.append("tag_read_aloud")
     if drop:
         reasons.append("clause_or_repeat_drop")
-    if literal_ok is False:
+    if literal_ok is False or (bucket == "literal_negative" and literal_ok is not True):
         reasons.append("literal_word_missing")
-    if require_speaker_sim and row.get("speaker_type", "voiceai_ref") == "voiceai_ref" and wespk is not None:
-        floor = MIN_WESPK_EXPRESSIVE if bucket == "expressive" else MIN_WESPK_NEUTRAL
-        if wespk < floor:
-            reasons.append(f"low_wespk({wespk:.3f}<{floor:.2f})")
+    if require_speaker_sim and row.get("speaker_type", "voiceai_ref") == "voiceai_ref":
+        if wespk is None:
+            reasons.append("missing_wespk")
+        else:
+            floor = MIN_WESPK_EXPRESSIVE if bucket == "expressive" else MIN_WESPK_NEUTRAL
+            if wespk < floor:
+                reasons.append(f"low_wespk({wespk:.3f}<{floor:.2f})")
     return (len(reasons) == 0), reasons
 
 

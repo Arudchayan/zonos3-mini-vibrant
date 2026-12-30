@@ -77,12 +77,13 @@ def align_and_score_parity(ref: np.ndarray, deg: np.ndarray, sr: int = 44100, ma
     w = min(n_common, sr * 4)
     rw = r[:w] - np.mean(r[:w])
     dw = d[:w] - np.mean(d[:w])
-    nfft = 1 << int(math.ceil(math.log2(max(2, w * 2))))
+    eff_max_lag = max(0, min(max_lag, w - 1))
+    nfft = 1 << int(math.ceil(math.log2(max(2, w + eff_max_lag))))
     xcorr = np.fft.irfft(np.fft.rfft(rw, nfft) * np.conj(np.fft.rfft(dw, nfft)), nfft)
-    pos = xcorr[: max_lag + 1]
-    neg = xcorr[nfft - max_lag :]
+    pos = xcorr[: eff_max_lag + 1]
+    neg = xcorr[nfft - eff_max_lag :] if eff_max_lag else np.empty(0, dtype=xcorr.dtype)
     candidates = np.concatenate([neg, pos])
-    lag = int(np.argmax(candidates)) - max_lag  # positive => shift d right relative to r
+    lag = int(np.argmax(candidates)) - eff_max_lag  # positive => shift d right relative to r
 
     if lag > 0:
         ra = r[lag:]
@@ -167,6 +168,13 @@ def decode_and_verify(
     if ref.ndim == 2:
         ref = ref.mean(axis=1)
     metrics = align_and_score_parity(ref, deg, sr=sr)
+    if not metrics.get("ok", True):
+        return {
+            "ok": False,
+            "codes_shape": list(codes.shape),
+            "delayed_shape": list(delayed.shape),
+            **metrics,
+        }
 
     from eval_v1_metrics import WeSpeakerVerifier, cosine_similarity
 

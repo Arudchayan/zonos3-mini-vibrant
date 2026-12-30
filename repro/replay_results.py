@@ -33,6 +33,7 @@ def check_adapter() -> None:
         ("expressive.61b_acting", "[dramatic pause] test"),
     ]
     spks = sorted(inner["delivery"]["by_speaker"].keys())
+    pairs = 0
     bad_full = bad_inner = 0
     for spk in spks:
         for did, txt in dirs:
@@ -40,12 +41,18 @@ def check_adapter() -> None:
             exp = inner[s_set]["by_speaker"][spk][short]
             got_f = tsa.build_tag_steering(txt, speaker=spk, calibration=cal, enable_urgent_shout=True)["controls"][did]
             got_i = tsa.build_tag_steering(txt, speaker=spk, calibration=inner, enable_urgent_shout=True)["controls"][did]
+            pairs += 1
             if abs(got_f - exp) > 1e-6:
                 bad_full += 1
             if abs(got_i - exp) > 1e-6:
                 bad_inner += 1
-    assert bad_full == 0 and bad_inner == 0, f"Adapter mismatches: full={bad_full}/30 inner={bad_inner}/30"
-    print(f"Adapter 30-pair check: PASS (full={bad_full}/30 mismatches, inner={bad_inner}/30 mismatches, Wyatt whisper=1.25)")
+    assert pairs == 30, f"Expected 30 adapter calibration pairs, ran {pairs}"
+    assert bad_full == 0 and bad_inner == 0, f"Adapter mismatches: full={bad_full}/{pairs} inner={bad_inner}/{pairs}"
+    wyatt_whisper = inner["delivery"]["by_speaker"]["Wyatt_en-American_M_1"]["whisper"]
+    print(
+        f"Adapter {pairs}-pair check: PASS (full={bad_full}/{pairs} mismatches, "
+        f"inner={bad_inner}/{pairs} mismatches, Wyatt whisper={wyatt_whisper})"
+    )
 
 
 def replay_public_subsets() -> None:

@@ -519,12 +519,11 @@ def unblind_podium_answers(
         by_prompt_id[pid] = rec
         by_bucket_recs.setdefault(bucket, []).append(rec)
 
-        if bucket == "expressive" or cue_val is not None:
-            if bucket == "expressive":
-                n_expressive_total += 1
+        if bucket == "expressive":
+            n_expressive_total += 1
             ck = cue_val if cue_val is not None else "unrated"
             cue_counts[ck] += 1
-            if cue_val is not None and bucket == "expressive":
+            if cue_val is not None:
                 n_expressive_rated += 1
             for eng in top_engines:
                 if eng in cue_by_top_engine:
