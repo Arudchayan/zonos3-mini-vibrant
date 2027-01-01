@@ -1,3 +1,17 @@
+# V1.5.4 · Matched evaluation and technical report
+
+The V1.5 weights, dataset and showcase audio are unchanged. This report revision adds three controlled comparisons.
+
+- **Stock and V1.5.** Across 400 pairs, word errors fell from 166 to 130 over 3,920 reference words. Two short replies accounted for 27 of the 36 fewer errors. The corpus WER change was −0.92 percentage points (95% interval [−2.34, +0.13]). WeSpeaker fell by 0.035 [−0.060, −0.013]. All four quality-prediction intervals included zero.
+- **Codec supervision.** On the same 674 validation sources, each pilot scored better on its own target format. The original loss curves cannot establish an intrinsic advantage.
+- **Teacher guidance.** Across 200 pairs, reducing CFG from 1.35 to 1.0 changed corpus WER from 1.87% to 1.55% (95% interval for the change [−0.80, +0.09] percentage points). Speaker similarity fell while UTMOS22 and both Audiobox predictions rose.
+
+[Methods and limitations](https://github.com/Arudchayan/zonos3-mini-vibrant/blob/v1.5.4/repro/V15_EXPERIMENTS.md) · [Numeric replay](https://github.com/Arudchayan/zonos3-mini-vibrant/blob/v1.5.4/repro/v15_experiments.py)
+
+The arXiv source bundle is a local build artifact. No arXiv submission is implied.
+
+## Earlier releases
+
 ## V1.5 report correction
 
 The [revised report](PAPER.md) supersedes the interpretation and estimates below. Excluding undefined periodicity gives a tag by steering interaction of −0.271 on 47 complete items (95% speaker-bootstrap interval [−0.392, −0.134]). The 4 GB laptop measurements cover inference. The final training run used an A100 80 GB. Model files and historical tags are unchanged.

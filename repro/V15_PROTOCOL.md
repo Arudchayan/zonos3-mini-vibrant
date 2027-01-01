@@ -1,6 +1,6 @@
 # V1.5 comparison protocol
 
-These experiments are planned. No scores from them enter the current report.
+The [original design](https://github.com/Arudchayan/zonos3-mini-vibrant/blob/7c14f86668ff9288e059033fd084bd44ce685e1a/repro/V15_PROTOCOL.md) was frozen before scoring. Compare the protocol below with the [execution record](V15_EXPERIMENTS.md).
 
 ## 1. Matched Stock and V1.5 comparison
 

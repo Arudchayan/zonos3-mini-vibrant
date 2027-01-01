@@ -1,4 +1,4 @@
-# Reproducing ZONOS3-Mini-Vibrant (`v1.5.3`)
+# Reproducing ZONOS3-Mini-Vibrant (V1.5 weights, report v1.5.4)
 
 This guide separates workflows that run cleanly in a **fresh public checkout** (zero private modules or workstation paths) from **local inference**, **custom timing benchmarks**, and **full retraining**.
 
@@ -149,3 +149,7 @@ Some historical scripts are archived in this repo for transparency rather than d
 
 - **Evaluation runners** (`benchmarks/bench_eval_v1.py`, `benchmarks/verify_v15_gate.py`, `benchmarks/score_v1_suite.py`, `benchmarks/run_wave3*.py`) import private workstation modules (`voiceai`, `voice_lab`, `utils`) and expect local `data/voice_lab/eval_v1_runs/` directories. Use `repro/replay_results.py` to inspect published JSON outputs without those dependencies.
 - **Training scripts** (`distill/modal_v15_train_export.py`) expect the 20,414-row upsampled `v15_synth_balanced.pt` plus the non-redistributed CC-BY-4.0 real-human pack (`v15_real_human_ccby.pt` from `LibriTTS-R` and `HiFi-TTS`). The public dataset [`ArudchayanMAN/zonos3-vibrant-zac1`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1) ships the **16,304 deduplicated unique synthetic rows** (`v15_synth_dedup_16304.pt`). Reproducing the exact V1.5 training mix requires re-applying the upsampling counts recorded in `benchmarks/results/v15_pack_report.json` (`+2,649` expressive, `+1,461` whisper) and building the real-human slice directly from upstream CC-BY-4.0 `LibriTTS-R` and `HiFi-TTS`.
+
+## Targeted V1.5 experiments
+
+Run `python repro/v15_experiments.py` with NumPy to recompute all three summaries from numeric observations. The [execution record](V15_EXPERIMENTS.md) describes the original software and inputs.

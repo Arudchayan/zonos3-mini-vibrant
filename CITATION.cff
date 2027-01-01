@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use ZONOS3-Mini-Vibrant in your work, please cite it using this metadata."
 title: "ZONOS3-Mini-Vibrant: Direct Codec-Token Distillation and Activation Steering for Resource-Constrained Text-to-Speech"
 type: software
-version: "1.5.3"
-date-released: "2026-12-28"
+version: "1.5.4"
+date-released: "2027-01-01"
 license: "Apache-2.0"
 authors:
   - family-names: "Pirabaharan"

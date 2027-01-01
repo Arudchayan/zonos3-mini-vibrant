@@ -10,7 +10,7 @@
 <body>
 <header class="wrap header">
   <div>
-    <div class="eyebrow">ZONOS3-Mini-Vibrant · v1.5.3 · 44.1 kHz</div>
+    <div class="eyebrow">ZONOS3-Mini-Vibrant · report v1.5.4 · 44.1 kHz</div>
     <h1>Side-by-Side Audio Showcase</h1>
     <p class="sub">
       Hear a <b>633 MiB</b> distilled edge GGUF + <b>25 KB</b> Layer-9 steering bundle directly against
@@ -25,22 +25,23 @@
   </nav>
 </header>
 
-<section class="wrap stats-strip" aria-label="Headline metrics">
+<p class="wrap">The figures below come from separate benchmarks. In 400 matched pairs, 27 of the 36 fewer word errors came from two short replies. The 95% interval for the corpus WER change includes zero. <a href="https://github.com/Arudchayan/zonos3-mini-vibrant/blob/v1.5.4/repro/V15_EXPERIMENTS.md" target="_blank" rel="noopener noreferrer">Methods and results</a></p>
+<section class="wrap stats-strip" aria-label="Benchmark results">
   <div class="stat-box">
-    <div class="stat-val accent">+0.087 / +0.052</div>
-    <div class="stat-lbl">Unsteered CE / WeSpk vs Stock Mini (EmergentTTS, n=180)</div>
+    <div class="stat-val accent">4.23% → 3.32%</div>
+    <div class="stat-lbl">Corpus WER · Stock to unsteered V1.5 (400 pairs)</div>
   </div>
   <div class="stat-box">
-    <div class="stat-val accent">−8.74 dB</div>
-    <div class="stat-lbl">Paired steered vs unsteered band ratio (1 sent. ×20)</div>
+    <div class="stat-val accent">−0.035</div>
+    <div class="stat-lbl">WeSpeaker change · V1.5 minus Stock (400 pairs)</div>
   </div>
   <div class="stat-box">
     <div class="stat-val">0.22–0.26×</div>
-    <div class="stat-lbl">RTF p50 · 128–143 ms TTFA (RTX 3050 4 GB)</div>
+    <div class="stat-lbl">RTF p50 · 128–143 ms TTFA p50 (RTX 3050 4 GB, 0/3 gate passes)</div>
   </div>
   <div class="stat-box">
     <div class="stat-val">−0.225</div>
-    <div class="stat-lbl">WeSpeaker change with steering (same 20 whisper pairs)</div>
+    <div class="stat-lbl">WeSpeaker change with steering (1 whisper prompt × 20 voices)</div>
   </div>
 </section>
 

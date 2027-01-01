@@ -31,9 +31,13 @@ This dataset card documents the **scrubbed, synthetic-only** portion of the V1.5
 
 ---
 
+## Relationship to the evaluation
+
+The [v1.5.4 report and numeric results](https://github.com/Arudchayan/zonos3-mini-vibrant/releases/tag/v1.5.4) cover the same V1.5 weights. The 674 validation sources in the codec control come from the separate 8,422-clip pilot. The matched checkpoint comparison used 20 reference voices. The evaluation recordings are excluded from this synthetic training release.
+
 ## Corpus Summary (Verified From Raw Reports)
 
-Sources: [`v15_qc_report.json`](v15_qc_report.json), [`v15_pack_report.json`](v15_pack_report.json), [`steer_v15_report.json`](steer_v15_report.json), and [`v15_real_human_pack.json`](v15_real_human_pack.json).
+Sources: [`v15_qc_report.json`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1/blob/main/v15_qc_report.json), [`v15_pack_report.json`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1/blob/main/v15_pack_report.json), [`steer_v15_report.json`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1/blob/main/steer_v15_report.json), and [`v15_real_human_pack.json`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1/blob/main/v15_real_human_pack.json).
 
 | Stage | Count | Hours | Speakers | Notes |
 |---|---:|---:|---:|---|
@@ -45,12 +49,12 @@ Sources: [`v15_qc_report.json`](v15_qc_report.json), [`v15_pack_report.json`](v1
 
 ### Note on the `4,110` Duplicate Rows
 
-In [`v15_pack_report.json`](v15_pack_report.json), packing added:
+In [`v15_pack_report.json`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1/blob/main/v15_pack_report.json), packing added:
 - `expressive_upsampled_added`: **`2,649`**
 - `whisper_upsampled_added`: **`1,461`**
 - Total upsampled duplicates: `2,649 + 1,461 = ` **`4,110`**
 
-Accordingly, `steer_v15_report.json` deduplicates the `20,414` training rows back down to **`16,304` unique examples** (`raw_examples=20414`, `deduped_unique_examples=16304`, `duplicates_removed=4110`) before extracting steering directions so no prompt/speaker pair is double-weighted. **For downstream public dataset releases, publish the `16,304` deduplicated unique rows** (with an optional `sample_weight` or upsampling recipe note).
+Accordingly, `steer_v15_report.json` deduplicates the `20,414` training rows back down to **`16,304` unique examples** (`raw_examples=20414`, `deduped_unique_examples=16304`, `duplicates_removed=4110`) before extracting steering directions so that the upsampling copies do not contribute extra weight.
 
 ### Bucket Breakdown
 
@@ -126,4 +130,4 @@ Exact thresholds applied across all `26,250` raw synthetic candidates:
 | `Seed-TTS-eval` / `Common Voice` / `LibriSpeech test.clean` | Eval-only upstream | Various | **Strictly excluded** (eval only; all 20 `real_human_20` speaker IDs excluded from training) |
 | `Expresso` / `ESD` | — | CC-BY-NC | **Strictly excluded** |
 
-See [`PRIVACY_SCRUB_AUDIT.md`](PRIVACY_SCRUB_AUDIT.md) for the exact allow/deny audit rules. This repository includes the full Apache License 2.0 text in [`LICENSE`](LICENSE) and upstream attribution in [`NOTICE`](NOTICE).
+See [`PRIVACY_SCRUB_AUDIT.md`](PRIVACY_SCRUB_AUDIT.md) for the exact allow/deny audit rules. This repository includes the full Apache License 2.0 text in [`LICENSE`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1/blob/main/LICENSE) and upstream attribution in [`NOTICE`](https://huggingface.co/datasets/ArudchayanMAN/zonos3-vibrant-zac1/blob/main/NOTICE).
