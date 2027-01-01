@@ -1,7 +1,7 @@
 """Pure NumPy/SciPy acoustic voicing, periodicity, and whisper DSP metrics.
 
 Metrics (all computed at 16 kHz mono on speech-active frames):
-  - `voiced_frac`: YIN CMNDF (`min d'(tau) < 0.15`, F0 70-350 Hz) voiced frame fraction.
+  - `voiced_frac`: YIN CMNDF (`min d'(tau) < 0.15`, F0 70-350 Hz) voiced frame fraction, or None without active frames.
   - `hnr_db`: Boersma (1993) autocorrelation HNR `10 * log10(r_max / (1 - r_max))`, median over active frames.
   - `cpp_db`: Hillenbrand (1994) Cepstral Peak Prominence (dB above linear regression of log-power real cepstrum over quefrencies `1/350..1/70 s`), median over active frames.
   - `band_ratio_db`: `10 * log10(E_<1kHz / E_1-4kHz)` computed over whole-utterance Welch/FFT power spectrum.
@@ -113,7 +113,7 @@ def compute_voicing_metrics(wav: np.ndarray, sr: int, lufs_fn=None) -> dict[str,
     if x.size < 640:
         return {
             "active_frames": 0,
-            "voiced_frac": 0.0,
+            "voiced_frac": None,
             "hnr_db": None,
             "cpp_db": None,
             "band_ratio_db": None,
@@ -174,7 +174,7 @@ def compute_voicing_metrics(wav: np.ndarray, sr: int, lufs_fn=None) -> dict[str,
     if not yin_mins:
         return {
             "active_frames": 0,
-            "voiced_frac": 0.0,
+            "voiced_frac": None,
             "hnr_db": None,
             "cpp_db": None,
             "band_ratio_db": round(band_ratio_db, 3),

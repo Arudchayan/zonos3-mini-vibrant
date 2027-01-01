@@ -214,7 +214,7 @@ def log_scale(val: float, d0: float, d1: float, r0: float, r1: float) -> float:
 
 
 # ---------------------------------------------------------------------------
-# Figure 1: Training & Validation Loss Curves + Causal Raw-vs-Reencoded Floor
+# Figure 1: Training & Validation Loss Curves + Pilot Comparison
 # ---------------------------------------------------------------------------
 def build_fig1() -> str:
     v15 = load_json("v15_train_summary.json")
@@ -223,8 +223,8 @@ def build_fig1() -> str:
 
     svg = SVG(
         980, 500,
-        "V1.5 Full-Muon Distillation & Causal Validation Curves",
-        "Monotonic validation loss drop for V1.5-mix over 2400 steps on A100-80GB alongside 500-step causal control comparing raw direct ZAC-1 codes vs FLAC-to-ZAC-1 re-encoded codes.",
+        "V1.5 Full-Muon Distillation & Pilot Validation Curves",
+        "Monotonic validation loss drop for V1.5-mix over 2400 steps on A100-80GB alongside 500-step pilot comparing raw direct ZAC-1 codes vs FLAC-to-ZAC-1 re-encoded codes.",
     )
     svg.header_footer(
         "Figure 1 · Full-Muon Distillation Curves & Matched Target-Space Control",
@@ -288,9 +288,9 @@ def build_fig1() -> str:
     svg.line(ax0 + 198, ay0 + 57, ax0 + 220, ay0 + 57, stroke=C["sky"], stroke_width=1.6, dash="3,2")
     svg.text(ax0 + 227, ay0 + 61, "Mini-batch Train Loss", size=9.8, fill=C["ink2"])
 
-    # Panel B: 500-step causal control (x: 654..948, y: 108..402)
+    # Panel B: 500-step pilot (x: 654..948, y: 108..402)
     bx0, bx1, by0, by1 = 654.0, 948.0, 108.0, 402.0
-    svg.text(bx0, 88, "B. Matched Control: 500-Step Loss Floor", size=12.5, weight="600", fill=C["ink"])
+    svg.text(bx0, 88, "B. Validation on Each Pilot’s Own Targets", size=12.5, weight="600", fill=C["ink"])
     svg.rect(bx0, by0, bx1 - bx0, by1 - by0, fill=C["panel"], stroke=C["grid"])
 
     for yv in (3.5, 3.8, 4.1, 4.4, 4.7, 5.0, 5.3):
@@ -482,13 +482,13 @@ def build_fig3() -> str:
     svg = SVG(
         980, 520,
         "Zero-Shot Whisper Steering & K-Weighted LUFS Diagnostics",
-        "Band-ratio (<1 vs 1-4 kHz) shift on 20 unseen real human LibriSpeech speakers (1 tagged whisper sentence; Stock received plain text) and per-voice 3-seed whisper scatter.",
+        "Band-ratio (<1 vs 1-4 kHz) shift on 20 real human LibriSpeech speakers (1 tagged whisper sentence; Stock received plain text) and per-voice 3-seed whisper scatter.",
     )
     svg.header_footer(
         "Figure 3 · steer_v15.gguf (L9.attn) Whisper Band-Ratio Shift & Per-Voice Diagnostics",
         "Paired steered vs unsteered whisper band-ratio shift: −8.74 dB (WeSpk −0.225 in 19/20); Stock received plain text (1 sentence).",
         (
-            f"Sources: v15_wave3_eval.json (real_human_20, n=20 unseen spk/slot), v15_wave3_gate.json (3 seeds × 5 voices), "
+            f"Sources: v15_wave3_eval.json (real_human_20, n=20 speakers/slot), v15_wave3_gate.json (3 seeds × 5 voices), "
             f"steer_v15_report.json (whisper L2={steer['directions']['delivery.whisper']['l2_norm']:.4f}, "
             f"split-half cos={steer['directions']['delivery.whisper']['split_half_speaker_cos']:.4f})."
         ),
@@ -496,7 +496,7 @@ def build_fig3() -> str:
 
     # Panel A: real_human_20 Neutral vs Whisper Spectral Tilt (x: 68..470, y: 108..400)
     ax0, ax1, ay0, ay1 = 68.0, 470.0, 108.0, 400.0
-    svg.text(ax0, 88, "A. Zero-Shot real_human_20 Spectral Tilt (n=20 unseen spk)", size=12.2, weight="600", fill=C["ink"])
+    svg.text(ax0, 88, "A. LibriSpeech Band Ratio (n=20 speakers)", size=12.2, weight="600", fill=C["ink"])
     svg.rect(ax0, ay0, ax1 - ax0, ay1 - ay0, fill=C["panel"], stroke=C["grid"])
 
     t_min, t_max = -8.0, 18.0

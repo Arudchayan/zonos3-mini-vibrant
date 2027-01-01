@@ -215,7 +215,8 @@ def main() -> None:
     replay_public_subsets()
     replay_bootstrap_and_loo()
     replay_whisper_paired()
-    replay_podium_midranks()
+    if "--historical-podium" in sys.argv:
+        replay_podium_midranks()
     replay_gates()
 
 

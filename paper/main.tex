@@ -5,9 +5,9 @@
 \ifPDFTeX
   \usepackage[utf8]{inputenc}
   \usepackage[T1]{fontenc}
-  \usepackage[sc]{mathpazo}
+  \usepackage{lmodern}
   \usepackage[scaled=0.90]{helvet}
-  \usepackage[scaled=0.84]{zi4}
+  \usepackage[scaled=0.84,noupquote]{zi4}
 \else
   \usepackage{fontspec}
   \setmainfont{Palatino Linotype}[Ligatures=TeX]
@@ -69,7 +69,7 @@
   linkcolor=BrandBlue,
   citecolor=BrandBlue,
   urlcolor=BrandBlue,
-  pdftitle={Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini on a 4 GB Laptop GPU},
+  pdftitle={Direct Codec-Token Distillation and Activation Steering for Resource-Constrained Text-to-Speech},
   pdfauthor={Arudchayan Pirabaharan}
 ]{hyperref}
 
@@ -125,11 +125,11 @@
 \thispagestyle{plain}
 {\color{BrandBlue}\hrule height 2.2pt}
 \vspace{6pt}
-{\noindent\sffamily\footnotesize\bfseries\color{BrandBlue} ZONOS3-MINI-VIBRANT \;\textperiodcentered\; SYSTEMS TECHNICAL REPORT \;\textperiodcentered\; PREPRINT v1.5.3 \hfill \mdseries\color{InkMuted} December 2026\par}
+{\noindent\sffamily\footnotesize\bfseries\color{BrandBlue} ZONOS3-MINI-VIBRANT \;\textperiodcentered\; SYSTEMS TECHNICAL REPORT \;\textperiodcentered\; V1.5.3 REVISION \hfill \mdseries\color{InkMuted} January 2027\par}
 \vspace{8pt}
 
 {\noindent\sffamily\fontsize{18.5}{22.5}\selectfont\bfseries\color{InkDark}\raggedright
-Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini on a 4\,GB Laptop GPU\par}
+Direct Codec-Token Distillation and Activation Steering for Resource-Constrained Text-to-Speech\par}
 \vspace{8pt}
 
 {\noindent\sffamily\normalsize\bfseries\color{InkDark} Arudchayan Pirabaharan\par}
@@ -160,11 +160,11 @@ Direct Codec-Token Fine-Tuning and Layer-9 Activation Steering for ZONOS3-Mini o
 ]
 {\sffamily\small\bfseries\color{InkDark} Abstract}\par\vspace{2pt}
 \setstretch{1.03}\small
-We fine-tune \textbf{ZONOS3-Mini} (886M / $\sim$100M active; 632.7\,MiB backbone, 1,107.4\,MiB full stack) on pre-vocoder ZAC-1 tokens from \textbf{ZONOS3-Small} (61B / 3.9B active) plus 12.0\% CC-BY-4.0 human speech. Re-encoding 8,422 pilot clips alters 75.41\% of tokens and raises 500-step validation loss by $+0.3600$ ($+0.0874$ at step~0), with mixed 36-pair speech deltas.
+Can a compact speech model learn from a larger model's codec tokens while retaining practical control over delivery? We fine-tuned ZONOS3-Mini on an A100 using direct teacher tokens and 12\% human speech by packed row count. A codec round trip changed 75.41\% of tokens across 8,422 clips. The direct-token pilot had lower validation loss on its own targets, but downstream results were mixed.
 
-On 180 EmergentTTS-Eval prompts (4 studio voices, teacher \code{cfg=1.35}), unsteered V1.5-mix raises WeSpeaker ($+0.0522$, 39.2\% gap) and Audiobox CE ($+0.0868$, 97.4\%, 55.8\% omitting \code{Cillian}). On 200 Seed-TTS EN items, lowering teacher \code{reference\_cfg} from 1.35 to 1.0 closes its WER gap (0.0192$\to$0.0164, tying V1.5-mix) and lifts UTMOS22 ($+0.1436$) and PQ ($+0.1810$) while lowering WeSpeaker ($-0.0332$); V1.5-mix still leads \code{cfg=1.0} on UTMOSv2/UTMOS22/CE/PQ ($+0.126$--$+0.285$).
+On the same checkpoint, combining a whisper tag with layer 9 steering reduced estimated periodicity beyond the sum of their separate effects. Across eight speakers and six sentences, the interaction in voiced fraction was $-$0.271 (95\% speaker-bootstrap interval [$-$0.392, $-$0.134]). Speaker similarity also declined. These acoustic measures cannot establish perceived quality.
 
-In an 816-clip study (8 unseen LibriSpeech voices $\times$ 6 neutral sentences), \code{[whisper]} and student L9 steering (dose 1.00) interact super-additively on the YIN periodicity estimate: $-0.273$ (95\% CI $[-0.392, -0.136]$) beyond the sum of separate effects ($-0.184$ tag, $-0.068$ steer; 0 read-alouds). At similar voiced fractions (0.1085 vs.\ 0.1069), student L7 at 0.75 had higher mean WeSpeaker than upstream L9 at 1.80 (0.3458 vs.\ 0.2923, CI $[-0.009, +0.127]$) and slightly higher mean utterance WER (4.16\% vs.\ 4.01\%, CI $[-0.34, +0.66]$\,pp). On RTX~3050, median RTF is 0.22--0.26$\times$ and TTFA 128--143\,ms (\code{ggml-vulkan} flat at 188.3\,MiB); all 3 runs fail $\ge 1$ gate. A single-rater pilot ($n=1$) favors V1.5+steer over Stock 13--2 and is inconclusive vs.\ teacher (6--7).
+On a 4 GB RTX 3050 Laptop GPU, median time to first audio ranged from 128 to 143 ms. All three runs missed at least one reliability target.
 \end{tcolorbox}
 
 \vspace{2pt}
@@ -188,8 +188,7 @@ In an 816-clip study (8 unseen LibriSpeech voices $\times$ 6 neutral sentences),
 \tocsub{4.1\enspace Codec Control \& Loss Curves}{sec:codec-res}
 \tocsub{4.2\enspace Public Subsets vs.\ 61B Teacher}{sec:sota-res}
 \tocsub{4.3\enspace Paired Whisper Steering Analysis}{sec:whisper-res}
-\tocsub{4.4\enspace Blind Listening Pilot ($n=1$)}{sec:podium-res}
-\tocsub{4.5\enspace Edge Reliability, Pareto \& VRAM}{sec:edge-res}
+\tocsub{4.4\enspace Edge Reliability, Pareto \& VRAM}{sec:edge-res}
 \tocsec{5\quad Limitations}{sec:limitations}
 \tocsec{6\quad Conclusion}{sec:conclusion}
 \tocsec{A\quad Runtime, Calibration \& Postmortem}{app:runtime}
@@ -209,19 +208,19 @@ In an 816-clip study (8 unseen LibriSpeech voices $\times$ 6 neutral sentences),
 \section{Introduction}
 \label{sec:intro}
 
-Local voice assistants on consumer laptops face three coupled systems constraints: interactive latency ($\text{RTF}\le 0.30\times$ and raw $\text{TTFA}\le 160$\,ms for responsive barge-in), a compact memory footprint able to coexist with automatic speech recognition (ASR) on a 4\,GB laptop GPU without WDDM shared-memory spills, and reliable delivery of expressive cues and short acknowledgments (``Got it.'', ``Okay, stop.''). Stock small TTS checkpoints often flatten paralinguistic cues such as \code{[whisper]} and \code{[sigh]}, emit empty or trailing audio on brief turns, and lose speaker similarity under zero-shot cloning.
+For an interactive speech application, synthesis must start promptly, fit in memory and terminate reliably even on short replies. We set engineering targets of a median real-time factor (RTF) of at most 0.30 and median raw time to first audio (TTFA) of at most 160\,ms. These targets apply to synthesis alone.
 
 This report documents \textbf{ZONOS3-Mini-Vibrant} (\code{v1.5.3}), an Apache-2.0 fine-tune of \code{Zyphra/ZONOS3-Mini}~\cite{zyphra2026zonos3mini} (886M total / $\sim$100M active parameters per token; 11 transformer layers mixing Gated DeltaNet blocks with global attention in a $3{:}1$ ratio, Full AttnRes residuals, and 10-codebook ZAC-1 audio tokens at 15\,Hz) trained on raw pre-vocoder tokens from \code{Zyphra/ZONOS3-Small}~\cite{zyphra2026zonos3small} (61B total / 3.9B active parameters per token; 48 layers, 256 routed experts, 8 active). We examine two design choices:
 \begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
     \item Avoiding FLAC$\to$ZAC-1 waveform re-encoding during distillation by supervising the student directly on un-delayed teacher \code{int16[F,10]} ZAC-1 codec tokens.
     \item Extracting a 5-direction Layer-9 activation-steering pack (\code{steer\_v15.gguf}, 25\,KB) inside the fine-tuned student's residual stream so no C++ runtime rebuild is required.
 \end{enumerate}
-
+\textbf{Related work.} CoCoEmo studies composable emotional control~\cite{coco}, and SteerSpeech injects emotion directions into hidden activations~\cite{steerspeech}. Verdini et al.\ clamp a decoder projection to control speaking rate~\cite{rate}. Akti and Waibel investigate intelligibility under noise~\cite{loud}. We ask a narrower question about a distilled checkpoint. Does the effect of an additive whisper direction depend on the textual cue, and what happens to speaker similarity? We also measure the inference cost of the deployed system.
 Table~\ref{tab:headline} separates unsteered \code{V1.5-mix} from steered \code{V1.5+steer} alongside Stock Mini and the 61B Teacher using comparable parameter, storage, and hardware labels.
 
 \begin{table}[t]
 \centering
-\caption{Summary comparison separating unsteered V1.5-mix from steered V1.5+steer. Full local stack includes \code{zac-keep2.gguf} (431.37\,MiB) and \code{spk-encoder.gguf} (43.28\,MiB). $^{\dagger}$Teacher ran \code{reference\_cfg=1.35} on all 380 public prompts. $^{\ddagger}$Stock received plain text (no \code{[whisper]} tag); see Table~\ref{tab:whisper-paired} for the controlled steered-vs-unsteered contrast. $^{\ast}$Single author-rater pilot ($n=1$, 24 cards, cue adherence unrated); midranks split ties across positions 1--3.}
+\caption{Summary comparison separating unsteered V1.5-mix from steered V1.5+steer. Model-file payload (excluding runtime and voice files) includes \code{zac-keep2.gguf} (431.37\,MiB) and \code{spk-encoder.gguf} (43.28\,MiB). $^{\dagger}$Teacher ran \code{reference\_cfg=1.35} on all 380 public prompts. $^{\ddagger}$Stock received plain text (no \code{[whisper]} tag); see Table~\ref{tab:whisper-paired} for the controlled steered-vs-unsteered contrast.}
 \label{tab:headline}
 \sffamily\footnotesize
 \setlength{\tabcolsep}{3.6pt}
@@ -231,27 +230,26 @@ Table~\ref{tab:headline} separates unsteered \code{V1.5-mix} from steered \code{
 Dimension & Stock Mini & \textbf{V1.5-mix} & \textbf{V1.5+steer} & 61B Teacher$^{\dagger}$ \\
 \midrule
 Params (total / active per tok.) & 886M / $\sim$100M & 886M / $\sim$100M & 886M / $\sim$100M & 61B / 3.9B \\
-Backbone GGUF / Full stack & 632.43 / 1,107.08\,MiB & 632.71 / 1,107.36\,MiB & 632.71 / 1,107.39\,MiB & Cloud (H200) \\
+Backbone GGUF / Payload & 632.43 / 1,107.08\,MiB & 632.71 / 1,107.36\,MiB & 632.71 / 1,107.39\,MiB & Cloud (H200) \\
 RTX 3050 RTF p50 / TTFA p50 & 0.25$\times$ / 138\,ms & 0.26$\times$ / 142\,ms & 0.22--0.26$\times$ / 128--143\,ms & Measured on H200 \\
 EmergentTTS WeSpk ($n=180$) $\uparrow$ & 0.7883 & 0.8406 & --- & 0.9216 \\
 EmergentTTS CE ($n=180$) $\uparrow$ & 6.1981 & 6.2849 & --- & 6.2872 \\
 Seed-TTS EN WER ($n=200$) $\downarrow$ & 0.0178 & 0.0164 & --- & 0.0192 \\
 Seed-TTS EN PQ ($n=200$) $\uparrow$ & 6.6651 & 6.9150 & --- & 6.4495 \\
 \code{rh20} whisper band ratio (dB)$^{\ddagger}$ & $+12.86$ (plain) & $+5.19$ \code{[tag]} & $-3.55$ \code{[tag]} & --- \\
-Blind pilot mean midrank$^{\ast}$ $\downarrow$ & 2.5208 & --- & 1.7917 & 1.6875 \\
 \code{eval-v1} strict gate (3 seeds) & --- & --- & Fail (3/3 seeds) & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Cells marked \code{---} denote conditions not scored in that arm (the single-batch 1,140-clip public evaluation scored unsteered \code{V1.5-mix}; the 24-card blind pilot evaluated steered \code{V1.5+steer} Seed~1).
+Cells marked \code{---} indicate unscored conditions. The public comparison used unsteered V1.5-mix.
 
 \subsection*{Summary of Contributions and Findings}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
-    \item \textbf{Direct ZAC-1 token supervision:} Capturing un-delayed \code{int16[F,10]} codes pre-vocoder avoids 75.41\% discrete token churn from FLAC$\to$ZAC-1 re-encoding and lowers 500-step validation cross-entropy by 0.3600 (0.0874 present at step~0), though matched 36-pair downstream speech deltas are mixed.
+    \item \textbf{Direct token supervision.} We measure codec disagreement and compare two 500-step pilots. Each uses its own target representation. Downstream differences are mixed.
     \item \textbf{ITN-aware QC and anchor-swapped packing:} Filtering 26,250 teacher candidates with ITN-aware rules (19,270 kept, 73.41\% yield), capping primary reference voices, swapping neutral anchors, and mixing 12.0\% CC-BY-4.0 real human rows yields monotonic Full-Muon convergence with zero non-finite gradients.
-    \item \textbf{Student-native Layer-9 steering pack:} Fitting 5 speaker-centered residual directions in V1.5's \code{L9.attn} space produces a $-8.74$\,dB paired band-ratio shift on tagged whisper text across 20 unseen LibriSpeech speakers without rebuilding C++.
-    \item \textbf{Single-batch scoring and open artifacts:} Scoring all 1,140 public-subset clips in one Modal L4 batch eliminates cross-run UTMOSv2 scorer drift. Weights, GGUFs, the deduplicated 16,304-row synthetic ZAC-1 dataset, evaluation JSONs, and a static Audio Showcase Space are released under Apache-2.0.
+    \item \textbf{Student-native Layer-9 steering pack:} Fitting 5 speaker-centered residual directions in V1.5's \code{L9.attn} space produces a $-8.74$\,dB paired band-ratio shift on tagged whisper text across 20 LibriSpeech speakers without rebuilding C++.
+    \item \textbf{Single-batch scoring and open artifacts:} Scoring all 1,140 public-subset clips in one Modal L4 batch limits cross-run UTMOSv2 scorer drift. Weights, GGUFs, the deduplicated 16,304-row synthetic ZAC-1 dataset, evaluation JSONs, and a static Audio Showcase Space are released under Apache-2.0.
 \end{itemize}
 
 % =========================================================================
@@ -270,7 +268,9 @@ ZONOS3 predicts 10 parallel audio codebook streams (\code{cb0}--\code{cb9}, voca
 
 Synthetic candidate utterances span 11 shards across 276 registered voice anchors synthesized by \code{ZONOS3-Small} (\code{q8}). An ITN-aware GPU QC pass retained 19,270 of 26,250 candidates (73.41\% yield, 28.18 clean hours, 978 whispers) and rejected 6,980 clips. Because individual clips can trigger multiple checks, individual rejection flags sum to \textbf{7,838 overlapping flags}: general WER exceeded (2,476), low speaker similarity (1,574), ITN-aware WER exceeded (1,546), excessive \code{short\_ack} duration (1,082), post-gap \code{short\_ack} babble (935), clause/repeat drop (83), teacher runaway (43), empty/too short (27), literal word missing (24), teacher empty (22), adversarial digit recall (14), too-long runaway (7), and clipped audio (5). Adversarial-bucket yield rose from 13.69\% (naive regex stripping) to 56.62\%.
 
-During balanced packing, the 6 primary reference voices were capped at 366 examples each (2,966 dropped): \textbf{2,196 / 16,304 = 13.47\% pre-upsampling} (13.04\% post-upsampling in \code{voiceai\_share\_pct}). We applied 11,330 neutral-anchor speaker swaps (100\% on expressive and \code{short\_ack} slots), cleared condition rows on 6,310 tagged examples, and trimmed dead-silence tails on 2,123 \code{short\_ack} clips. Expressive and whisper upsampling added 2,649 expressive and 1,461 whisper duplicate rows (4,110 repeats), bringing the packed synthetic tensor to 20,414 rows. We then mixed in 2,783 real CC-BY-4.0 human speech examples drawn from LibriTTS-R~\cite{librittsr} and HiFi-TTS~\cite{hifitts} (excluding all 20 unseen LibriSpeech \code{test.clean} evaluation speakers), yielding a \textbf{12.0\% real-human share by training rows} ($2{,}783 / (20{,}414 + 2{,}783)$). Validation splits, steering extraction, and the publicly released dataset all deduplicate back to the 16,304 unique synthetic rows (Table~\ref{tab:corpus}).
+During balanced packing, the 6 primary reference voices were capped at 366 examples each (2,966 dropped): \textbf{2,196 / 16,304 = 13.47\% pre-upsampling} (13.04\% post-upsampling in \code{voiceai\_share\_pct}). We applied 11,330 neutral-anchor speaker swaps (100\% on expressive and \code{short\_ack} slots), cleared condition rows on 6,310 tagged examples, and trimmed dead-silence tails on 2,123 \code{short\_ack} clips. Expressive and whisper upsampling added 2,649 expressive and 1,461 whisper duplicate rows (4,110 repeats), bringing the packed synthetic tensor to 20,414 rows. We then mixed in 2,783 real CC-BY-4.0 human speech examples drawn from LibriTTS-R~\cite{librittsr} and HiFi-TTS~\cite{hifitts} (with intended exclusion of all 20 LibriSpeech \code{test.clean} evaluation speakers), yielding a \textbf{12.0\% real-human share by training rows} ($2{,}783 / (20{,}414 + 2{,}783)$).\par
+
+The training script groups copies by source identifier before the \code{\#dup} suffix, shuffles groups with seed 20261227 and reserves 4\% for validation with one example per held-out group. This controls repeated source rows, but speakers may appear on both sides. The saved summary records the grouped split. The public subset alone cannot verify every assignment.
 
 \begin{table}[t]
 \centering
@@ -295,13 +295,13 @@ Real human slice in V1.5-mix & 2,783 & --- & 216 & 12.0\% share by rows; 0 eval-
 \subsection{Full-Muon Optimization and Mixed-Precision Export}
 \label{sec:train}
 
-We fine-tuned ZONOS3-Mini on a single NVIDIA A100-80GB PCIe GPU for 2,400 Full-Muon~\cite{muon} steps (56.7 minutes training, \$2.451) using a grouped, deduplicated validation split and condition dropout 0.85, observing zero non-finite gradients (Table~\ref{tab:train}). Under \code{q4\_0-exp-q8\_0-mix}, \code{Q4\_0} compresses the 20 routed MoE expert tensors while \code{Q8\_0} retains higher precision on the 26 Gated DeltaNet \code{in\_proj} and global-attention projections; embeddings, output head, norms, and 1D/convolution tensors stay in \code{F16/F32}.
+We fine-tuned ZONOS3-Mini on a single NVIDIA A100-80GB PCIe GPU for 2,400 Full-Muon~\cite{muon} steps (56.7 minutes training, \$2.451) using a grouped, deduplicated validation split and condition dropout 0.85, observing zero non-finite gradients (Table~\ref{tab:train}). Both local mixed exports have 190 tensors (30 Q4\_0 expert matrices, 28 Q8\_0 mixer matrices, 50 F16 and 82 F32). Only the text embedding shape differs. Stock has 8,197 rows and V1.5 has 8,340. The base tokenizer JSON matches, but the V1.5 specification adds phoneme, start and pause tokens. Identical input strings alone cannot establish identical model inputs.
 
-On disk, the full local stack totals \textbf{1,107.39\,MiB} (\code{1,161,180,800\,B}): backbone (632.71\,MiB, \code{v15-q4\_0-exp-q8\_0-mix.gguf}), codec \code{zac-keep2.gguf} (431.37\,MiB), \code{spk-encoder.gguf} (43.28\,MiB), and \code{steer\_v15.gguf} (25,152\,B). Enabling read-only prefetching (\code{REPACK\_PREFETCH=1}) adds an optional 405.06\,MiB \code{experts.bin} sidecar (1,512.45\,MiB total).
+On disk, the model-file payload excluding runtime and voice files totals \textbf{1,107.39\,MiB} (\code{1,161,180,800\,B}): backbone (632.71\,MiB, \code{v15-q4\_0-exp-q8\_0-mix.gguf}), codec \code{zac-keep2.gguf} (431.37\,MiB), \code{spk-encoder.gguf} (43.28\,MiB), and \code{steer\_v15.gguf} (25,152\,B). Enabling read-only prefetching (\code{REPACK\_PREFETCH=1}) adds an optional 405.06\,MiB \code{experts.bin} sidecar (1,512.45\,MiB total).
 
 \begin{table}[t]
 \centering
-\caption{Full-Muon training configuration (left) and exported / installed artifact sizes in binary MiB (right).}
+\caption{Full-Muon training configuration (left) and model and sidecar sizes in binary MiB (right).}
 \label{tab:train}
 \sffamily\footnotesize
 \begin{tabular}{@{}lr@{\hspace{26pt}}lr@{}}
@@ -316,7 +316,7 @@ Condition dropout & 0.85 & \code{zac-keep2.gguf} (upstream) & 431.37\,MiB \\
 Embedding / reference prob. & 0.90 / 0.00 & \code{spk-encoder.gguf} (upstream) & 43.28\,MiB \\
 Val.\ split / eval interval & 4\% grouped / 120 steps & \code{steer\_v15.gguf} (5 dirs.) & 25,152\,B \\
 Random seed / real share & 20261227 / 12.0\% (rows) & Optional \code{experts.bin} sidecar & 405.06\,MiB \\
-Non-finite grad.\ events & 0 & Full required local stack & \textbf{1,107.39\,MiB} \\
+Non-finite grad.\ events & 0 & Model-file payload & \textbf{1,107.39\,MiB} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -326,6 +326,13 @@ Non-finite grad.\ events & 0 & Full required local stack & \textbf{1,107.39\,MiB
 
 Upstream steering packs were fitted on a pre-distillation checkpoint rather than our V1.5 weights. We extract five speaker-centered residual steering directions directly from V1.5's Layer-9 attention AttnRes source (\code{source\_index=19}, $\text{dim}=1024$, neutral mean L2 norm 0.231655) across 10,741 deduplicated clips spanning 263 qualifying speakers ($\ge 2$ neutral clips each). Tags are stripped from text during teacher-forced extraction with speaker and condition rows disabled. PyTorch vs.\ \code{fla}/GDN parity passed on 5 probe clips (max abs.\ diff 0.000359, min cosine similarity 0.99995). Raw \code{expressive.61b\_acting} exhibited cosine 0.91475 with \code{delivery.whisper}; we orthogonalized it against whisper, retaining 40.40\% of its raw norm and 0.9161 split-half speaker cosine (Table~\ref{tab:steer}).
 
+For clip $i$, let $h_{it}$ be the tapped attention output at audio step $t$ after the prompt. Let $I_{sc}$ contain clips from speaker $s$ in condition $c$, and $S_c$ include speakers with both that condition and a neutral baseline $0$. The extraction first averages frames, then clips, then speaker differences:
+\[
+z_i=T_i^{-1}\sum_{t=1}^{T_i}h_{it},\qquad
+\mu_{sc}=|I_{sc}|^{-1}\sum_{i\in I_{sc}}z_i,\qquad
+v_c=|S_c|^{-1}\sum_{s\in S_c}(\mu_{sc}-\mu_{s0}).
+\]
+This gives equal weight to each eligible speaker. For acting we use $v'_a=v_a-u(u^\top v_a)$ with $u=v_w/\|v_w\|_2$ the unit whisper direction. Write the single-direction intervention as $h'_t=h_t+\alpha g(t)v_c$, with calibrated dose $\alpha$ and release schedule $g$. The controlled study holds $g(t)=1$ throughout. Other adapter presets specify an onset, ramp duration and final hold level.
 \begin{table}[t]
 \centering
 \caption{Five V1.5-native directions packed into \code{steer\_v15.gguf} (25,152\,B, Layer-9 attention residual). \code{delivery.urgent\_shout} is disabled by default in v1.5.0.}
@@ -355,7 +362,7 @@ At inference time, an inline tag adapter maps \code{[cue]} tags into server \cod
 
 Local edge latency and VRAM runs execute on a Windows~11 laptop (Intel Core i5-11400H, 32\,GB RAM, NVIDIA RTX~3050 Laptop 4\,GB) using \code{zonos3-lean} (\code{--batch 1}, compact KV cache, relaxed dead-air compressor, GPU audio decoder, and $T=0.25$ for V1.5). The 61B teacher reference set was synthesized on a Hugging Face H200 GPU (468.2\,s, \$0.6503 coupon) across all 380 public-subset prompts with neutral instructions and uniform \code{reference\_cfg=1.35}.
 
-Automated audio metrics---Whisper \code{large-v3-turbo}~\cite{whisper} WER, WeSpeaker ResNet34~\cite{wespeaker} cosine similarity, UTMOSv2~\cite{utmosv2}, UTMOS22 (\code{utmos22\_strong}), and Audiobox Aesthetics~\cite{audiobox} (CE and PQ)---are scored remotely on Modal L4 GPUs. Note that we use WeSpeaker ResNet34 rather than WavLM-based speaker encoders. All competing engines in the public-subset head-to-head run inside a \textbf{single Modal batch} (1,140 clips, zero nulls): prior multi-batch tests showed run-to-run UTMOSv2 drift from $-0.0135$ to $+0.0447$ on identical clips, whereas WER, WeSpeaker, UTMOS22, CE, and PQ remained invariant to $+0.0000$.
+Automated audio metrics---Whisper \code{large-v3-turbo}~\cite{whisper} WER, WeSpeaker ResNet34~\cite{wespeaker} cosine similarity, UTMOSv2~\cite{utmosv2}, UTMOS22~\cite{utmos} (\code{utmos22\_strong}), and Audiobox Aesthetics~\cite{audiobox} (content enjoyment, CE, and production quality, PQ)---are scored remotely on Modal L4 GPUs. Note that we use WeSpeaker ResNet34 rather than WavLM-based speaker encoders. All competing engines in the public-subset head-to-head run inside a \textbf{single Modal batch} (1,140 clips, zero nulls): prior multi-batch tests showed run-to-run UTMOSv2 drift from $-0.0135$ to $+0.0447$ on identical clips, whereas WER, WeSpeaker, UTMOS22, CE, and PQ remained invariant to $+0.0000$.
 
 \textbf{Band-ratio metric definition.} What our scripts label \code{spectral\_tilt\_db} (\code{benchmarks/eval\_v1\_metrics.py:534-588}) resamples audio to 16\,kHz, applies a 40\,ms Hann window (10\,ms hop, 1,024-point FFT), drops frames below $-45$\,dBFS RMS, and averages framewise $10\log_{10}(E_{<1\,\text{kHz}} / E_{1\text{--}4\,\text{kHz}})$. Lower values indicate relatively more 1--4\,kHz energy (e.g., breathier or brighter spectra), but the metric does \textbf{not} measure glottal periodicity, harmonic-to-noise ratio, or voicing directly.
 
@@ -374,7 +381,7 @@ Suite & Clips / Engine & Speakers & Purpose \& Composition \\
 EmergentTTS-Eval~\cite{emergenttts} & 180 & \textbf{4 studio voices} & 30 sampled prompts/category (seed \code{20261227}) across 6 categories, assigned cyclically (45/voice): Emotions, Foreign Words, Paralinguistics, Pronunciation, Questions, Syntactic Complexity. \\
 Seed-TTS-eval EN~\cite{seedtts} & 200 & Common Voice EN & Zero-shot cloning from noisy real-world English reference clips with exact transcripts (WeSpeaker similarity). \\
 \code{eval-v1} (3 seeds) & 120 $\times$ 3 & 6 studio voices & Edge reliability: neutral, expressive (5/6 voices have whisper), adversarial, literal negative, \code{short\_ack}; dual ASR (Parakeet + Whisper). \\
-\code{real\_human\_20} & 100 & 20 unseen LS & LibriSpeech \code{test.clean} across 5 slots (1 whisper sentence $\times$ 20; Stock received plain text, see Section~\ref{sec:whisper-res}). \\
+\code{real\_human\_20} & 100 & 20 LS & LibriSpeech \code{test.clean} across 5 slots (1 whisper sentence $\times$ 20; Stock received plain text, see Section~\ref{sec:whisper-res}). \\
 \code{sweep36} & 36 & 6 studio voices & Laptop Pareto frontier vs.\ local TTS engines and codec round-trip / VRAM A/B ablations. \\
 \bottomrule
 \end{tabularx}
@@ -405,10 +412,11 @@ Re-encoding all 8,422 pilot corpus clips via FLAC$\to$ZAC-1 (zero skipped, zero 
 \label{fig:train}
 \end{figure}
 
-On matched 500-step A100-40GB Full-Muon runs (Figure~\ref{fig:train}, right), re-encoded targets start at higher cross-entropy (5.2056 vs.\ 5.1182 raw, $+0.0874$ at step~0) and finish at 4.5147 vs.\ 4.1547 raw ($+0.3600$ higher step-500 validation loss). However, \textbf{matched 36-pair downstream speech metrics are mixed} (Figure~\ref{fig:codec}, right): re-encoding shifts Whisper-Turbo WER from 0.0532 to 0.0567 ($+0.0035$), WeSpeaker from 0.7718 to 0.7523 ($-0.0195$, 95\% CI $[-0.0444,+0.0027]$, $p=0.529$), and band ratio $+0.70$\,dB ($9.28\to 9.97$\,dB), while UTMOSv2 moves $+0.0703$ ($p=0.405$) and UTMOS22 moves $+0.0948$ ($p=0.038$) \emph{in favor of re-encoding} (Audiobox was unavailable prior to a dict-key fix). Thus, raw ZAC-1 codes unambiguously reduce discrete target-space entropy and cross-entropy, while downstream acoustic gains after 500 steps are inconclusive. Scaled to 2,400 steps, V1.5-mix validation cross-entropy decreases monotonically from 5.1552 to 4.1066 ($-1.0486$, Figure~\ref{fig:train}, left).
+On matched 500-step A100-40GB Full-Muon runs (Figure~\ref{fig:train}, right), re-encoded targets start at higher cross-entropy (5.2056 vs.\ 5.1182 raw, $+0.0874$ at step~0) and finish at 4.5147 vs.\ 4.1547 raw ($+0.3600$ higher step-500 validation loss). However, \textbf{matched 36-pair downstream speech metrics are mixed} (Figure~\ref{fig:codec}, right): re-encoding shifts Whisper-Turbo WER from 0.0532 to 0.0567 ($+0.0035$), WeSpeaker from 0.7718 to 0.7523 ($-0.0195$, 95\% CI $[-0.0444,+0.0027]$, $p=0.529$), and band ratio $+0.70$\,dB ($9.28\to 9.97$\,dB), while UTMOSv2 moves $+0.0703$ ($p=0.405$) and UTMOS22 moves $+0.0948$ ($p=0.038$) \emph{in favor of re-encoding} (Audiobox was unavailable prior to a dict-key fix). Each pilot used its own targets for validation. The direct-token run had lower cross-entropy in this single-seed comparison. Different target sequences preclude inferring lower intrinsic entropy or better acoustic modeling. In a separate 2,400-step run V1.5 validation loss fell from 5.1552 to 4.1066.
 
 \subsection{Public Prompt Subsets vs.\ 61B Teacher}
 \label{sec:sota-res}
+The public results compare configured systems. The manifest matches item IDs, source texts and seeds for all 380 Stock and V1.5 pairs. The generator sets different adapter text modes, but the custom helper sends the supplied text subject to optional trailing-pause removal. Both arms share a temperature argument and three prefill frames in the script. The manifest omits resolved settings. The four studio voices overlap the training pool and each receives distinct prompts. These comparisons cannot isolate the weights or establish performance on new speakers. We use a subset of EmergentTTS-Eval prompts with our own metrics, omitting its model-as-judge protocol.
 
 Table~\ref{tab:sota} and Figure~\ref{fig:sota} report single-batch Modal L4 results (1,140 clips, 0 nulls; teacher at \code{reference\_cfg=1.35}). We lead with \textbf{raw paired deltas, 95\% bootstrap CIs, and Wilcoxon $p$-values}. Gap-recovery ratios $(\text{V1.5-mix}-\text{Stock})/(\text{61B}-\text{Stock})$ are secondary and reported only when the teacher beats Stock meaningfully and is statistically separated from zero. Across the \textbf{30 tested non-WER Wilcoxon comparisons} (5 metrics $\times$ 3 pairs $\times$ 2 suites), Bonferroni $\alpha=0.00167$ (or $0.00139$ if counting 6 untested WER slots); notably, \textbf{neither student-vs-stock UTMOSv2 gain ($p=0.0081$, $p=0.0027$) nor the EmergentTTS PQ student-vs-teacher gain ($p=0.0128$) survives Bonferroni correction.}
 
@@ -452,7 +460,7 @@ Audiobox PQ $\uparrow$ & 6.6651 & 6.9150 & 6.4495 & $+0.2499$ ($3.0{\times}10^{-
 \par\vspace{2pt}{\sffamily\scriptsize\color{InkMuted}$^{\star}$Leave-one-voice-out fragility: omitting \code{Cillian} drops Audiobox CE recovery from 97.4\% to \textbf{55.8\%} (110.9\%--118.1\% omitting any other voice), whereas WeSpeaker recovery stays between \textbf{35.1\% and 50.9\%} across all four leave-one-voice-out folds.}
 \end{table}
 
-\textbf{61B Teacher \code{reference\_cfg=1.0} ablation (Seed-TTS-eval EN, $n=200$).} To test whether elevated reference CFG amplified noise from Common Voice references, we re-synthesized all 200 Seed-TTS-eval EN items with \code{Zyphra/ZONOS3-Small} at \code{reference\_cfg=1.0} (Modal H100, 130.4\,s, 0 empties) and scored them with the identical evaluator stack (Modal L4, 218.7\,s). Lowering \code{reference\_cfg} from \code{1.35} to \code{1.0} closes the entire WER gap (\textbf{0.0192 $\to$ 0.0164}, tying V1.5-mix) and significantly raises UTMOSv2 (\code{3.0895 $\to$ 3.1606}, $+0.0711$, $p=0.0074$), UTMOS22 (\code{3.8224 $\to$ 3.9660}, $+0.1436$, $p<10^{-8}$), Audiobox CE (\code{5.4572 $\to$ 5.5668}, $+0.1096$, $p<10^{-8}$), and Audiobox PQ (\code{6.4495 $\to$ 6.6304}, $+0.1810$, $p<10^{-8}$), while reducing WeSpeaker (\code{0.7395 $\to$ 0.7062}, $-0.0332$, CI $[-0.0401, -0.0265]$, $p<10^{-8}$)---directly confirming a fidelity-vs.-cleanliness tradeoff. Crucially, even against the teacher at \code{cfg=1.0}, V1.5-mix ties WER (0.0164) and retains significant gains on UTMOSv2 ($+0.1261$, $p=1.4{\times}10^{-5}$), UTMOS22 ($+0.1791$, $p<10^{-8}$), CE ($+0.1879$, $p<10^{-8}$), and PQ ($+0.2845$, $p<10^{-8}$), trailing only in WeSpeaker ($-0.0160$, CI $[-0.0248, -0.0072]$, $p=1.8{\times}10^{-4}$).
+\textbf{Teacher reference guidance.} On 200 Seed-TTS EN items, teacher corpus word error rate (WER) was 1.92\% at reference CFG 1.35 and 1.64\% at 1.0. The latter matches the rounded student score. The paired mean change in utterance WER was $-$0.38 percentage points (95\% bootstrap interval [$-$0.97, +0.17], Wilcoxon p = 0.312). Corpus WER weights words and the paired estimate weights utterances equally. Neither improvement nor equivalence is established. The first run used an HF H200 and the second a Modal H100. Separate scoring runs are vulnerable to evaluator drift. Higher predicted quality and lower WeSpeaker similarity (0.7395 to 0.7062) are consistent with a trade-off, but the mechanism remains uncertain. The follow-up used 10,000 paired resamples (seed 20261228). UTMOSv2 rose from 3.0895 to 3.1606, UTMOS22 from 3.8224 to 3.9660, CE from 5.4572 to 5.5668 and PQ from 6.4495 to 6.6304.
 
 \textbf{Ratio fragility and sensitivity scope.} We used 10,000 paired clip-level bootstrap resamples with seed \code{20261227} (percentile 95\% CIs) for the two EmergentTTS recovery ratios and the four whisper comparisons in Table~\ref{tab:whisper-paired}; \code{repro/replay\_results.py} and \code{repro/emergent\_prompt\_voices.json} reproduce those intervals from stored clip scores. Historical per-metric paired CIs stored in the remote scoring JSONs (\code{distill/modal\_extra\_eval\_gpu.py}) used 2,000 resamples with seed \code{42}. CIs are wide for EmergentTTS Audiobox CE ($[77.6\%, 119.0\%]$) because the teacher$-$stock denominator is small ($+0.0891$), and leave-one-voice-out analysis drops CE recovery from 97.4\% to \textbf{55.8\%} omitting \code{Cillian} (vs.\ 111.9\% omitting \code{Savannah}, 110.9\% \code{Imogen}, 118.1\% \code{Rupert}). Because each of the four reference-voice groups (\code{VOICES[idx \% 4]}) contains distinct prompt sentences, leave-one-voice-out sensitivity \textbf{cannot isolate \code{Cillian}'s voice from its 45 assigned prompts}. By contrast, WeSpeaker recovery is tighter ($[35.4\%, 42.9\%]$; LOO range 35.1\%--50.9\%). On Seed-TTS-eval EN ($2{,}190$ reference words), V1.5-mix made \textbf{36 word edits} vs.\ \textbf{39} for Stock (1.64\% vs.\ 1.78\%; teacher \textbf{42 edits}, 1.92\%); no equivalence margin was prespecified.
 
@@ -461,20 +469,20 @@ Separately, the saved JSON sensitivity check (\code{emergent\_tts\_excl\_flagged
 \subsection{Paired Whisper Steering Analysis}
 \label{sec:whisper-res}
 
-\textbf{Experimental confound.} Inspection of \code{benchmarks/synth\_real\_human\_20.py:128} reveals that \code{stock} received \textbf{plain text with no \code{[whisper]} tag} (\code{text\_mode = "plain" if eng == "stock" else "inline"}). Consequently, the Stock-vs-V1.5 whisper gap is \textbf{not a valid controlled comparison}. In addition, all 20 unseen LibriSpeech speakers read the \textbf{same single whisper sentence} (\emph{``[whisper] Keep your voice low until the hallway door clicks shut behind them.''}), and the neutral and whisper slots used different text and seeds.
+\textbf{Experimental confound.} Inspection of \code{benchmarks/synth\_real\_human\_20.py:128} reveals that \code{stock} received \textbf{plain text with no \code{[whisper]} tag} (\code{text\_mode = "plain" if eng == "stock" else "inline"}). Consequently, the Stock-vs-V1.5 whisper gap is \textbf{not a valid controlled comparison}. In addition, all 20 LibriSpeech speakers read the \textbf{same single whisper sentence} (\emph{``[whisper] Keep your voice low until the hallway door clicks shut behind them.''}), and the neutral and whisper slots used different text and seeds.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig3.png}
-\caption{Left: $<1$ vs.\ $1$--$4$\,kHz band ratio on \code{real\_human\_20} ($n=20$ unseen speakers, 1 whisper sentence repeated $\times$20; Stock received plain text without \code{[whisper]}). Right: 3-seed per-voice reliability scatter showing K-weighted $\Delta$LUFS vs.\ band-ratio change.}
+\caption{Left: $<1$ vs.\ $1$--$4$\,kHz band ratio on \code{real\_human\_20} ($n=20$ speakers, 1 whisper sentence repeated $\times$20; Stock received plain text without \code{[whisper]}). Right: 3-seed per-voice reliability scatter showing K-weighted $\Delta$LUFS vs.\ band-ratio change.}
 \label{fig:whisper}
 \end{figure}
 
-Table~\ref{tab:whisper-paired} therefore leads with the \textbf{valid controlled contrast}: \code{V1.5+steer} vs.\ unsteered \code{V1.5-mix} on identical tagged text, identical unseen speakers, and identical seeds ($n=20$ paired; clip-level bootstrap with replacement, $B=10{,}000$, seed \code{20261227}, percentile 95\% CIs). On this single tagged sentence, Layer-9 steering shifts the band ratio by $-8.74$\,dB (lower in 16/20 speakers), drops WeSpeaker by $-0.225$ (19/20), and drops UTMOS22 by $-1.259$ (17/20), with observed integrated LUFS change $+0.20$\,dB (95\% CI $[-4.16, +4.26]$\,dB, down in 9/20; equivalence requires a prespecified margin). For reference, the three longer non-whisper slots (\code{neutral}, \code{expressive\_sigh}, \code{long\_form}) show nearly unchanged WeSpeaker ($0.7187\to 0.7171\to 0.7148$).
+Table~\ref{tab:whisper-paired} therefore leads with the \textbf{valid controlled contrast}: \code{V1.5+steer} vs.\ unsteered \code{V1.5-mix} on identical tagged text, identical speakers, and identical seeds ($n=20$ paired; clip-level bootstrap with replacement, $B=10{,}000$, seed \code{20261227}, percentile 95\% CIs). On this single tagged sentence, Layer-9 steering shifts the band ratio by $-8.74$\,dB (lower in 16/20 speakers), drops WeSpeaker by $-0.225$ (19/20), and drops UTMOS22 by $-1.259$ (17/20), with observed integrated LUFS change $+0.20$\,dB (95\% CI $[-4.16, +4.26]$\,dB, down in 9/20; equivalence requires a prespecified margin). For reference, the three longer non-whisper slots (\code{neutral}, \code{expressive\_sigh}, \code{long\_form}) show nearly unchanged WeSpeaker ($0.7187\to 0.7171\to 0.7148$).
 
 \begin{table}[t]
 \centering
-\caption{Controlled paired contrast on \code{real\_human\_20} \code{expressive\_whisper} (\code{V1.5+steer} minus unsteered \code{V1.5-mix}; identical tagged text and seeds, $n=20$ unseen speakers, 1 sentence repeated $\times$20). Stock is excluded from the delta because it received plain text without \code{[whisper]}.}
+\caption{Controlled paired contrast on \code{real\_human\_20} \code{expressive\_whisper} (\code{V1.5+steer} minus unsteered \code{V1.5-mix}; identical tagged text and seeds, $n=20$ speakers, 1 sentence repeated $\times$20). Stock is excluded from the delta because it received plain text without \code{[whisper]}.}
 \label{tab:whisper-paired}
 \sffamily\footnotesize
 \begin{tabular}{@{}lrrrr@{}}
@@ -490,11 +498,13 @@ Integrated LUFS (dB) & $-30.84$ & $-30.65$ & $+0.20$ $[-4.16, +4.26]$ & 9 / 20 \
 \end{tabular}
 \end{table}
 
-\textbf{Controlled multi-layer neutral-content whisper study ($816$ clips, \code{v1.5.2}/\code{v1.5.3}).} To remove the single-sentence confound, measure acoustic periodicity and harmonicity, and compare student-native vs.\ upstream steering on the \emph{exact same} V1.5 checkpoint, we synthesized 8 held-out LibriSpeech \code{test.clean} voices (4 low-F0 male, 4 high-F0 female) $\times$ 6 semantically neutral sentences (48 items; matched seeds, $T=0.25$, \code{--batch 1}, \code{steer\_hold=1.0}, 0 empties, 0 \code{"whisper"} read-alouds). Because upstream \code{steer.gguf} and student \code{steer\_v15.gguf} \code{delivery.whisper} at \code{L9.attn} (\code{src=19}) have cosine $0.686$ and L2 norm ratio $1.446\times$ (0.0405 vs.\ 0.0586), we evaluate both raw and L2-norm-matched doses alongside neighboring \code{L8.attn} (\code{src=17}) and global-attention \code{L7.attn} (\code{src=15}) packs extracted in one Modal L4 pass (\code{min\_cos} $\ge 0.9995$, L9 crosscheck \code{cos=1.0000}). All 816 WAVs were scored locally for YIN voiced fraction (an \emph{acoustic estimate of periodicity}, $d'(\tau)<0.15$; it does not directly measure vocal-fold activity or perceived whisper quality), Boersma HNR, Hillenbrand CPP ($-60$\,dB floor), band ratio, and LUFS, and in one Modal L4 batch for WeSpeaker, mean utterance Whisper-Turbo WER, UTMOSv2, UTMOS22, and Audiobox CE/PQ (Table~\ref{tab:whisper-ml}, Figure~\ref{fig:whisper-pareto}).
+\textbf{Controlled multi-layer neutral-content whisper study ($816$ clips, \code{v1.5.2}/\code{v1.5.3}).} To remove the single-sentence confound, measure acoustic periodicity and harmonicity, and compare student-native vs.\ upstream steering on the \emph{exact same} V1.5 checkpoint, we synthesized 8 LibriSpeech \code{test.clean} voices (4 low-F0 male, 4 high-F0 female) $\times$ 6 semantically neutral sentences (48 items; matched seeds, $T=0.25$, \code{--batch 1}, \code{steer\_hold=1.0}, 0 empties, 0 \code{"whisper"} read-alouds). Because upstream \code{steer.gguf} and student \code{steer\_v15.gguf} \code{delivery.whisper} at \code{L9.attn} (\code{src=19}) have cosine $0.686$ and L2 norm ratio $1.446\times$ (0.0405 vs.\ 0.0586), we evaluate both raw and L2-norm-matched doses alongside neighboring \code{L8.attn} (\code{src=17}) and global-attention \code{L7.attn} (\code{src=15}) packs extracted in one Modal L4 pass (\code{min\_cos} $\ge 0.9995$, L9 crosscheck \code{cos=1.0000}). All 816 WAVs were scored locally for YIN~\cite{yin} voiced fraction (an \emph{acoustic estimate of periodicity}, $d'(\tau)<0.15$; it does not directly measure vocal-fold activity or perceived whisper quality), harmonics-to-noise ratio (HNR)~\cite{hnr} and cepstral peak prominence (CPP)~\cite{cpp} ($-60$\,dB floor), band ratio, and LUFS, and in one Modal L4 batch for WeSpeaker, mean utterance Whisper-Turbo WER, UTMOSv2, UTMOS22, and Audiobox CE/PQ (Table~\ref{tab:whisper-ml}, Figure~\ref{fig:whisper-pareto}).
+
+We use 40\,ms frames at 16\,kHz with a 10\,ms hop. Frame RMS must reach both $-45$\,dBFS and 5\% of the maximum frame RMS. Seven nonempty clips had no active frames. Student L7 at dose 0.75 contributed one, L8 at 1.00 and 1.25 contributed three and one, and L9 at 1.00 and 1.25 contributed one each. We treat periodicity as missing for these clips. Arm means use available clips per metric. Other outcomes retain valid scores.
 
 \begin{table}[!htbp]
 \centering
-\caption{Controlled whisper steering study (8 unseen LibriSpeech voices $\times$ 6 neutral sentences, same V1.5 checkpoint; 10 key arms of 17). $^\dagger$L2-norm-matched to \code{student\_L9} dose 1.00 ($\|\alpha v\|\approx 0.059$). $^\ddagger$Similar observed voiced fraction to \code{student\_L7} dose 0.75 (0.1069 vs.\ 0.1085). WER is the \textbf{mean of per-utterance WERs}.}
+\caption{Controlled whisper steering study (8 LibriSpeech voices $\times$ 6 neutral sentences, same V1.5 checkpoint; 10 key arms of 17). $^\dagger$L2-norm-matched to \code{student\_L9} dose 1.00 ($\|\alpha v\|\approx 0.059$). $^\ddagger$Similar observed voiced fraction to \code{student\_L7} dose 0.75 (0.1069 vs.\ 0.1108). WER is the \textbf{mean of per-utterance WERs}.}
 \label{tab:whisper-ml}
 \sffamily\footnotesize
 \setlength{\tabcolsep}{2.8pt}
@@ -506,13 +516,13 @@ Arm & \code{src} & Dose & $\|\alpha v\|$ & Voiced $\downarrow$ & HNR $\downarrow
 \code{plain\_neutral} & -- & 0.00 & 0.000 & 0.656 & $+12.96$ & 2.76 & $-29.8$ & 0.6986 & 3.85 \\
 \code{plain + student\_L9} (no tag) & 19 & 1.00 & 0.059 & 0.588 & $+11.56$ & 2.04 & $-30.2$ & 0.6775 & 4.01 \\
 \code{tag\_only} (\code{[whisper]}) & -- & 0.00 & 0.000 & 0.472 & $+8.77$ & 1.78 & $-32.5$ & 0.5949 & 3.85 \\
-\code{student\_L8} (GDN neighbor) & 17 & 1.25 & 0.046 & 0.361 & $+6.46$ & 1.54 & $-30.9$ & 0.5044 & 3.85 \\
+\code{student\_L8} (GDN neighbor) & 17 & 1.25 & 0.046 & 0.369 & $+6.46$ & 1.54 & $-30.9$ & 0.5044 & 3.85 \\
 \code{upstream\_L9} (\code{steer.gguf}) & 19 & 1.00 & 0.041 & 0.299 & $+3.87$ & 1.38 & $-31.3$ & 0.4391 & 5.93 \\
 \code{upstream\_L9}$^\dagger$ (norm-matched) & 19 & 1.45 & 0.059 & 0.136 & $-0.11$ & 1.28 & $-31.6$ & 0.3290 & 4.60 \\
-\code{student\_L9} (shipped L9) & 19 & 1.00 & 0.059 & 0.131 & $-0.13$ & 1.25 & $-36.4$ & 0.3200 & 6.25 \\
+\code{student\_L9} (shipped L9) & 19 & 1.00 & 0.059 & 0.134 & $-0.13$ & 1.25 & $-36.4$ & 0.3200 & 6.25 \\
 \code{upstream\_L9}$^\ddagger$ (sim.\ voicing) & 19 & 1.80 & 0.073 & 0.107 & $-0.39$ & 1.27 & $-30.0$ & 0.2923 & 4.01 \\
-\code{student\_L7} (global attn.) & 15 & 0.75 & 0.082 & 0.108 & $+0.59$ & 1.28 & $-35.9$ & 0.3458 & 4.16 \\
-\code{student\_L9} (highest dose) & 19 & 1.25 & 0.073 & 0.069 & $-0.78$ & 1.23 & $-35.0$ & 0.2727 & 7.02 \\
+\code{student\_L7} (global attn.) & 15 & 0.75 & 0.082 & 0.111 & $+0.59$ & 1.28 & $-35.9$ & 0.3458 & 4.16 \\
+\code{student\_L9} (highest dose) & 19 & 1.25 & 0.073 & 0.070 & $-0.78$ & 1.23 & $-35.0$ & 0.2727 & 7.02 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -520,30 +530,18 @@ Arm & \code{src} & Dose & $\|\alpha v\|$ & Voiced $\downarrow$ & HNR $\downarrow
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig6_whisper_pareto.png}
-\caption{Controlled whisper steering Pareto and dose-response curves (8 unseen LibriSpeech voices $\times$ 6 neutral sentences, V1.5 checkpoint, 17 arms). \textbf{A:} YIN voiced fraction (acoustic periodicity estimate) vs.\ WeSpeaker cosine. \textbf{B:} Voicing drop vs.\ perturbation norm $\|\alpha v\|$. \textbf{C:} Mean utterance Whisper-Turbo WER vs.\ $\|\alpha v\|$ (dashed line = \code{tag\_only} floor).}
+\caption{Controlled whisper steering Pareto and dose-response curves (8 LibriSpeech voices $\times$ 6 neutral sentences, V1.5 checkpoint, 17 arms). \textbf{A:} YIN voiced fraction (acoustic periodicity estimate) vs.\ WeSpeaker cosine. \textbf{B:} Voicing drop vs.\ perturbation norm $\|\alpha v\|$. \textbf{C:} Mean utterance Whisper-Turbo WER vs.\ $\|\alpha v\|$ (dashed line = \code{tag\_only} floor).}
 \label{fig:whisper-pareto}
 \end{figure}
 
-Three observations summarize the controlled study (paired 8-speaker cluster-bootstrap 95\% CIs, $B=10{,}000$, seed \code{20261228}; exploratory, conditioning on six sentences and omitting selection across arms): (1)~\textbf{Tag $\times$ steering interaction (primary finding):} computing $\text{combined} - \text{tag\_only} - \text{steer\_only} + \text{plain}$ at student L9 dose 1.00 yields \textbf{$-0.273$} in YIN voiced fraction (95\% CI $[-0.392, -0.136]$), \textbf{$-7.51$\,dB} in HNR ($[-10.94, -3.65]$, $n=47$), and \textbf{$-0.254$} in WeSpeaker ($[-0.343, -0.155]$), demonstrating a strong interaction beyond additive separate effects ($-0.184$ tag-only, $-0.068$ steer-only). (2)~\textbf{Norm-matched L9 comparison ($\|\alpha v\|\approx 0.059$):} \code{upstream\_L9\_d145} minus \code{student\_L9\_d100} showed \textbf{lower observed WER} by $-1.65$ percentage points (95\% CI $[-4.83, +0.60]$) and WeSpeaker $+0.009$ ($[-0.054, +0.063]$); both intervals include zero and do not establish superiority (UTMOSv2 $+0.313$, CI $[+0.118, +0.503]$; LUFS $+4.81$\,dB, CI $[+1.52, +8.21]$). (3)~\textbf{Similar-observed-voicing comparison (\code{L7 0.75} vs.\ \code{upstream L9 1.80}):} at similar voiced fractions (0.1085 vs.\ 0.1069), \code{student\_L7} at 0.75 had higher mean WeSpeaker similarity than \code{upstream\_L9} at 1.80 (0.3458 vs.\ 0.2923; diff $+0.053$, 95\% CI $[-0.009, +0.127]$) and slightly higher mean utterance WER (4.16\% vs.\ 4.01\%; diff $+0.15$\,pp, 95\% CI $[-0.34, +0.66]$). Both intervals include zero, and neither setting has the lowest voicing (reached by \code{student\_L9} 1.25 at 0.0689) or lowest WER (reached by \code{upstream\_L9} 1.80 / \code{plain\_neutral} / \code{tag\_only} at 3.85--4.01\%). Because WeSpeaker is trained on voiced speech, we packaged a $-23$\,LUFS server-keyed blind listening study kit (\code{56} trials, \code{224} clips, balanced 12-listener quota assignment, no browser reveal) comparing \code{tag\_only}, \code{upstream\_L9\_d180}, \code{student\_L9\_d100}, and \code{student\_L7\_d075} for independent listener validation.
+\textbf{Tag and steering interaction.} Intervals use 10,000 speaker bootstrap samples (seed 20261228), conditional on six sentences. They are exploratory and do not adjust for selection among arms. For each item we subtract the two single interventions from their combination and add the plain baseline. We average complete contrasts within each speaker, then weight speakers equally. At L9 dose 1.00 the interaction in YIN voiced fraction was $-$0.271 (47 complete items, 95\% interval [$-$0.392, $-$0.134]). Weighting items equally gave $-$0.2711. The historical zero coding gave $-$0.273 (48 items, [$-$0.392, $-$0.136]). After scaling each waveform to a peak of $-$3 dBFS and recomputing the activity gate, the estimate was $-$0.244 (48 items, [$-$0.357, $-$0.115]). The direction persisted, but the magnitude depends on the gate. Peak scaling can amplify noise. The HNR interaction was $-7.51$\,dB ($[-10.94,-3.65]$, 47 items). WeSpeaker fell beyond the additive prediction by 0.254 ($[-0.343,-0.155]$, 48 items).
 
-\subsection{Blind Listening Pilot (\texorpdfstring{$n=1$}{n=1} Author-Rater)}
-\label{sec:podium-res}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig4.png}
-\caption{Single-rater ($n=1$) 24-card blind 3-way podium pilot (ties allowed). Left: mutually exclusive outcome breakdown (\emph{Solo 1st}, \emph{Shared 1st} [2-way tie], \emph{3-way tie}, \emph{Below top}) with top-group subtotal and conventional midranks (ties split positions 1--3). Right: pairwise decisive win rates with exact two-sided Clopper--Pearson 95\% CIs. Bottom: per-bucket mean midranks.}
-\label{fig:podium}
-\end{figure}
-
-Twenty-four shuffled 3-way podium cards (seed 20261227, ties allowed) were rated blind by the author. In the raw JSON (\code{v15\_wave3\_podium\_unblind.json}), six all-tied cards were encoded unevenly---three as \code{(1,1,1)} (\code{jett\_16}, \code{imogen\_15}, \code{rupert\_01}) and three as \code{(2,2,2)} (\code{cillian\_01}, \code{wyatt\_13}, \code{savannah\_20}), shifting raw stored averages downward (1.4583 / 1.5417 / 2.3333). Converting all ties to \textbf{conventional midranks} (e.g., 3-way ties = 2.0, 2-way tie for 1st = 1.5) yields mean midranks of \textbf{1.6875} for 61B Teacher, \textbf{1.7917} for V1.5+steer (Seed~1), and \textbf{2.5208} for Stock Mini (exact counts: Teacher 6 solo wins / 6 co-wins / 6 all-ties; V1.5+steer 5 / 6 / 6; Stock 0 / 2 / 6; Figure~\ref{fig:podium}).
-
-On decisive pairs, V1.5+steer beats Stock Mini \textbf{13--2} (9 ties, exact two-sided binomial $p=0.0074$, 95\% CI $[0.60,0.98]$; expressive bucket: 8--0, $p=0.0078$). Against the 61B Teacher, the result is \textbf{6--7} (11 ties, $p=1.00$, 95\% CI $[0.19,0.75]$)---\textbf{inconclusive}, consistent with a moderate advantage in either direction. All 10 expressive \emph{Cue Hit?} prompts were left unrated ($0/10$).
+\textbf{Layer and dose comparisons.} \textbf{Norm-matched L9 comparison ($\|\alpha v\|\approx 0.059$):} \code{upstream\_L9\_d145} minus \code{student\_L9\_d100} showed \textbf{lower observed WER} by $-1.65$ percentage points (95\% CI $[-4.83, +0.60]$) and WeSpeaker $+0.009$ ($[-0.054, +0.063]$); both intervals include zero and do not establish superiority (UTMOSv2 $+0.313$, CI $[+0.118, +0.503]$; LUFS $+4.81$\,dB, CI $[+1.52, +8.21]$). \textbf{Similar-observed-voicing comparison (\code{L7 0.75} vs.\ \code{upstream L9 1.80}):} at similar voiced fractions (0.1108 vs.\ 0.1069), \code{student\_L7} at 0.75 had higher mean WeSpeaker similarity than \code{upstream\_L9} at 1.80 (0.3458 vs.\ 0.2923; diff $+0.053$, 95\% CI $[-0.009, +0.127]$) and slightly higher mean utterance WER (4.16\% vs.\ 4.01\%; diff $+0.15$\,pp, 95\% CI $[-0.34, +0.66]$). Both L7 comparison intervals include zero.
 
 \subsection{Edge Reliability, Latency Pareto, and VRAM Behavior}
 \label{sec:edge-res}
 
-Across all three seeds of \code{eval-v1} ($n=120$ prompts/seed, \textbf{5-of-6 voices include a whisper prompt}; \code{Jett} has no whisper item), V1.5+steer produced zero empty/silent clips, zero tag read-alouds, 18/18 literal retention, zero playout stalls, zero shared-VRAM spills, and 0.0000 \code{short\_ack} Whisper WER. However, \textbf{strict combined gate status is \fail{} on all three seeds} (Table~\ref{tab:gate}). Reported latencies are \textbf{3-seed medians (p50), not p95 tail latencies}.
+Across all three seeds of \code{eval-v1} ($n=120$ prompts/seed, \textbf{5-of-6 voices include a whisper prompt}; \code{Jett} has no whisper item), V1.5+steer produced zero empty/silent clips, zero tag read-alouds, 18/18 literal retention, zero playout stalls, zero shared-VRAM spills, and 0.0000 \code{short\_ack} Whisper WER. However, \textbf{strict combined gate status is \fail{} on all three seeds} (Table~\ref{tab:gate}). The table gives per-seed medians. We report tail latency separately below.
 
 \begin{table}[t]
 \centering
@@ -554,7 +552,7 @@ Across all three seeds of \code{eval-v1} ($n=120$ prompts/seed, \textbf{5-of-6 v
 \begin{tabular}{@{}l r r r r r r r r@{}}
 \toprule
 \rowcolor{CardBg}
-Run & \shortstack{WER\\(P / W)} & \shortstack{LUFS Wh.\\($\ge$4/5)} & \shortstack{Band-ratio\\Wh.\ (Diag.)} & \shortstack{\code{short\_ack}\\EOS ($\le$2)} & \shortstack{\code{short\_ack}\\WeSpk ($\ge$.55)} & \shortstack{RSS\\(MiB)} & \shortstack{VRAM\\($\le$500)} & \shortstack{RTF / TTFA\\(p50)} \\
+Run & \shortstack{WER\\(P / W)} & \shortstack{LUFS Wh.\\($\ge$4/5)} & \shortstack{Band-ratio\\Wh.\ (Diag.)} & \shortstack{\code{short\_ack}\\EOS ($\le$2)} & \shortstack{\code{short\_ack}\\WeSpk ($\ge$.55)} & \shortstack{RSS\\(MiB)} & \shortstack{VRAM\\($<$500)} & \shortstack{RTF / TTFA\\(p50)} \\
 \midrule
 Seed 1 & 0.0365 / 0.0398 & 2/5\,\fail & 4/5\,\pass & 2/18\,\pass & 0.5431\,\fail & 847.7 & 479.0\,\pass & 0.26$\times$ / 143\,ms \\
 Seed 2 & 0.0398 / 0.0315 & 2/5\,\fail & 3/5\,\fail & 2/18\,\pass & 0.5837\,\pass & 832.7 & 357.4\,\pass & 0.24$\times$ / 135\,ms \\
@@ -570,7 +568,9 @@ Seed 3 & 0.0315 / 0.0315 & 3/5\,\fail & 5/5\,\pass & 3/18\,\fail & 0.5618\,\pass
 \label{fig:pareto}
 \end{figure}
 
-Figure~\ref{fig:pareto} compares local edge engines on \code{sweep36} ($n=36$) alongside 3-seed \code{eval-v1} medians: V1.5+steer achieves 0.22--0.26$\times$ RTF p50 and 128--143\,ms raw TTFA p50 (\code{sweep36}: 0.26--0.29$\times$ / 143--145\,ms), vs.\ Ming3 Q8 ICL (0.74$\times$ / 333\,ms / 2,215\,MiB VRAM), Lure Turbo mB (0.84$\times$ / 940\,ms / 2,819\,MiB VRAM), Supertonic3 CPU (0.74$\times$ / 2,436\,ms), and TinySpeech CPU (1.44$\times$ / 893\,ms / 273 stalls). In a paired \code{sweep36} VRAM A/B test toggling stream reuse on vs.\ off, peak dedicated WDDM VRAM was identical (672.8\,MiB, 0.0\,MiB diff; 26.0\,MiB shared; zero spill). Follow-up profiling with \code{GGML\_VK\_MEMORY\_LOGGER=1} (compiled into production \code{ggml-vulkan.dll}) proved \code{ggml-vulkan} holds a \textbf{flat 188.34\,MiB} across all 36 clips, freeing every transient 2.92--11.28\,MiB buffer; the discrete 582--673\,MiB WDDM plateau is therefore \textbf{NVIDIA WDDM driver slab retention} rather than a \code{zac.cpp} graph leak. As a zero-code bonus, \code{GGML\_VK\_DISABLE\_HOST\_VISIBLE\_VIDMEM=1} lowered \code{sweep36} \code{ttfa\_p50} from 110.57 to \textbf{104.64\,ms} and \code{rtf\_p50} from 0.2264 to \textbf{0.2059} at the identical 581.8\,MiB plateau (26.7\,MiB shared, zero spill).
+Figure~\ref{fig:pareto} compares local edge engines on \code{sweep36} ($n=36$) alongside 3-seed \code{eval-v1} medians: V1.5+steer achieves 0.22--0.26$\times$ RTF p50 and 128--143\,ms raw TTFA p50 (\code{sweep36}: 0.26--0.29$\times$ / 143--145\,ms), vs.\ Ming3 Q8 ICL (0.74$\times$ / 333\,ms / 2,215\,MiB VRAM), Lure Turbo mB (0.84$\times$ / 940\,ms / 2,819\,MiB VRAM), Supertonic3 CPU (0.74$\times$ / 2,436\,ms), and TinySpeech CPU (1.44$\times$ / 893\,ms / 273 stalls). In a paired \code{sweep36} VRAM A/B test toggling stream reuse on vs.\ off, peak dedicated WDDM VRAM was identical (672.8\,MiB, 0.0\,MiB diff; 26.0\,MiB shared; zero spill). The saved Vulkan log tail shows tracked device allocations returning to 188.34 MiB after transient buffers are freed. WDDM peaks of 582 to 673 MiB across runs are consistent with driver retention, but other runtime allocations or leaks cannot be ruled out. These tests measure synthesis in isolation. They do not establish conversational latency or concurrent ASR performance.
+
+Across 120 requests per seed, the 95th percentiles of raw time to first audio were 193.75, 180.05 and 181.36 ms for seeds 1 to 3. Corresponding real-time factors were 0.372, 0.374 and 0.363 (linear interpolation).
 
 % =========================================================================
 % SECTION 5 — LIMITATIONS
@@ -578,21 +578,23 @@ Figure~\ref{fig:pareto} compares local edge engines on \code{sweep36} ($n=36$) a
 \section{Limitations}
 \label{sec:limitations}
 
-\textbf{Single-rater blind evaluation.} The 24-card blind pilot uses $n=1$ rater (the author), leaves expressive \emph{Cue Hit?} unrated ($0/10$), and yields an inconclusive 6--7 result against the 61B Teacher (CI $[0.19,0.75]$). The \code{v1.5.2} teacher \code{reference\_cfg=1.0} ablation closed the Seed-TTS WER question (Section~\ref{sec:sota-res}), but human listening from 12--16 independent raters remains open; our server-keyed blind whisper study kit (\code{56} trials, $-23$\,LUFS) is packaged for collection.
 
 \textbf{Whisper metrics and experimental L7 scope.} The earlier \code{real\_human\_20} run gave Stock plain text and repeated one sentence. Our 816-clip neutral-content study resolved those confounds and measured acoustic periodicity/harmonicity (YIN, HNR, CPP; these do not directly measure vocal-fold activity or perceived whisper quality). Only \code{delivery.whisper} was evaluated at \code{L7.attn} (\code{steer\_v15\_L7.gguf}); non-whisper directions remain on \code{L9.attn}, and 8-speaker cluster-bootstrap intervals across arms are exploratory and include zero for both \code{upstream\_L9 1.45} vs.\ \code{student\_L9 1.00} WER and \code{student\_L7 0.75} vs.\ \code{upstream\_L9 1.80} WeSpeaker/WER. Under ITU-R BS.1770-4~\cite{iturbs1770} K-weighting, 1--4\,kHz energy keeps Cillian and Wyatt above the locked $-8$\,dB $\Delta$LUFS threshold even under deep whisper.
 
-\textbf{Automated gate failures and WDDM VRAM.} All three \code{eval-v1} seeds failed at least one predefined threshold (Table~\ref{tab:gate}), including Seed~3 hitting 3/18 \code{short\_ack} EOS duration flags ($\text{WER}=0.0$) and 582.1\,MiB dedicated VRAM ($>500$\,MiB target, no spill), and Seed~1 missing \code{short\_ack} WeSpeaker (0.5431 vs.\ 0.55). Profiling proved \code{ggml-vulkan} stays flat at 188.34\,MiB while NVIDIA WDDM retains slabs up to 582--673\,MiB.
+\textbf{Automated gate failures and WDDM VRAM.} All three \code{eval-v1} seeds failed at least one predefined threshold (Table~\ref{tab:gate}), including Seed~3 hitting 3/18 \code{short\_ack} EOS duration flags ($\text{WER}=0.0$) and 582.1\,MiB dedicated VRAM ($>500$\,MiB target, no spill), and Seed~1 missing \code{short\_ack} WeSpeaker (0.5431 vs.\ 0.55).
 
-\textbf{Upsampling duplicates and adapter discrepancy.} Expressive/whisper upsampling introduced 4,110 duplicate rows into the packed training tensor (20,414 total vs.\ 16,304 unique). While validation, steering extraction, and the public dataset release were deduplicated, future fine-tuning should train on unique rows only. Additionally, an early pre-release adapter steered 39 bare-exclamation prompts plus one IPv6 literal (\code{em\_101}); the shipped standalone adapter masks URLs (0/180 on EmergentTTS) but still falls back to \code{expressive.61b\_acting} on generic alphabetic brackets, unlike the production VoiceAIDecison adapter.
+\textbf{Upsampling duplicates and adapter discrepancy.} Expressive/whisper upsampling introduced 4,110 duplicate rows into the packed training tensor (20,414 total vs.\ 16,304 unique). While validation, steering extraction, and the public dataset release were deduplicated, upsampling changes the effective weighting of the training examples. Additionally, an early pre-release adapter steered 39 bare-exclamation prompts plus one IPv6 literal (\code{em\_101}); the shipped standalone adapter masks URLs (0/180 on EmergentTTS) but still falls back to \code{expressive.61b\_acting} on generic alphabetic brackets, unlike the production VoiceAIDecison adapter.
 
 % =========================================================================
 % SECTION 6 — CONCLUSION
 % =========================================================================
+\clearpage
 \section{Conclusion}
 \label{sec:conclusion}
 
-We fine-tuned ZONOS3-Mini on raw pre-vocoder ZAC-1 codes from ZONOS3-Small (61B total / 3.9B active) plus 12.0\% CC-BY-4.0 real human rows and fitted activation-steering bundles inside the fine-tuned model without modifying C++ inference code. Raw ZAC-1 targets avoid 75.41\% discrete token disagreement and lower 500-step validation cross-entropy by 0.3600. On Seed-TTS-eval EN ($n=200$), lowering the 61B teacher from \code{reference\_cfg=1.35} to \code{1.0} closes its entire WER gap (0.0192$\to$0.0164), confirming noise transfer, while V1.5-mix still leads on UTMOSv2/UTMOS22/CE/PQ ($+0.126$--$+0.285$) with tied WER and $-0.0160$ WeSpeaker. In our controlled 816-clip neutral-content whisper study, \code{[whisper]} and student \code{L9} steering (dose 1.00) interact super-additively ($-0.273$ YIN periodicity estimate beyond separate effects, 95\% CI $[-0.392, -0.136]$; 0 read-alouds). At matched norm ($\|\alpha v\|\approx 0.059$), \code{upstream\_L9} (1.45) showed lower observed WER than \code{student\_L9} (1.00; $-1.65$\,pp, CI $[-4.83, +0.60]$); at similar voiced fractions (0.1085 vs.\ 0.1069), \code{student\_L7} (0.75) showed higher mean WeSpeaker ($+0.053$, CI $[-0.009, +0.127]$) and slightly higher mean utterance WER ($+0.15$\,pp, CI $[-0.34, +0.66]$) than \code{upstream\_L9} (1.80). On RTX~3050, \code{ggml-vulkan} holds a flat 188.34\,MiB while median latency runs 0.22--0.26$\times$ RTF and 128--143\,ms TTFA (\code{GGML\_VK\_DISABLE\_HOST\_VISIBLE\_VIDMEM=1}: 0.2059$\times$ / 104.6\,ms on \code{sweep36}). Priority next steps are collecting 12--16 independent ratings via the packaged blind listening study kit, testing non-whisper directions at \code{L7}, and closing the remaining \code{eval-v1} reliability thresholds.
+Direct codec supervision avoids a lossy token round trip, but the 36 paired speech examples show mixed downstream effects. On V1.5, the whisper tag and layer 9 steering jointly reduced estimated periodicity more than the sum of their separate effects. The interaction persisted after peak scaling and came with a loss of speaker similarity. The compact model ran on a 4\,GB laptop GPU, yet none of the three runs met every reliability target. Public benchmark differences apply to the tested systems and cannot establish general superiority.
+
+\textbf{Responsible use.} Use reference recordings only with permission for the intended synthesis. Disclose synthetic speech and avoid impersonation. Embedding similarity is a model score and cannot establish identity, consent or perceptual fidelity.
 
 \section*{Acknowledgments and Licensing}
 
@@ -603,6 +605,14 @@ This work builds on Zyphra's open-source \textbf{ZONOS3-Mini} and \textbf{ZONOS3
 % =========================================================================
 \begin{thebibliography}{12}
 \small
+\bibitem{coco} S. Wang et al. CoCoEmo: Composable and Controllable Human-Like Emotional TTS via Activation Steering. \emph{ICML}, PMLR 306, 130047--130068, 2026.
+\bibitem{steerspeech} A. Benazir et al. SteerSpeech: Activation Steering for Emotion Control in Generated Speech. \emph{arXiv:2610.10415}, 2026.
+\bibitem{rate} F. Verdini et al. Controlling Speaking Rate in Autoregressive TTS via Activation Steering. \emph{arXiv:2609.33810}, 2026.
+\bibitem{loud} S. Akti and A. Waibel. Loud and Clear: Dynamic Activation Steering for Improving Speech Intelligibility in Noisy Environments. \emph{arXiv:2610.07647}, 2026.
+\bibitem{yin} A. de Cheveign\'e and H. Kawahara. YIN, a fundamental frequency estimator for speech and music. \emph{JASA}, 111, 1917--1930, 2002. doi:10.1121/1.1458024.
+\bibitem{hnr} P. Boersma. Accurate short-term analysis of the fundamental frequency and the harmonics-to-noise ratio of a sampled sound. \emph{IFA Proceedings}, 17, 97--110, 1993.
+\bibitem{cpp} J. Hillenbrand, R. A. Cleveland and R. L. Erickson. Acoustic correlates of breathy vocal quality. \emph{JSHR}, 37, 769--778, 1994. doi:10.1044/jshr.3704.769.
+\bibitem{utmos} T. Saeki et al. UTMOS: UTokyo-SaruLab System for VoiceMOS Challenge 2022. \emph{Interspeech}, 4521--4525, 2022.
 \bibitem{zyphra2026zonos3mini}
 Gabriel Clark, Sofian Mejjoute, George Close, and Beren Millidge.
 \newblock {ZONOS3-Mini Technical Report}.
@@ -629,7 +639,7 @@ Philip Anastassiou et al.
 \newblock \emph{arXiv:2406.02430}, 2024.
 
 \bibitem{emergenttts}
-Ruskin Raj Manku, Yuzhi Tang, Xingjian Shi, Mu Li, and Alexander Smola.
+Ruskin Raj Manku, Yuzhi Tang, Xingjian Shi, Mu Li, and Alex Smola.
 \newblock {EmergentTTS-Eval}: Evaluating TTS models on complex prosodic, expressiveness, and linguistic challenges using model-as-a-judge.
 \newblock \emph{arXiv:2505.23009}, 2025.
 
@@ -672,7 +682,7 @@ International Telecommunication Union.
 \section{Runtime Configuration, Calibration, and Adapter Postmortem}
 \label{app:runtime}
 
-Table~\ref{tab:runtime} lists production \code{zonos3-lean} settings across evaluation suites (stock fallback uses $T=0.0$ and prefill~1; public-subset \code{V1.5-mix} and \code{real\_human\_20} use $T=0.25$, \code{silence\_prefill=3}, \code{compressor="relaxed"}, and \code{--batch 1}; the 61B teacher ran \code{q8} with \code{reference\_cfg=1.35}). Per \code{generate.cpp:431,439}, \code{controls\_cfg\_scale} is allowed only under \code{speaker\_mode="embedding"} with non-empty \code{controls}, never combined with \code{speaker\_cfg\_scale != 1.0}, and remains at 1.0 on \code{--batch 1}.
+Table~\ref{tab:runtime} describes the laptop configuration. Stock fallback defaults are shown for context. Historical public-subset overrides are unverified. Per \code{generate.cpp:431,439}, \code{controls\_cfg\_scale} is allowed only under \code{speaker\_mode="embedding"} with non-empty \code{controls}, never combined with \code{speaker\_cfg\_scale != 1.0}, and remains at 1.0 on \code{--batch 1}.
 
 \begin{table}[!htbp]
 \centering
@@ -713,11 +723,13 @@ Rupert (\code{en-British\_M\_1}) & 0.90 & 0.95 & 0.95 & 1.00 & 0.90 \\
 \par\vspace{2pt}{\sffamily\scriptsize\color{InkMuted}$^{\ast}$Disabled by default in v1.5.0 (\code{enable\_urgent\_shout=False}, \code{steer\_exclamations=False}).}
 \end{table}
 
-\textbf{IPv6 regex postmortem.} The pre-fix adapter matched any bracketed substring via \code{r"\textbackslash[([\^{}\textbackslash]]+)\textbackslash]"}, causing 1 false trigger on EmergentTTS prompt \code{em\_101} (containing an IPv6 URL literal \code{[2001:0db8:85a3::8a2e:0370:7334]}) alongside 39 bare-exclamation steers (across those 40 changed clips: WeSpk $-0.0208$, $p=0.936$; CE $-0.0267$, $p=0.354$; PQ $+0.0033$, $p=0.162$). The shipped standalone adapter masks \code{https?://} URLs with equal-length spaces to preserve character offsets for \code{control\_spans} and restricts matches to alphabetic cue syntax (0/180 triggers on EmergentTTS), though unknown alphabetic brackets still fall back to \code{expressive.61b\_acting}. The production VoiceAIDecison adapter restricts matches to explicit known keywords only.
+\textbf{Adapter changes.} An earlier adapter triggered on the IPv6 literal in \code{em\_101} and 39 bare exclamations. The release masks URLs and disables exclamation steering by default. Unknown alphabetic tags can still trigger the acting direction.
 
 \clearpage
 \section{Reproducibility, SHA-256 Checksums, and Cloud Compute}
 \label{app:repro}
+
+\textbf{Scope of reproduction.} The public replay reads saved scores. It does not synthesize audio or repeat training. Some historical runners depend on private helpers, workstation paths and separately obtained datasets. See \code{repro/REPRODUCE.md} for commands, required inputs and limits. The original audio and full training manifest are outside the release.
 
 \begin{table}[!htbp]
 \centering
@@ -778,6 +790,7 @@ Seed-TTS \code{cfg=1.0} neural scoring (218.7\,s) & Modal L4 & \$0.049 \\
 \par\vspace{2.5pt}{\sffamily\scriptsize\color{InkMuted}\emph{Replay estimate from released dataset:} Subtracting both H200 teacher-synthesis rows (\$12.276) gives \textbf{\$3.803} (still includes \$0.791 QC); skipping QC as well on the already-filtered 16,304-row \code{zonos3-vibrant-zac1} release gives \textbf{$\sim$\$3.01}. \emph{Exploratory R\&D excluded above ($\sim$\$13.4):} Stage~0 smoke (\$0.33), Stage~1 10k H100 pilot (\$4.25 synth + \$2.94 QC/pack/LoRA/Muon), and V1 training/QC/pack (\$5.87).}
 \end{table}
 
+\clearpage
 \begin{table}[!htbp]
 \centering
 \caption{JSON provenance map linking report tables and figures to raw files under \href{https://github.com/Arudchayan/zonos3-mini-vibrant/tree/main/benchmarks/results}{\code{benchmarks/results/}}.}
@@ -795,13 +808,18 @@ Figure~\ref{fig:codec} (Codec Ablation) & \code{stage1\_reencoded\_control.json}
 Figure~\ref{fig:train} (Training Curves) & \code{v15\_train\_summary.json}, \code{stage1\_pilot\_v1\_train\_pilot\_full\_muon\_v1.json}, \code{stage1\_reencoded\_control.json} \\
 Figure~\ref{fig:sota} \& Table~\ref{tab:sota} (61B) & \code{v15\_wave35\_sota\_61b\_eval.json}, \code{wave35\_hf\_teacher\_summary.json} \\
 Figure~\ref{fig:whisper} \& Table~\ref{tab:whisper-paired} & \code{v15\_wave3\_eval.json}, \code{v15\_wave3\_gate.json} (right panel) \\
-Figure~\ref{fig:podium} (Blind Pilot) & \code{v15\_wave3\_podium\_unblind.json} \\
 Table~\ref{tab:gate} (3-Seed Reliability) & \code{v15\_wave3\_gate.json} \\
 Figure~\ref{fig:pareto} (Edge Pareto / VRAM) & \code{wave35\_vram\_ab.json}, \code{r5\_challenger\_bakeoff.json}, \code{vram\_plateau\_diag.json} \\
-Table~\ref{tab:sota} (\code{cfg=1.0} Ablation) & \code{seed\_tts\_teacher\_cfg10\_ablation.json} \\
-Table~\ref{tab:whisper-ml} \& Figure~\ref{fig:whisper-pareto} & \code{steer\_v15\_multilayer\_report.json}, \code{whisper\_steering\_study\_scores.json} \\
+Teacher guidance and timing & \code{seed\_tts\_teacher\_cfg10\_ablation.json}, \code{v15\_audit\_inputs.json} \\
+Table~\ref{tab:whisper-ml} \& Figure~\ref{fig:whisper-pareto} & \code{steer\_v15\_multilayer\_report.json}, \code{whisper\_steering\_study\_scores.json}, \code{v15\_peak\_voicing.json} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\subsection*{Replaying the revision}
+Run \code{python repro/replay\_v15\_audit.py} for the two pilot losses, training row counts, teacher comparisons and timing percentiles. The numeric supplement contains the reference word counts, per-system edit counts, CFG 1.0 neural scores and three sets of request timings. It omits transcripts and audio. The teacher contrasts use 200 paired records. The four automatic quality scores should not be treated as independent confirmations.
+
+Run \code{python benchmarks/audit\_whisper.py} to reproduce the interaction and layer contrasts. The original score file retains historical zeros. The replay uses active-frame counts to identify missing values. Its peak-scaled sensitivity analysis uses a separate per-clip score file computed from the original 816 waveforms. A fresh waveform analysis requires those original files.
+
+\textbf{Speaker provenance.} The local evaluation manifest lists 20 speaker IDs. The packing entry point adds these IDs to a default exclusion list when that manifest is present. The stored training summary lacks the final exclusion list. We cannot independently verify disjointness from the training set or from upstream pretraining. The within-checkpoint interaction compares the same speaker references across conditions.
 \end{document}

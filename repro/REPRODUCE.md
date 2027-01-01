@@ -12,7 +12,7 @@ Everything in this section uses Python's standard library only and runs from the
 # 1. Verify the standalone steering adapter + 6x5 calibration wrapper (0/30 mismatches)
 python tag_steer_adapter.py
 
-# 2. Replay published JSON tables, paired whisper contrast, podium midranks, and gate status
+# 2. Replay published JSON tables, paired whisper contrast and gate status
 python repro/replay_results.py
 
 # 3. Regenerate all 6 release SVG figures under assets/figures/
@@ -37,6 +37,21 @@ python repro/VERIFY_CHECKSUMS.py \
 *(Note: `repro/SHA256SUMS.txt` is retained only for the internal workstation archive layout with `distill/` and `gguf/` subdirectories and optional intermediate checkpoints. Use `repro/HF_SNAPSHOT_SHA256SUMS.txt` for public downloads.)*
 
 ---
+
+### Revision analyses
+
+Run these commands from the repository root using Python 3.12. The two audit scripts require NumPy and SciPy. They replay numeric records without model access. See [the evidence audit](V15_AUDIT.md) for the provenance, caveats and proposed compute budget.
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m pytest -q
+python repro/replay_v15_audit.py
+python benchmarks/audit_whisper.py
+```
+
+To regenerate the plot, install matplotlib and add `--plot paper/figures/fig6_whisper_pareto.png` to the last command. The archived study scores preserve the original zero coding. The audit uses the active frame counts to exclude undefined measurements. To rebuild the peak sensitivity file from all 816 original WAVs, add `--audio-root PATH` where PATH contains the recorded `data/voice_lab/` tree. This writes numeric results only. Historical rankings remain available via `python repro/replay_results.py --historical-podium`.
+
+Extract `paper/arxiv_submission.tar.gz` to an empty directory and run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice from that directory. Check the final log for unresolved citations and references.
 
 ## 2. Local Inference with Upstream `Zyphra/ZONOS3` (`zonos3-server`)
 

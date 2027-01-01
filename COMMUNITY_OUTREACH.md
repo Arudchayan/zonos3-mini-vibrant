@@ -32,7 +32,7 @@ This cleanly registers the derivative model under both `Zyphra/ZONOS3-Mini` and 
 > - **Training recipe:** `2,400` Full-Muon steps (`$2.45` A100-80GB) on `20,414` balanced ZAC-1 synthetic examples (`16,304` unique before upsampling) from `Zyphra/ZONOS3-Small` + `12%` CC-BY-4.0 real human speech (LibriTTS-R + HiFi-TTS, excluded from the scrubbed synthetic dataset).
 > - **Public head-to-head (single-batch L4 scoring, `1,140` clips; teacher ran at `reference_cfg=1.35` across all 380 prompts, not ablated at `1.0`):** On EmergentTTS-Eval (`n=180`), `v15_mix` moves WeSpk `0.7883 → 0.8406` (`39.2%` of the 61B teacher gap), Audiobox CE `6.1981 → 6.2849` (`97.4%` of gap), and beats the neutral 61B teacher on UTMOSv2 (`3.6302` vs `3.4476`) and Audiobox PQ (`7.9384` vs `7.8655`). On Seed-TTS-eval EN (`n=200`), WER drops `0.0178 → 0.0164` and CE/PQ improve `+0.1905 / +0.2499` vs stock.
 > - **Edge speed (`RTX 3050 4 GB`, `--batch 1`):** `0.22–0.26×` RTF p50, `128–143 ms` raw TTFA p50, `833–864 MiB` peak RSS, zero shared-VRAM spill.
-> - **Known caveats:** Our blind podium deck (`24` cards: `v15_steer_s1` `13–2` vs stock, `6–7` vs 61B teacher) currently has `n=1` listener with expressive `cue_hit` unrated, and our strict locked ITU-R BS.1770 LUFS whisper gate fails because K-weighting boosts 1–4 kHz unvoiced whisper energy (even the 61B teacher hits positive `dLUFS` on `wyatt_07`). We're opening a `$0` blind podium Space (`https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium`) to collect multi-rater JSON ratings.
+
 >
 > Would love any feedback from the ZONOS3 team on `steer.gguf` calibration conventions or the `teacher` `reference_cfg` comparison. Full paper, raw JSONs, and checksums are in the repo.
 
@@ -66,10 +66,10 @@ This cleanly registers the derivative model under both `Zyphra/ZONOS3-Mini` and 
 
 **Post 2:**
 > Paired with a 25 KB V1.5-native 5-direction `steer_v15.gguf` (`L9.attn`):
-> - Whisper transfers zero-shot to 20 unseen LibriSpeech speakers (`Δtilt -1.2 → -18.2 dB`)
-> - 24-card blind podium (`n=1` listener so far): `13–2` vs stock (`p=0.007`), `6–7` vs 61B teacher (`p=1.0`)
+
+> - On one tagged sentence across 20 LibriSpeech references, steering reduced the band ratio by 8.74 dB and WeSpeaker similarity by 0.225.
 >
-> Help us expand beyond `n=1` in the free CPU blind Space: `https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium`
+
 > Big thanks to @ZyphraAI for open-sourcing ZONOS3!
 
 ---
@@ -86,12 +86,12 @@ This cleanly registers the derivative model under both `Zyphra/ZONOS3-Mini` and 
 > - **EmergentTTS-Eval (`n=180`):** WeSpk `0.7883 → 0.8406` (vs teacher `0.9216`, `39.2%` gap recovered), Audiobox CE `6.1981 → 6.2849` (vs `6.2872`, `97.4%` gap), UTMOSv2 `3.6302` (vs teacher `3.4476`), Audiobox PQ `7.9384` (vs teacher `7.8655`).
 > - **Seed-TTS-eval EN (`n=200`):** WER `0.0178 → 0.0164`, Audiobox CE `+0.1905` (`p=1.9e-16`), PQ `+0.2499` (`p=3.0e-9`).
 > - **Zero-shot whisper steering:** `real_human_20` whisper `Δtilt` moves `stock -1.20 dB → v15_mix -9.46 dB → v15_steer -18.20 dB`.
-> - **Blind podium (`24` cards, `n=1` listener):** `v15_steer_s1` vs stock `13–2` (`p=0.0074`), vs 61B teacher `6–7` (`p=1.0`).
+
 >
 > **Limitations and failed checks:**
 > - Locked LUFS whisper gate fails (`2/5, 2/5, 3/5`) because ITU-R BS.1770 K-weighting boosts 1–4 kHz unvoiced whisper energy; acoustic tilt diagnostic passes on `s1` (`4/5`) and `s3` (`5/5`).
 > - The unsteered real-human check failed aggregate `real_human_20` WeSpk (`0.6143 < 0.667`) because actually whispering drops unvoiced ResNet34 similarity (`0.4389` vs `0.6881`).
-> - Blind rating is currently `n=1` with `cue_hit` unrated — we built a `$0` HF Space for community multi-rater validation.
+
 > - Teacher ran at `reference_cfg=1.35` across all 380 prompts (not yet ablated at `1.0`).
 >
 > Links: Model `https://huggingface.co/ArudchayanMAN/ZONOS3-Mini-Vibrant` · Paper `PAPER.md` · `$0` Blind Space `https://huggingface.co/spaces/ArudchayanMAN/zonos3-vibrant-podium` · Repro/Checksums `https://github.com/arudchayan/zonos3-mini-vibrant`. All credit to Zyphra for the Apache-2.0 base/teacher models and MIT `ZONOS3` runtime.

@@ -1,3 +1,7 @@
+## V1.5 report correction
+
+The [revised report](PAPER.md) supersedes the interpretation and estimates below. Excluding undefined periodicity gives a tag by steering interaction of −0.271 on 47 complete items (95% speaker-bootstrap interval [−0.392, −0.134]). The 4 GB laptop measurements cover inference. The final training run used an A100 80 GB. Model files and historical tags are unchanged.
+
 # ZONOS3-Mini-Vibrant `v1.5.3` — Final PI Review Patch & Balanced Listening Study
 
 **Corrects the L7 whisper ranking wording, reports direct paired 8-speaker cluster-bootstrap CIs and the tag × steering interaction, tightens the Abstract, enlarges the 3-panel figure, fixes GitHub mobile table width, adds a standalone L7 invocation snippet, and upgrades the blind listening study server to a balanced 12-listener collision-free schedule with two-way bootstrap analysis.**
@@ -63,5 +67,4 @@
 
 - **`0/3` combined reliability gate passes** (`eval-v1`: 120 prompts total across 6 voices per seed, RTX 3050 4 GB, custom `zonos3-lean` build).
 - **Whisper trade-off (`real_human_20`, 1 tagged sentence ×20 unseen speakers):** `V1.5+steer` vs. `V1.5-mix` shifts `<1 / 1–4 kHz` band ratio by `−8.74 dB` (`16/20`), WeSpeaker by `−0.225` (`19/20`), UTMOS22 by `−1.259` (`17/20`), LUFS `+0.20 dB` (`[-4.16, +4.26] dB`).
-- **Single-rater blind pilot (`n=1`, `cue_hit=0/10` unrated)** and **English-only scope**.
 - **Teacher `reference_cfg=1.35`** was uniform across all 380 public-subset prompts; Seed-TTS WER was `0.0164` (`36/2,190`) for V1.5-mix, `0.0178` (`39/2,190`) for Stock, and `0.0192` (`42/2,190`) for Teacher.

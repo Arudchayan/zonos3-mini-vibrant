@@ -1,0 +1,3852 @@
+{
+  "seed": {
+    "seed_000": {
+      "utmos22": 4.08,
+      "utmosv2": 3.4863,
+      "audiobox_ce": 5.4119,
+      "audiobox_pq": 6.6134,
+      "wespk": 0.69991,
+      "words": 5,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_001": {
+      "utmos22": 3.4571,
+      "utmosv2": 3.4121,
+      "audiobox_ce": 5.2762,
+      "audiobox_pq": 6.5132,
+      "wespk": 0.683,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_002": {
+      "utmos22": 4.4665,
+      "utmosv2": 3.9062,
+      "audiobox_ce": 6.125,
+      "audiobox_pq": 7.722,
+      "wespk": 0.74496,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_003": {
+      "utmos22": 3.4681,
+      "utmosv2": 3.1016,
+      "audiobox_ce": 4.9177,
+      "audiobox_pq": 6.3417,
+      "wespk": 0.59498,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_004": {
+      "utmos22": 3.838,
+      "utmosv2": 3.2031,
+      "audiobox_ce": 5.4378,
+      "audiobox_pq": 6.2017,
+      "wespk": 0.76511,
+      "words": 12,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 0,
+      "v15_mix": 1
+    },
+    "seed_005": {
+      "utmos22": 3.2778,
+      "utmosv2": 2.418,
+      "audiobox_ce": 4.9297,
+      "audiobox_pq": 5.545,
+      "wespk": 0.75602,
+      "words": 16,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_006": {
+      "utmos22": 4.3749,
+      "utmosv2": 4.0625,
+      "audiobox_ce": 6.1323,
+      "audiobox_pq": 7.131,
+      "wespk": 0.75855,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_007": {
+      "utmos22": 3.5792,
+      "utmosv2": 3.0059,
+      "audiobox_ce": 4.883,
+      "audiobox_pq": 5.4381,
+      "wespk": 0.78166,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 1,
+      "v15_mix": 0
+    },
+    "seed_008": {
+      "utmos22": 3.8271,
+      "utmosv2": 3.002,
+      "audiobox_ce": 5.7806,
+      "audiobox_pq": 6.3392,
+      "wespk": 0.74129,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_009": {
+      "utmos22": 4.0237,
+      "utmosv2": 3.4023,
+      "audiobox_ce": 5.5967,
+      "audiobox_pq": 6.2187,
+      "wespk": 0.73669,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_010": {
+      "utmos22": 3.7454,
+      "utmosv2": 2.9199,
+      "audiobox_ce": 5.3612,
+      "audiobox_pq": 7.1819,
+      "wespk": 0.52948,
+      "words": 4,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_011": {
+      "utmos22": 4.2731,
+      "utmosv2": 3.8184,
+      "audiobox_ce": 5.7938,
+      "audiobox_pq": 7.3133,
+      "wespk": 0.74135,
+      "words": 11,
+      "cfg10": 2,
+      "teacher_61b": 2,
+      "stock": 2,
+      "v15_mix": 2
+    },
+    "seed_012": {
+      "utmos22": 3.6941,
+      "utmosv2": 2.7969,
+      "audiobox_ce": 4.7473,
+      "audiobox_pq": 6.0714,
+      "wespk": 0.74246,
+      "words": 10,
+      "cfg10": 2,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_013": {
+      "utmos22": 3.7387,
+      "utmosv2": 3.3574,
+      "audiobox_ce": 5.6632,
+      "audiobox_pq": 6.2001,
+      "wespk": 0.61294,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_014": {
+      "utmos22": 3.6369,
+      "utmosv2": 2.8633,
+      "audiobox_ce": 5.2193,
+      "audiobox_pq": 6.2518,
+      "wespk": 0.67033,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_015": {
+      "utmos22": 3.5763,
+      "utmosv2": 3.0938,
+      "audiobox_ce": 5.4138,
+      "audiobox_pq": 6.2847,
+      "wespk": 0.63061,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_016": {
+      "utmos22": 4.2076,
+      "utmosv2": 3.6875,
+      "audiobox_ce": 6.1031,
+      "audiobox_pq": 7.5833,
+      "wespk": 0.71663,
+      "words": 15,
+      "cfg10": 2,
+      "teacher_61b": 2,
+      "stock": 2,
+      "v15_mix": 2
+    },
+    "seed_017": {
+      "utmos22": 4.1865,
+      "utmosv2": 3.0488,
+      "audiobox_ce": 5.4938,
+      "audiobox_pq": 6.2745,
+      "wespk": 0.63299,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_018": {
+      "utmos22": 4.1941,
+      "utmosv2": 3.2168,
+      "audiobox_ce": 5.683,
+      "audiobox_pq": 6.4776,
+      "wespk": 0.72978,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_019": {
+      "utmos22": 4.0825,
+      "utmosv2": 3.5762,
+      "audiobox_ce": 5.199,
+      "audiobox_pq": 6.2081,
+      "wespk": 0.74147,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_020": {
+      "utmos22": 4.1772,
+      "utmosv2": 2.9785,
+      "audiobox_ce": 5.0652,
+      "audiobox_pq": 6.6458,
+      "wespk": 0.81767,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_021": {
+      "utmos22": 2.8542,
+      "utmosv2": 2.5352,
+      "audiobox_ce": 4.8298,
+      "audiobox_pq": 5.3861,
+      "wespk": 0.74845,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_022": {
+      "utmos22": 4.224,
+      "utmosv2": 3.2168,
+      "audiobox_ce": 5.9285,
+      "audiobox_pq": 7.1536,
+      "wespk": 0.65617,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 1,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_023": {
+      "utmos22": 2.4199,
+      "utmosv2": 2.8262,
+      "audiobox_ce": 4.7896,
+      "audiobox_pq": 5.0419,
+      "wespk": 0.72908,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_024": {
+      "utmos22": 3.8743,
+      "utmosv2": 2.8027,
+      "audiobox_ce": 5.1431,
+      "audiobox_pq": 6.6243,
+      "wespk": 0.76177,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_025": {
+      "utmos22": 4.3768,
+      "utmosv2": 3.2695,
+      "audiobox_ce": 5.5711,
+      "audiobox_pq": 6.6245,
+      "wespk": 0.75235,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_026": {
+      "utmos22": 4.0768,
+      "utmosv2": 2.9238,
+      "audiobox_ce": 5.8915,
+      "audiobox_pq": 7.4775,
+      "wespk": 0.64268,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_027": {
+      "utmos22": 3.4209,
+      "utmosv2": 2.9941,
+      "audiobox_ce": 5.1628,
+      "audiobox_pq": 5.4315,
+      "wespk": 0.72553,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_028": {
+      "utmos22": 4.3183,
+      "utmosv2": 3.4414,
+      "audiobox_ce": 5.5668,
+      "audiobox_pq": 5.997,
+      "wespk": 0.72329,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_029": {
+      "utmos22": 3.8643,
+      "utmosv2": 2.9609,
+      "audiobox_ce": 5.0101,
+      "audiobox_pq": 5.914,
+      "wespk": 0.71444,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_030": {
+      "utmos22": 3.2916,
+      "utmosv2": 2.4355,
+      "audiobox_ce": 5.0885,
+      "audiobox_pq": 6.5843,
+      "wespk": 0.7694,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 5
+    },
+    "seed_031": {
+      "utmos22": 2.799,
+      "utmosv2": 2.9316,
+      "audiobox_ce": 5.423,
+      "audiobox_pq": 6.1758,
+      "wespk": 0.76222,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_032": {
+      "utmos22": 3.4533,
+      "utmosv2": 2.9727,
+      "audiobox_ce": 5.0235,
+      "audiobox_pq": 6.4245,
+      "wespk": 0.55688,
+      "words": 6,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_033": {
+      "utmos22": 4.3801,
+      "utmosv2": 3.6387,
+      "audiobox_ce": 6.044,
+      "audiobox_pq": 7.3034,
+      "wespk": 0.78971,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_034": {
+      "utmos22": 4.2447,
+      "utmosv2": 3.4199,
+      "audiobox_ce": 5.9015,
+      "audiobox_pq": 6.9126,
+      "wespk": 0.76382,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_035": {
+      "utmos22": 4.1643,
+      "utmosv2": 3.5059,
+      "audiobox_ce": 5.8948,
+      "audiobox_pq": 7.3955,
+      "wespk": 0.64355,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_036": {
+      "utmos22": 3.54,
+      "utmosv2": 3.1035,
+      "audiobox_ce": 5.2531,
+      "audiobox_pq": 6.0597,
+      "wespk": 0.64085,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_037": {
+      "utmos22": 4.223,
+      "utmosv2": 3.2188,
+      "audiobox_ce": 6.0672,
+      "audiobox_pq": 7.4783,
+      "wespk": 0.77055,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_038": {
+      "utmos22": 4.2533,
+      "utmosv2": 3.3164,
+      "audiobox_ce": 5.6571,
+      "audiobox_pq": 6.4128,
+      "wespk": 0.48687,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_039": {
+      "utmos22": 4.4316,
+      "utmosv2": 3.4023,
+      "audiobox_ce": 6.0846,
+      "audiobox_pq": 7.3057,
+      "wespk": 0.72771,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_040": {
+      "utmos22": 4.3096,
+      "utmosv2": 2.9238,
+      "audiobox_ce": 5.7751,
+      "audiobox_pq": 6.2802,
+      "wespk": 0.66695,
+      "words": 16,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_041": {
+      "utmos22": 4.2923,
+      "utmosv2": 3.2695,
+      "audiobox_ce": 5.3074,
+      "audiobox_pq": 6.5048,
+      "wespk": 0.72306,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_042": {
+      "utmos22": 4.077,
+      "utmosv2": 2.8496,
+      "audiobox_ce": 5.7217,
+      "audiobox_pq": 6.4775,
+      "wespk": 0.65977,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_043": {
+      "utmos22": 3.2346,
+      "utmosv2": 3.0117,
+      "audiobox_ce": 5.2673,
+      "audiobox_pq": 6.4252,
+      "wespk": 0.67888,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_044": {
+      "utmos22": 4.2492,
+      "utmosv2": 3.9062,
+      "audiobox_ce": 6.0299,
+      "audiobox_pq": 7.33,
+      "wespk": 0.7153,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_045": {
+      "utmos22": 3.6072,
+      "utmosv2": 3.2031,
+      "audiobox_ce": 5.3091,
+      "audiobox_pq": 6.111,
+      "wespk": 0.63708,
+      "words": 10,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_046": {
+      "utmos22": 4.2578,
+      "utmosv2": 3.2305,
+      "audiobox_ce": 5.7286,
+      "audiobox_pq": 6.8505,
+      "wespk": 0.71249,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_047": {
+      "utmos22": 4.375,
+      "utmosv2": 3.3555,
+      "audiobox_ce": 5.3545,
+      "audiobox_pq": 5.7497,
+      "wespk": 0.76996,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 2,
+      "stock": 1,
+      "v15_mix": 0
+    },
+    "seed_048": {
+      "utmos22": 3.8753,
+      "utmosv2": 3.4551,
+      "audiobox_ce": 5.5619,
+      "audiobox_pq": 6.3661,
+      "wespk": 0.78204,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_049": {
+      "utmos22": 3.6194,
+      "utmosv2": 3.0293,
+      "audiobox_ce": 5.5062,
+      "audiobox_pq": 6.5783,
+      "wespk": 0.65112,
+      "words": 6,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_050": {
+      "utmos22": 4.4342,
+      "utmosv2": 3.4805,
+      "audiobox_ce": 6.1902,
+      "audiobox_pq": 7.82,
+      "wespk": 0.58273,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_051": {
+      "utmos22": 4.4253,
+      "utmosv2": 3.8262,
+      "audiobox_ce": 6.2698,
+      "audiobox_pq": 7.7537,
+      "wespk": 0.51575,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_052": {
+      "utmos22": 3.9162,
+      "utmosv2": 3.2734,
+      "audiobox_ce": 5.0878,
+      "audiobox_pq": 6.9882,
+      "wespk": 0.71385,
+      "words": 11,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_053": {
+      "utmos22": 4.2511,
+      "utmosv2": 3.4395,
+      "audiobox_ce": 5.6157,
+      "audiobox_pq": 7.0162,
+      "wespk": 0.65516,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_054": {
+      "utmos22": 3.9402,
+      "utmosv2": 3.127,
+      "audiobox_ce": 5.8373,
+      "audiobox_pq": 6.6142,
+      "wespk": 0.8042,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_055": {
+      "utmos22": 4.3275,
+      "utmosv2": 3.0527,
+      "audiobox_ce": 5.7856,
+      "audiobox_pq": 6.7478,
+      "wespk": 0.70189,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 2,
+      "v15_mix": 2
+    },
+    "seed_056": {
+      "utmos22": 3.8719,
+      "utmosv2": 3.6172,
+      "audiobox_ce": 5.6575,
+      "audiobox_pq": 6.8117,
+      "wespk": 0.73857,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_057": {
+      "utmos22": 3.7607,
+      "utmosv2": 3.0566,
+      "audiobox_ce": 5.4358,
+      "audiobox_pq": 6.3983,
+      "wespk": 0.71913,
+      "words": 6,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_058": {
+      "utmos22": 4.4275,
+      "utmosv2": 3.3281,
+      "audiobox_ce": 5.8866,
+      "audiobox_pq": 7.6516,
+      "wespk": 0.82179,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_059": {
+      "utmos22": 4.3147,
+      "utmosv2": 3.207,
+      "audiobox_ce": 5.5505,
+      "audiobox_pq": 6.8059,
+      "wespk": 0.72865,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 1,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_060": {
+      "utmos22": 3.7559,
+      "utmosv2": 3.082,
+      "audiobox_ce": 5.6396,
+      "audiobox_pq": 6.8251,
+      "wespk": 0.73056,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_061": {
+      "utmos22": 3.9031,
+      "utmosv2": 3.5156,
+      "audiobox_ce": 5.6763,
+      "audiobox_pq": 6.3105,
+      "wespk": 0.79103,
+      "words": 16,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_062": {
+      "utmos22": 4.3246,
+      "utmosv2": 3.3477,
+      "audiobox_ce": 5.8105,
+      "audiobox_pq": 7.2009,
+      "wespk": 0.61272,
+      "words": 11,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_063": {
+      "utmos22": 3.7579,
+      "utmosv2": 3.0,
+      "audiobox_ce": 5.4578,
+      "audiobox_pq": 6.0447,
+      "wespk": 0.65564,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 1,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_064": {
+      "utmos22": 4.4524,
+      "utmosv2": 3.2305,
+      "audiobox_ce": 6.4827,
+      "audiobox_pq": 8.0045,
+      "wespk": 0.7466,
+      "words": 13,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_065": {
+      "utmos22": 4.1495,
+      "utmosv2": 3.1328,
+      "audiobox_ce": 5.6705,
+      "audiobox_pq": 6.6733,
+      "wespk": 0.7797,
+      "words": 5,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_066": {
+      "utmos22": 4.0911,
+      "utmosv2": 2.873,
+      "audiobox_ce": 5.6826,
+      "audiobox_pq": 6.5827,
+      "wespk": 0.71959,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_067": {
+      "utmos22": 3.6961,
+      "utmosv2": 2.9355,
+      "audiobox_ce": 5.6091,
+      "audiobox_pq": 6.5289,
+      "wespk": 0.63135,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_068": {
+      "utmos22": 4.1633,
+      "utmosv2": 3.1309,
+      "audiobox_ce": 5.5269,
+      "audiobox_pq": 5.6686,
+      "wespk": 0.69813,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_069": {
+      "utmos22": 3.8067,
+      "utmosv2": 3.2812,
+      "audiobox_ce": 5.3932,
+      "audiobox_pq": 5.9521,
+      "wespk": 0.74685,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_070": {
+      "utmos22": 3.4168,
+      "utmosv2": 2.5508,
+      "audiobox_ce": 5.1693,
+      "audiobox_pq": 5.99,
+      "wespk": 0.71449,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_071": {
+      "utmos22": 4.4089,
+      "utmosv2": 2.8027,
+      "audiobox_ce": 6.3207,
+      "audiobox_pq": 7.8189,
+      "wespk": 0.79933,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_072": {
+      "utmos22": 3.7183,
+      "utmosv2": 2.8945,
+      "audiobox_ce": 5.4099,
+      "audiobox_pq": 5.7059,
+      "wespk": 0.57348,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_073": {
+      "utmos22": 3.5011,
+      "utmosv2": 2.5059,
+      "audiobox_ce": 4.7425,
+      "audiobox_pq": 6.1946,
+      "wespk": 0.81067,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_074": {
+      "utmos22": 3.8092,
+      "utmosv2": 3.8828,
+      "audiobox_ce": 5.8771,
+      "audiobox_pq": 7.5146,
+      "wespk": 0.75043,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 1,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_075": {
+      "utmos22": 4.4017,
+      "utmosv2": 3.3164,
+      "audiobox_ce": 5.9049,
+      "audiobox_pq": 6.9788,
+      "wespk": 0.73331,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_076": {
+      "utmos22": 3.8308,
+      "utmosv2": 2.8594,
+      "audiobox_ce": 5.0094,
+      "audiobox_pq": 5.3533,
+      "wespk": 0.66194,
+      "words": 13,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_077": {
+      "utmos22": 3.2884,
+      "utmosv2": 2.8926,
+      "audiobox_ce": 5.4206,
+      "audiobox_pq": 6.597,
+      "wespk": 0.75831,
+      "words": 10,
+      "cfg10": 1,
+      "teacher_61b": 2,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_078": {
+      "utmos22": 3.7586,
+      "utmosv2": 2.666,
+      "audiobox_ce": 5.4238,
+      "audiobox_pq": 5.8297,
+      "wespk": 0.59302,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_079": {
+      "utmos22": 4.1008,
+      "utmosv2": 2.9746,
+      "audiobox_ce": 5.2307,
+      "audiobox_pq": 6.7003,
+      "wespk": 0.67335,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 1,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_080": {
+      "utmos22": 3.6118,
+      "utmosv2": 3.4434,
+      "audiobox_ce": 5.5168,
+      "audiobox_pq": 5.9173,
+      "wespk": 0.66821,
+      "words": 16,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_081": {
+      "utmos22": 4.2053,
+      "utmosv2": 3.5996,
+      "audiobox_ce": 6.0184,
+      "audiobox_pq": 7.0359,
+      "wespk": 0.59979,
+      "words": 11,
+      "cfg10": 2,
+      "teacher_61b": 2,
+      "stock": 2,
+      "v15_mix": 2
+    },
+    "seed_082": {
+      "utmos22": 4.1702,
+      "utmosv2": 3.6523,
+      "audiobox_ce": 5.9956,
+      "audiobox_pq": 7.3943,
+      "wespk": 0.78788,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_083": {
+      "utmos22": 2.9248,
+      "utmosv2": 1.8096,
+      "audiobox_ce": 4.871,
+      "audiobox_pq": 5.5118,
+      "wespk": 0.53182,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_084": {
+      "utmos22": 4.3712,
+      "utmosv2": 3.7031,
+      "audiobox_ce": 5.8118,
+      "audiobox_pq": 6.9186,
+      "wespk": 0.6904,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_085": {
+      "utmos22": 4.2981,
+      "utmosv2": 3.2148,
+      "audiobox_ce": 5.9058,
+      "audiobox_pq": 7.5574,
+      "wespk": 0.78511,
+      "words": 13,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_086": {
+      "utmos22": 4.355,
+      "utmosv2": 3.7012,
+      "audiobox_ce": 5.957,
+      "audiobox_pq": 7.0622,
+      "wespk": 0.74652,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 1,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_087": {
+      "utmos22": 4.403,
+      "utmosv2": 3.8418,
+      "audiobox_ce": 5.4862,
+      "audiobox_pq": 6.3108,
+      "wespk": 0.57957,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_088": {
+      "utmos22": 2.7984,
+      "utmosv2": 1.9902,
+      "audiobox_ce": 4.5356,
+      "audiobox_pq": 5.5215,
+      "wespk": 0.48861,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_089": {
+      "utmos22": 4.0956,
+      "utmosv2": 3.1562,
+      "audiobox_ce": 5.5707,
+      "audiobox_pq": 6.3585,
+      "wespk": 0.77025,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_090": {
+      "utmos22": 3.2528,
+      "utmosv2": 3.4512,
+      "audiobox_ce": 5.163,
+      "audiobox_pq": 6.0544,
+      "wespk": 0.78686,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_091": {
+      "utmos22": 4.3121,
+      "utmosv2": 3.3516,
+      "audiobox_ce": 6.1021,
+      "audiobox_pq": 7.3682,
+      "wespk": 0.71156,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_092": {
+      "utmos22": 4.2069,
+      "utmosv2": 3.166,
+      "audiobox_ce": 5.5862,
+      "audiobox_pq": 6.4894,
+      "wespk": 0.69043,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_093": {
+      "utmos22": 3.8963,
+      "utmosv2": 2.9844,
+      "audiobox_ce": 5.3321,
+      "audiobox_pq": 5.8485,
+      "wespk": 0.73658,
+      "words": 13,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_094": {
+      "utmos22": 3.4863,
+      "utmosv2": 2.9766,
+      "audiobox_ce": 5.4436,
+      "audiobox_pq": 6.6696,
+      "wespk": 0.63982,
+      "words": 4,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_095": {
+      "utmos22": 3.6833,
+      "utmosv2": 2.7637,
+      "audiobox_ce": 5.5848,
+      "audiobox_pq": 7.0219,
+      "wespk": 0.67167,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_096": {
+      "utmos22": 4.3251,
+      "utmosv2": 3.9238,
+      "audiobox_ce": 6.2771,
+      "audiobox_pq": 7.5548,
+      "wespk": 0.72916,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 1
+    },
+    "seed_097": {
+      "utmos22": 4.2882,
+      "utmosv2": 3.168,
+      "audiobox_ce": 5.0956,
+      "audiobox_pq": 6.2173,
+      "wespk": 0.72445,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_098": {
+      "utmos22": 4.0141,
+      "utmosv2": 3.1836,
+      "audiobox_ce": 5.3406,
+      "audiobox_pq": 6.595,
+      "wespk": 0.76709,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_099": {
+      "utmos22": 4.1719,
+      "utmosv2": 3.8457,
+      "audiobox_ce": 5.5135,
+      "audiobox_pq": 6.1966,
+      "wespk": 0.7268,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_100": {
+      "utmos22": 3.8461,
+      "utmosv2": 3.25,
+      "audiobox_ce": 5.1308,
+      "audiobox_pq": 5.6423,
+      "wespk": 0.72597,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_101": {
+      "utmos22": 4.2264,
+      "utmosv2": 3.3281,
+      "audiobox_ce": 5.4081,
+      "audiobox_pq": 6.4809,
+      "wespk": 0.78499,
+      "words": 8,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_102": {
+      "utmos22": 3.8599,
+      "utmosv2": 2.5801,
+      "audiobox_ce": 5.3835,
+      "audiobox_pq": 6.4542,
+      "wespk": 0.74851,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_103": {
+      "utmos22": 3.9942,
+      "utmosv2": 3.1113,
+      "audiobox_ce": 4.9077,
+      "audiobox_pq": 5.8983,
+      "wespk": 0.72084,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_104": {
+      "utmos22": 3.9074,
+      "utmosv2": 3.3652,
+      "audiobox_ce": 5.3173,
+      "audiobox_pq": 6.5591,
+      "wespk": 0.68833,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_105": {
+      "utmos22": 2.8936,
+      "utmosv2": 3.4316,
+      "audiobox_ce": 4.6903,
+      "audiobox_pq": 5.497,
+      "wespk": 0.72812,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_106": {
+      "utmos22": 4.217,
+      "utmosv2": 3.418,
+      "audiobox_ce": 5.9424,
+      "audiobox_pq": 6.9984,
+      "wespk": 0.75152,
+      "words": 12,
+      "cfg10": 3,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_107": {
+      "utmos22": 4.2581,
+      "utmosv2": 2.8516,
+      "audiobox_ce": 5.8433,
+      "audiobox_pq": 6.7073,
+      "wespk": 0.79036,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_108": {
+      "utmos22": 4.3251,
+      "utmosv2": 3.1738,
+      "audiobox_ce": 6.1234,
+      "audiobox_pq": 7.6982,
+      "wespk": 0.70002,
+      "words": 16,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_109": {
+      "utmos22": 4.1128,
+      "utmosv2": 2.9629,
+      "audiobox_ce": 5.726,
+      "audiobox_pq": 6.7395,
+      "wespk": 0.68203,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_110": {
+      "utmos22": 4.2758,
+      "utmosv2": 3.2148,
+      "audiobox_ce": 5.9646,
+      "audiobox_pq": 7.3094,
+      "wespk": 0.68788,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_111": {
+      "utmos22": 4.4996,
+      "utmosv2": 3.9922,
+      "audiobox_ce": 6.2418,
+      "audiobox_pq": 7.5316,
+      "wespk": 0.82382,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_112": {
+      "utmos22": 4.1409,
+      "utmosv2": 2.9082,
+      "audiobox_ce": 5.4819,
+      "audiobox_pq": 7.058,
+      "wespk": 0.62548,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_113": {
+      "utmos22": 4.3632,
+      "utmosv2": 3.1758,
+      "audiobox_ce": 5.9134,
+      "audiobox_pq": 7.0998,
+      "wespk": 0.80554,
+      "words": 13,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_114": {
+      "utmos22": 4.1429,
+      "utmosv2": 2.7207,
+      "audiobox_ce": 5.3633,
+      "audiobox_pq": 6.6277,
+      "wespk": 0.71902,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_115": {
+      "utmos22": 4.0146,
+      "utmosv2": 2.9434,
+      "audiobox_ce": 5.4099,
+      "audiobox_pq": 6.1912,
+      "wespk": 0.62256,
+      "words": 10,
+      "cfg10": 2,
+      "teacher_61b": 2,
+      "stock": 2,
+      "v15_mix": 2
+    },
+    "seed_116": {
+      "utmos22": 3.6547,
+      "utmosv2": 3.1738,
+      "audiobox_ce": 5.7428,
+      "audiobox_pq": 7.0041,
+      "wespk": 0.58698,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_117": {
+      "utmos22": 4.1464,
+      "utmosv2": 3.5547,
+      "audiobox_ce": 5.256,
+      "audiobox_pq": 5.8042,
+      "wespk": 0.7815,
+      "words": 14,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_118": {
+      "utmos22": 4.2275,
+      "utmosv2": 2.6621,
+      "audiobox_ce": 5.2485,
+      "audiobox_pq": 6.7636,
+      "wespk": 0.72078,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_119": {
+      "utmos22": 3.5734,
+      "utmosv2": 2.6719,
+      "audiobox_ce": 5.596,
+      "audiobox_pq": 6.808,
+      "wespk": 0.72091,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_120": {
+      "utmos22": 4.3156,
+      "utmosv2": 3.2051,
+      "audiobox_ce": 5.7974,
+      "audiobox_pq": 7.0723,
+      "wespk": 0.73747,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_121": {
+      "utmos22": 4.0617,
+      "utmosv2": 2.7441,
+      "audiobox_ce": 5.5868,
+      "audiobox_pq": 6.0426,
+      "wespk": 0.71063,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_122": {
+      "utmos22": 4.4117,
+      "utmosv2": 2.7715,
+      "audiobox_ce": 6.1439,
+      "audiobox_pq": 7.4878,
+      "wespk": 0.76186,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_123": {
+      "utmos22": 3.4544,
+      "utmosv2": 2.6895,
+      "audiobox_ce": 4.6256,
+      "audiobox_pq": 5.1277,
+      "wespk": 0.74341,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 2,
+      "v15_mix": 0
+    },
+    "seed_124": {
+      "utmos22": 3.6577,
+      "utmosv2": 3.2598,
+      "audiobox_ce": 5.658,
+      "audiobox_pq": 6.6366,
+      "wespk": 0.58029,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_125": {
+      "utmos22": 4.011,
+      "utmosv2": 3.0762,
+      "audiobox_ce": 5.403,
+      "audiobox_pq": 6.6756,
+      "wespk": 0.67143,
+      "words": 9,
+      "cfg10": 1,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_126": {
+      "utmos22": 4.3701,
+      "utmosv2": 3.5742,
+      "audiobox_ce": 5.7387,
+      "audiobox_pq": 6.9358,
+      "wespk": 0.8369,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_127": {
+      "utmos22": 4.5104,
+      "utmosv2": 3.7441,
+      "audiobox_ce": 6.1191,
+      "audiobox_pq": 7.6372,
+      "wespk": 0.82957,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_128": {
+      "utmos22": 3.7925,
+      "utmosv2": 3.3242,
+      "audiobox_ce": 5.5956,
+      "audiobox_pq": 6.6832,
+      "wespk": 0.54671,
+      "words": 6,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_129": {
+      "utmos22": 4.0422,
+      "utmosv2": 2.7031,
+      "audiobox_ce": 5.4507,
+      "audiobox_pq": 6.9359,
+      "wespk": 0.74471,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_130": {
+      "utmos22": 4.0784,
+      "utmosv2": 3.0059,
+      "audiobox_ce": 5.7258,
+      "audiobox_pq": 6.7837,
+      "wespk": 0.7175,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 2,
+      "v15_mix": 2
+    },
+    "seed_131": {
+      "utmos22": 3.9499,
+      "utmosv2": 3.2461,
+      "audiobox_ce": 5.3749,
+      "audiobox_pq": 6.4802,
+      "wespk": 0.66572,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_132": {
+      "utmos22": 4.3599,
+      "utmosv2": 3.6484,
+      "audiobox_ce": 5.8619,
+      "audiobox_pq": 6.905,
+      "wespk": 0.67166,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_133": {
+      "utmos22": 3.7994,
+      "utmosv2": 3.291,
+      "audiobox_ce": 6.0351,
+      "audiobox_pq": 7.4206,
+      "wespk": 0.76468,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_134": {
+      "utmos22": 4.2021,
+      "utmosv2": 3.1387,
+      "audiobox_ce": 6.0967,
+      "audiobox_pq": 7.7891,
+      "wespk": 0.63172,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_135": {
+      "utmos22": 4.2376,
+      "utmosv2": 3.5957,
+      "audiobox_ce": 5.9305,
+      "audiobox_pq": 7.5373,
+      "wespk": 0.77669,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_136": {
+      "utmos22": 3.5747,
+      "utmosv2": 2.6465,
+      "audiobox_ce": 5.2715,
+      "audiobox_pq": 5.9925,
+      "wespk": 0.7366,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_137": {
+      "utmos22": 4.3159,
+      "utmosv2": 3.3359,
+      "audiobox_ce": 6.1419,
+      "audiobox_pq": 7.2113,
+      "wespk": 0.77835,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_138": {
+      "utmos22": 4.281,
+      "utmosv2": 2.9961,
+      "audiobox_ce": 5.7326,
+      "audiobox_pq": 6.7142,
+      "wespk": 0.71602,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_139": {
+      "utmos22": 4.053,
+      "utmosv2": 2.9609,
+      "audiobox_ce": 5.2603,
+      "audiobox_pq": 6.1979,
+      "wespk": 0.76314,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_140": {
+      "utmos22": 4.1827,
+      "utmosv2": 3.4238,
+      "audiobox_ce": 5.9266,
+      "audiobox_pq": 6.9675,
+      "wespk": 0.77477,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_141": {
+      "utmos22": 3.0691,
+      "utmosv2": 2.8066,
+      "audiobox_ce": 4.4968,
+      "audiobox_pq": 6.0533,
+      "wespk": 0.69421,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_142": {
+      "utmos22": 3.6627,
+      "utmosv2": 2.7422,
+      "audiobox_ce": 5.1986,
+      "audiobox_pq": 6.285,
+      "wespk": 0.81504,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_143": {
+      "utmos22": 3.1534,
+      "utmosv2": 2.4062,
+      "audiobox_ce": 5.4626,
+      "audiobox_pq": 6.1252,
+      "wespk": 0.78872,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_144": {
+      "utmos22": 4.1227,
+      "utmosv2": 2.9746,
+      "audiobox_ce": 5.3536,
+      "audiobox_pq": 6.4563,
+      "wespk": 0.75579,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_145": {
+      "utmos22": 4.105,
+      "utmosv2": 3.3047,
+      "audiobox_ce": 5.957,
+      "audiobox_pq": 7.3035,
+      "wespk": 0.65198,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_146": {
+      "utmos22": 4.0966,
+      "utmosv2": 3.0078,
+      "audiobox_ce": 5.6286,
+      "audiobox_pq": 6.6305,
+      "wespk": 0.53318,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_147": {
+      "utmos22": 4.3108,
+      "utmosv2": 3.0645,
+      "audiobox_ce": 5.5573,
+      "audiobox_pq": 7.2718,
+      "wespk": 0.7371,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_148": {
+      "utmos22": 4.1622,
+      "utmosv2": 2.8379,
+      "audiobox_ce": 5.0983,
+      "audiobox_pq": 6.0031,
+      "wespk": 0.78595,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_149": {
+      "utmos22": 4.4459,
+      "utmosv2": 3.4766,
+      "audiobox_ce": 5.8107,
+      "audiobox_pq": 6.9722,
+      "wespk": 0.60484,
+      "words": 12,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_150": {
+      "utmos22": 3.8569,
+      "utmosv2": 3.2637,
+      "audiobox_ce": 6.2068,
+      "audiobox_pq": 7.4612,
+      "wespk": 0.73364,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_151": {
+      "utmos22": 4.0723,
+      "utmosv2": 2.9844,
+      "audiobox_ce": 5.7756,
+      "audiobox_pq": 6.9537,
+      "wespk": 0.75068,
+      "words": 13,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_152": {
+      "utmos22": 4.1448,
+      "utmosv2": 3.3789,
+      "audiobox_ce": 5.8025,
+      "audiobox_pq": 7.0507,
+      "wespk": 0.64335,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 3,
+      "v15_mix": 0
+    },
+    "seed_153": {
+      "utmos22": 4.2187,
+      "utmosv2": 3.3281,
+      "audiobox_ce": 5.4596,
+      "audiobox_pq": 6.571,
+      "wespk": 0.68777,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_154": {
+      "utmos22": 4.4788,
+      "utmosv2": 3.2305,
+      "audiobox_ce": 6.2285,
+      "audiobox_pq": 7.689,
+      "wespk": 0.74811,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_155": {
+      "utmos22": 4.2269,
+      "utmosv2": 2.9512,
+      "audiobox_ce": 5.6017,
+      "audiobox_pq": 6.5976,
+      "wespk": 0.81887,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_156": {
+      "utmos22": 4.2889,
+      "utmosv2": 3.1738,
+      "audiobox_ce": 5.1988,
+      "audiobox_pq": 6.1837,
+      "wespk": 0.62943,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_157": {
+      "utmos22": 4.4016,
+      "utmosv2": 3.3086,
+      "audiobox_ce": 5.8123,
+      "audiobox_pq": 6.599,
+      "wespk": 0.64476,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_158": {
+      "utmos22": 2.9036,
+      "utmosv2": 2.623,
+      "audiobox_ce": 5.4874,
+      "audiobox_pq": 6.1505,
+      "wespk": 0.65108,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_159": {
+      "utmos22": 4.032,
+      "utmosv2": 3.9434,
+      "audiobox_ce": 5.7652,
+      "audiobox_pq": 6.8104,
+      "wespk": 0.62004,
+      "words": 6,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_160": {
+      "utmos22": 3.7745,
+      "utmosv2": 3.4492,
+      "audiobox_ce": 5.3002,
+      "audiobox_pq": 6.2073,
+      "wespk": 0.65072,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_161": {
+      "utmos22": 4.4694,
+      "utmosv2": 3.2773,
+      "audiobox_ce": 6.0441,
+      "audiobox_pq": 7.3535,
+      "wespk": 0.7628,
+      "words": 12,
+      "cfg10": 1,
+      "teacher_61b": 0,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_162": {
+      "utmos22": 3.7533,
+      "utmosv2": 2.959,
+      "audiobox_ce": 5.6217,
+      "audiobox_pq": 6.4079,
+      "wespk": 0.67447,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_163": {
+      "utmos22": 3.9422,
+      "utmosv2": 2.4238,
+      "audiobox_ce": 5.4047,
+      "audiobox_pq": 6.8572,
+      "wespk": 0.74111,
+      "words": 14,
+      "cfg10": 2,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_164": {
+      "utmos22": 4.0242,
+      "utmosv2": 2.6836,
+      "audiobox_ce": 5.9135,
+      "audiobox_pq": 7.162,
+      "wespk": 0.61333,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_165": {
+      "utmos22": 4.429,
+      "utmosv2": 3.6367,
+      "audiobox_ce": 6.3592,
+      "audiobox_pq": 7.9095,
+      "wespk": 0.80066,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_166": {
+      "utmos22": 3.3516,
+      "utmosv2": 2.457,
+      "audiobox_ce": 5.1654,
+      "audiobox_pq": 5.9655,
+      "wespk": 0.66563,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 1,
+      "v15_mix": 0
+    },
+    "seed_167": {
+      "utmos22": 3.6646,
+      "utmosv2": 3.3867,
+      "audiobox_ce": 4.9355,
+      "audiobox_pq": 6.5788,
+      "wespk": 0.58101,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 3,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_168": {
+      "utmos22": 4.3924,
+      "utmosv2": 3.2617,
+      "audiobox_ce": 5.6831,
+      "audiobox_pq": 6.8835,
+      "wespk": 0.67467,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_169": {
+      "utmos22": 4.2956,
+      "utmosv2": 3.9238,
+      "audiobox_ce": 6.1965,
+      "audiobox_pq": 7.229,
+      "wespk": 0.8529,
+      "words": 20,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 1,
+      "v15_mix": 0
+    },
+    "seed_170": {
+      "utmos22": 4.4742,
+      "utmosv2": 3.6152,
+      "audiobox_ce": 5.8771,
+      "audiobox_pq": 6.6501,
+      "wespk": 0.72579,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_171": {
+      "utmos22": 3.9407,
+      "utmosv2": 2.6133,
+      "audiobox_ce": 5.6402,
+      "audiobox_pq": 7.1539,
+      "wespk": 0.49963,
+      "words": 4,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_172": {
+      "utmos22": 4.0606,
+      "utmosv2": 2.8203,
+      "audiobox_ce": 5.8834,
+      "audiobox_pq": 7.0273,
+      "wespk": 0.75217,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_173": {
+      "utmos22": 3.9057,
+      "utmosv2": 2.4746,
+      "audiobox_ce": 5.3468,
+      "audiobox_pq": 6.6078,
+      "wespk": 0.69998,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_174": {
+      "utmos22": 3.2596,
+      "utmosv2": 2.1094,
+      "audiobox_ce": 4.3795,
+      "audiobox_pq": 5.6484,
+      "wespk": 0.67562,
+      "words": 14,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_175": {
+      "utmos22": 4.2262,
+      "utmosv2": 3.2344,
+      "audiobox_ce": 5.418,
+      "audiobox_pq": 5.8419,
+      "wespk": 0.5483,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_176": {
+      "utmos22": 3.954,
+      "utmosv2": 3.0938,
+      "audiobox_ce": 5.5524,
+      "audiobox_pq": 6.8678,
+      "wespk": 0.70293,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_177": {
+      "utmos22": 3.9608,
+      "utmosv2": 3.8008,
+      "audiobox_ce": 5.4923,
+      "audiobox_pq": 6.1107,
+      "wespk": 0.75485,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_178": {
+      "utmos22": 3.8713,
+      "utmosv2": 3.4688,
+      "audiobox_ce": 5.4093,
+      "audiobox_pq": 5.7202,
+      "wespk": 0.67011,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_179": {
+      "utmos22": 3.8793,
+      "utmosv2": 3.4062,
+      "audiobox_ce": 5.787,
+      "audiobox_pq": 7.356,
+      "wespk": 0.74497,
+      "words": 9,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_180": {
+      "utmos22": 4.1356,
+      "utmosv2": 2.5098,
+      "audiobox_ce": 5.8768,
+      "audiobox_pq": 7.2647,
+      "wespk": 0.81327,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_181": {
+      "utmos22": 3.889,
+      "utmosv2": 2.7832,
+      "audiobox_ce": 5.671,
+      "audiobox_pq": 6.9462,
+      "wespk": 0.70083,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_182": {
+      "utmos22": 4.342,
+      "utmosv2": 3.1504,
+      "audiobox_ce": 5.4861,
+      "audiobox_pq": 7.2474,
+      "wespk": 0.56039,
+      "words": 6,
+      "cfg10": 0,
+      "teacher_61b": 1,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_183": {
+      "utmos22": 3.9696,
+      "utmosv2": 3.2695,
+      "audiobox_ce": 5.4733,
+      "audiobox_pq": 5.6678,
+      "wespk": 0.72036,
+      "words": 13,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_184": {
+      "utmos22": 3.7819,
+      "utmosv2": 3.0098,
+      "audiobox_ce": 5.0047,
+      "audiobox_pq": 5.0899,
+      "wespk": 0.7039,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_185": {
+      "utmos22": 4.313,
+      "utmosv2": 3.1289,
+      "audiobox_ce": 5.6245,
+      "audiobox_pq": 6.6423,
+      "wespk": 0.79533,
+      "words": 14,
+      "cfg10": 2,
+      "teacher_61b": 2,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_186": {
+      "utmos22": 3.8111,
+      "utmosv2": 3.0977,
+      "audiobox_ce": 5.1582,
+      "audiobox_pq": 5.6788,
+      "wespk": 0.7824,
+      "words": 12,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_187": {
+      "utmos22": 4.2091,
+      "utmosv2": 3.1914,
+      "audiobox_ce": 5.9758,
+      "audiobox_pq": 6.9279,
+      "wespk": 0.65772,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_188": {
+      "utmos22": 4.2272,
+      "utmosv2": 2.959,
+      "audiobox_ce": 5.8295,
+      "audiobox_pq": 7.2046,
+      "wespk": 0.75963,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_189": {
+      "utmos22": 3.795,
+      "utmosv2": 3.1504,
+      "audiobox_ce": 5.0002,
+      "audiobox_pq": 5.4319,
+      "wespk": 0.67048,
+      "words": 11,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_190": {
+      "utmos22": 4.399,
+      "utmosv2": 4.0508,
+      "audiobox_ce": 6.4482,
+      "audiobox_pq": 8.0364,
+      "wespk": 0.65676,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_191": {
+      "utmos22": 3.8516,
+      "utmosv2": 3.7793,
+      "audiobox_ce": 5.6009,
+      "audiobox_pq": 7.1852,
+      "wespk": 0.79003,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_192": {
+      "utmos22": 3.5458,
+      "utmosv2": 3.1465,
+      "audiobox_ce": 5.6995,
+      "audiobox_pq": 7.1577,
+      "wespk": 0.65629,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_193": {
+      "utmos22": 3.8214,
+      "utmosv2": 3.4785,
+      "audiobox_ce": 4.8703,
+      "audiobox_pq": 5.6149,
+      "wespk": 0.67024,
+      "words": 6,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_194": {
+      "utmos22": 3.4497,
+      "utmosv2": 2.3711,
+      "audiobox_ce": 5.8228,
+      "audiobox_pq": 6.8714,
+      "wespk": 0.72266,
+      "words": 13,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_195": {
+      "utmos22": 4.2625,
+      "utmosv2": 3.125,
+      "audiobox_ce": 5.8435,
+      "audiobox_pq": 6.853,
+      "wespk": 0.68632,
+      "words": 7,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_196": {
+      "utmos22": 4.1489,
+      "utmosv2": 3.8203,
+      "audiobox_ce": 5.6087,
+      "audiobox_pq": 6.6514,
+      "wespk": 0.72414,
+      "words": 12,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 1
+    },
+    "seed_197": {
+      "utmos22": 2.7547,
+      "utmosv2": 2.9785,
+      "audiobox_ce": 5.1979,
+      "audiobox_pq": 5.183,
+      "wespk": 0.70826,
+      "words": 10,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_198": {
+      "utmos22": 4.2091,
+      "utmosv2": 3.252,
+      "audiobox_ce": 5.8807,
+      "audiobox_pq": 7.0898,
+      "wespk": 0.81438,
+      "words": 8,
+      "cfg10": 0,
+      "teacher_61b": 0,
+      "stock": 0,
+      "v15_mix": 0
+    },
+    "seed_199": {
+      "utmos22": 3.6791,
+      "utmosv2": 3.3789,
+      "audiobox_ce": 5.8045,
+      "audiobox_pq": 6.9099,
+      "wespk": 0.80818,
+      "words": 19,
+      "cfg10": 1,
+      "teacher_61b": 1,
+      "stock": 1,
+      "v15_mix": 0
+    }
+  },
+  "timing": {
+    "1": {
+      "savannah_01": [
+        159.06,
+        0.3301
+      ],
+      "savannah_02": [
+        155.63,
+        0.2836
+      ],
+      "savannah_03": [
+        172.29,
+        0.2973
+      ],
+      "savannah_04": [
+        175.07,
+        0.2329
+      ],
+      "savannah_05": [
+        184.37,
+        0.309
+      ],
+      "savannah_06": [
+        142.3,
+        0.2655
+      ],
+      "savannah_07": [
+        145.41,
+        0.2778
+      ],
+      "savannah_08": [
+        175.92,
+        0.2945
+      ],
+      "savannah_09": [
+        152.74,
+        0.2996
+      ],
+      "savannah_10": [
+        136.98,
+        0.2699
+      ],
+      "savannah_11": [
+        143.14,
+        0.3233
+      ],
+      "savannah_12": [
+        169.53,
+        0.3339
+      ],
+      "savannah_13": [
+        248.15,
+        0.2512
+      ],
+      "savannah_14": [
+        132.77,
+        0.2536
+      ],
+      "savannah_15": [
+        92.95,
+        0.4367
+      ],
+      "savannah_16": [
+        92.22,
+        0.4215
+      ],
+      "savannah_17": [
+        92.38,
+        0.3501
+      ],
+      "savannah_18": [
+        130.94,
+        0.2684
+      ],
+      "savannah_19": [
+        150.57,
+        0.28
+      ],
+      "savannah_20": [
+        122.74,
+        0.2779
+      ],
+      "imogen_01": [
+        140.54,
+        0.3079
+      ],
+      "imogen_02": [
+        154.62,
+        0.3153
+      ],
+      "imogen_03": [
+        173.55,
+        0.2879
+      ],
+      "imogen_04": [
+        151.12,
+        0.2771
+      ],
+      "imogen_05": [
+        146.0,
+        0.3087
+      ],
+      "imogen_06": [
+        169.23,
+        0.2776
+      ],
+      "imogen_07": [
+        174.95,
+        0.3289
+      ],
+      "imogen_08": [
+        233.67,
+        0.2992
+      ],
+      "imogen_09": [
+        183.57,
+        0.3334
+      ],
+      "imogen_10": [
+        152.75,
+        0.2653
+      ],
+      "imogen_11": [
+        133.0,
+        0.257
+      ],
+      "imogen_12": [
+        118.87,
+        0.2505
+      ],
+      "imogen_13": [
+        213.26,
+        0.2388
+      ],
+      "imogen_14": [
+        157.31,
+        0.2566
+      ],
+      "imogen_15": [
+        108.8,
+        0.3715
+      ],
+      "imogen_16": [
+        103.14,
+        0.3534
+      ],
+      "imogen_17": [
+        96.42,
+        0.334
+      ],
+      "imogen_18": [
+        135.37,
+        0.2474
+      ],
+      "imogen_19": [
+        126.53,
+        0.2243
+      ],
+      "imogen_20": [
+        136.08,
+        0.2766
+      ],
+      "jett_01": [
+        141.48,
+        0.2916
+      ],
+      "jett_02": [
+        151.07,
+        0.2473
+      ],
+      "jett_03": [
+        138.5,
+        0.2586
+      ],
+      "jett_04": [
+        178.37,
+        0.2555
+      ],
+      "jett_05": [
+        166.33,
+        0.2431
+      ],
+      "jett_06": [
+        139.25,
+        0.2575
+      ],
+      "jett_07": [
+        165.19,
+        0.2724
+      ],
+      "jett_08": [
+        181.4,
+        0.2381
+      ],
+      "jett_09": [
+        151.4,
+        0.3063
+      ],
+      "jett_10": [
+        141.5,
+        0.2319
+      ],
+      "jett_11": [
+        122.57,
+        0.2328
+      ],
+      "jett_12": [
+        137.52,
+        0.2415
+      ],
+      "jett_13": [
+        239.05,
+        0.2662
+      ],
+      "jett_14": [
+        145.14,
+        0.254
+      ],
+      "jett_15": [
+        89.76,
+        0.3199
+      ],
+      "jett_16": [
+        87.55,
+        0.3361
+      ],
+      "jett_17": [
+        95.34,
+        0.4036
+      ],
+      "jett_18": [
+        124.95,
+        0.2504
+      ],
+      "jett_19": [
+        140.26,
+        0.2973
+      ],
+      "jett_20": [
+        143.11,
+        0.2556
+      ],
+      "cillian_01": [
+        150.92,
+        0.2429
+      ],
+      "cillian_02": [
+        154.34,
+        0.2537
+      ],
+      "cillian_03": [
+        147.07,
+        0.2734
+      ],
+      "cillian_04": [
+        146.71,
+        0.2434
+      ],
+      "cillian_05": [
+        128.87,
+        0.22
+      ],
+      "cillian_06": [
+        139.88,
+        0.2356
+      ],
+      "cillian_07": [
+        151.22,
+        0.2289
+      ],
+      "cillian_08": [
+        162.3,
+        0.2672
+      ],
+      "cillian_09": [
+        154.55,
+        0.2635
+      ],
+      "cillian_10": [
+        162.8,
+        0.2661
+      ],
+      "cillian_11": [
+        123.64,
+        0.2431
+      ],
+      "cillian_12": [
+        145.45,
+        0.2558
+      ],
+      "cillian_13": [
+        199.16,
+        0.2583
+      ],
+      "cillian_14": [
+        149.01,
+        0.2866
+      ],
+      "cillian_15": [
+        119.95,
+        0.5075
+      ],
+      "cillian_16": [
+        104.49,
+        0.4643
+      ],
+      "cillian_17": [
+        122.36,
+        0.3909
+      ],
+      "cillian_18": [
+        130.65,
+        0.2662
+      ],
+      "cillian_19": [
+        139.39,
+        0.3196
+      ],
+      "cillian_20": [
+        170.8,
+        0.3287
+      ],
+      "wyatt_01": [
+        164.67,
+        0.3088
+      ],
+      "wyatt_02": [
+        184.15,
+        0.2342
+      ],
+      "wyatt_03": [
+        159.28,
+        0.2501
+      ],
+      "wyatt_04": [
+        151.57,
+        0.217
+      ],
+      "wyatt_05": [
+        142.45,
+        0.2355
+      ],
+      "wyatt_06": [
+        137.4,
+        0.2546
+      ],
+      "wyatt_07": [
+        166.36,
+        0.3179
+      ],
+      "wyatt_08": [
+        193.47,
+        0.2585
+      ],
+      "wyatt_09": [
+        169.82,
+        0.2462
+      ],
+      "wyatt_10": [
+        150.45,
+        0.2521
+      ],
+      "wyatt_11": [
+        126.08,
+        0.235
+      ],
+      "wyatt_12": [
+        138.25,
+        0.2246
+      ],
+      "wyatt_13": [
+        153.26,
+        0.1901
+      ],
+      "wyatt_14": [
+        104.59,
+        0.2102
+      ],
+      "wyatt_15": [
+        99.91,
+        0.311
+      ],
+      "wyatt_16": [
+        98.86,
+        0.3372
+      ],
+      "wyatt_17": [
+        104.66,
+        0.327
+      ],
+      "wyatt_18": [
+        139.19,
+        0.2644
+      ],
+      "wyatt_19": [
+        146.66,
+        0.2632
+      ],
+      "wyatt_20": [
+        120.37,
+        0.2336
+      ],
+      "rupert_01": [
+        119.58,
+        0.2217
+      ],
+      "rupert_02": [
+        137.95,
+        0.2059
+      ],
+      "rupert_03": [
+        140.5,
+        0.1948
+      ],
+      "rupert_04": [
+        139.67,
+        0.1913
+      ],
+      "rupert_05": [
+        114.93,
+        0.219
+      ],
+      "rupert_06": [
+        149.38,
+        0.2251
+      ],
+      "rupert_07": [
+        148.86,
+        0.2113
+      ],
+      "rupert_08": [
+        177.18,
+        0.3096
+      ],
+      "rupert_09": [
+        176.08,
+        0.2521
+      ],
+      "rupert_10": [
+        203.5,
+        0.2585
+      ],
+      "rupert_11": [
+        136.13,
+        0.2526
+      ],
+      "rupert_12": [
+        149.07,
+        0.2153
+      ],
+      "rupert_13": [
+        168.62,
+        0.1896
+      ],
+      "rupert_14": [
+        138.93,
+        0.2445
+      ],
+      "rupert_15": [
+        88.84,
+        0.2978
+      ],
+      "rupert_16": [
+        82.31,
+        0.311
+      ],
+      "rupert_17": [
+        87.49,
+        0.3134
+      ],
+      "rupert_18": [
+        120.07,
+        0.2134
+      ],
+      "rupert_19": [
+        115.58,
+        0.2141
+      ],
+      "rupert_20": [
+        119.36,
+        0.1948
+      ]
+    },
+    "2": {
+      "savannah_01": [
+        113.3,
+        0.2403
+      ],
+      "savannah_02": [
+        134.91,
+        0.2436
+      ],
+      "savannah_03": [
+        189.79,
+        0.2343
+      ],
+      "savannah_04": [
+        156.75,
+        0.236
+      ],
+      "savannah_05": [
+        182.01,
+        0.2577
+      ],
+      "savannah_06": [
+        187.33,
+        0.2596
+      ],
+      "savannah_07": [
+        156.4,
+        0.2907
+      ],
+      "savannah_08": [
+        177.19,
+        0.2627
+      ],
+      "savannah_09": [
+        159.04,
+        0.295
+      ],
+      "savannah_10": [
+        141.96,
+        0.2839
+      ],
+      "savannah_11": [
+        158.25,
+        0.2676
+      ],
+      "savannah_12": [
+        129.59,
+        0.229
+      ],
+      "savannah_13": [
+        186.94,
+        0.2053
+      ],
+      "savannah_14": [
+        138.82,
+        0.2324
+      ],
+      "savannah_15": [
+        100.22,
+        0.3694
+      ],
+      "savannah_16": [
+        99.06,
+        0.4072
+      ],
+      "savannah_17": [
+        100.51,
+        0.314
+      ],
+      "savannah_18": [
+        130.41,
+        0.2587
+      ],
+      "savannah_19": [
+        128.53,
+        0.2548
+      ],
+      "savannah_20": [
+        131.93,
+        0.2825
+      ],
+      "imogen_01": [
+        141.02,
+        0.2626
+      ],
+      "imogen_02": [
+        119.01,
+        0.2247
+      ],
+      "imogen_03": [
+        146.86,
+        0.2064
+      ],
+      "imogen_04": [
+        153.75,
+        0.212
+      ],
+      "imogen_05": [
+        107.32,
+        0.2181
+      ],
+      "imogen_06": [
+        136.54,
+        0.2077
+      ],
+      "imogen_07": [
+        146.96,
+        0.254
+      ],
+      "imogen_08": [
+        205.83,
+        0.2078
+      ],
+      "imogen_09": [
+        153.76,
+        0.2502
+      ],
+      "imogen_10": [
+        159.69,
+        0.2414
+      ],
+      "imogen_11": [
+        137.03,
+        0.2397
+      ],
+      "imogen_12": [
+        145.54,
+        0.2675
+      ],
+      "imogen_13": [
+        163.23,
+        0.1806
+      ],
+      "imogen_14": [
+        132.43,
+        0.2151
+      ],
+      "imogen_15": [
+        87.52,
+        0.351
+      ],
+      "imogen_16": [
+        101.51,
+        0.3368
+      ],
+      "imogen_17": [
+        100.67,
+        0.2996
+      ],
+      "imogen_18": [
+        141.37,
+        0.2614
+      ],
+      "imogen_19": [
+        147.29,
+        0.2311
+      ],
+      "imogen_20": [
+        117.91,
+        0.216
+      ],
+      "jett_01": [
+        114.6,
+        0.2519
+      ],
+      "jett_02": [
+        146.37,
+        0.2053
+      ],
+      "jett_03": [
+        141.64,
+        0.2348
+      ],
+      "jett_04": [
+        149.81,
+        0.2096
+      ],
+      "jett_05": [
+        137.42,
+        0.203
+      ],
+      "jett_06": [
+        114.68,
+        0.1964
+      ],
+      "jett_07": [
+        138.65,
+        0.2255
+      ],
+      "jett_08": [
+        153.87,
+        0.2114
+      ],
+      "jett_09": [
+        115.57,
+        0.2443
+      ],
+      "jett_10": [
+        127.12,
+        0.2097
+      ],
+      "jett_11": [
+        116.32,
+        0.2221
+      ],
+      "jett_12": [
+        113.95,
+        0.2014
+      ],
+      "jett_13": [
+        179.95,
+        0.2178
+      ],
+      "jett_14": [
+        133.63,
+        0.2505
+      ],
+      "jett_15": [
+        83.5,
+        0.3065
+      ],
+      "jett_16": [
+        94.08,
+        0.3761
+      ],
+      "jett_17": [
+        110.51,
+        0.3755
+      ],
+      "jett_18": [
+        138.83,
+        0.2465
+      ],
+      "jett_19": [
+        132.29,
+        0.2351
+      ],
+      "jett_20": [
+        126.29,
+        0.2448
+      ],
+      "cillian_01": [
+        128.44,
+        0.2669
+      ],
+      "cillian_02": [
+        149.07,
+        0.2245
+      ],
+      "cillian_03": [
+        122.71,
+        0.2114
+      ],
+      "cillian_04": [
+        119.18,
+        0.2096
+      ],
+      "cillian_05": [
+        122.78,
+        0.2316
+      ],
+      "cillian_06": [
+        132.09,
+        0.2147
+      ],
+      "cillian_07": [
+        138.7,
+        0.2113
+      ],
+      "cillian_08": [
+        163.34,
+        0.219
+      ],
+      "cillian_09": [
+        131.94,
+        0.248
+      ],
+      "cillian_10": [
+        160.95,
+        0.2723
+      ],
+      "cillian_11": [
+        137.82,
+        0.246
+      ],
+      "cillian_12": [
+        121.03,
+        0.2367
+      ],
+      "cillian_13": [
+        232.43,
+        0.2179
+      ],
+      "cillian_14": [
+        127.24,
+        0.2589
+      ],
+      "cillian_15": [
+        113.55,
+        0.4416
+      ],
+      "cillian_16": [
+        93.25,
+        0.354
+      ],
+      "cillian_17": [
+        105.77,
+        0.3739
+      ],
+      "cillian_18": [
+        133.34,
+        0.2395
+      ],
+      "cillian_19": [
+        126.94,
+        0.2631
+      ],
+      "cillian_20": [
+        114.46,
+        0.2193
+      ],
+      "wyatt_01": [
+        116.0,
+        0.2417
+      ],
+      "wyatt_02": [
+        146.1,
+        0.2209
+      ],
+      "wyatt_03": [
+        139.93,
+        0.2153
+      ],
+      "wyatt_04": [
+        134.64,
+        0.2118
+      ],
+      "wyatt_05": [
+        140.11,
+        0.222
+      ],
+      "wyatt_06": [
+        140.77,
+        0.2077
+      ],
+      "wyatt_07": [
+        128.24,
+        0.2054
+      ],
+      "wyatt_08": [
+        129.85,
+        0.1953
+      ],
+      "wyatt_09": [
+        152.07,
+        0.2208
+      ],
+      "wyatt_10": [
+        149.05,
+        0.2327
+      ],
+      "wyatt_11": [
+        131.0,
+        0.2303
+      ],
+      "wyatt_12": [
+        126.41,
+        0.2156
+      ],
+      "wyatt_13": [
+        166.75,
+        0.1893
+      ],
+      "wyatt_14": [
+        116.89,
+        0.1982
+      ],
+      "wyatt_15": [
+        97.49,
+        0.3762
+      ],
+      "wyatt_16": [
+        107.11,
+        0.3541
+      ],
+      "wyatt_17": [
+        102.64,
+        0.3738
+      ],
+      "wyatt_18": [
+        134.67,
+        0.2367
+      ],
+      "wyatt_19": [
+        137.93,
+        0.2412
+      ],
+      "wyatt_20": [
+        151.12,
+        0.2593
+      ],
+      "rupert_01": [
+        124.87,
+        0.2403
+      ],
+      "rupert_02": [
+        141.05,
+        0.203
+      ],
+      "rupert_03": [
+        130.4,
+        0.2193
+      ],
+      "rupert_04": [
+        120.5,
+        0.2344
+      ],
+      "rupert_05": [
+        177.3,
+        0.2747
+      ],
+      "rupert_06": [
+        153.7,
+        0.2271
+      ],
+      "rupert_07": [
+        138.96,
+        0.2046
+      ],
+      "rupert_08": [
+        165.5,
+        0.2727
+      ],
+      "rupert_09": [
+        166.52,
+        0.2596
+      ],
+      "rupert_10": [
+        169.06,
+        0.2543
+      ],
+      "rupert_11": [
+        147.39,
+        0.2646
+      ],
+      "rupert_12": [
+        178.58,
+        0.2418
+      ],
+      "rupert_13": [
+        163.12,
+        0.1861
+      ],
+      "rupert_14": [
+        104.45,
+        0.2107
+      ],
+      "rupert_15": [
+        88.07,
+        0.341
+      ],
+      "rupert_16": [
+        92.33,
+        0.5458
+      ],
+      "rupert_17": [
+        96.95,
+        0.3494
+      ],
+      "rupert_18": [
+        123.97,
+        0.22
+      ],
+      "rupert_19": [
+        139.71,
+        0.2276
+      ],
+      "rupert_20": [
+        115.85,
+        0.2241
+      ]
+    },
+    "3": {
+      "savannah_01": [
+        102.03,
+        0.2244
+      ],
+      "savannah_02": [
+        113.56,
+        0.1974
+      ],
+      "savannah_03": [
+        124.11,
+        0.1897
+      ],
+      "savannah_04": [
+        134.57,
+        0.1802
+      ],
+      "savannah_05": [
+        160.76,
+        0.2465
+      ],
+      "savannah_06": [
+        136.25,
+        0.2127
+      ],
+      "savannah_07": [
+        128.75,
+        0.214
+      ],
+      "savannah_08": [
+        150.49,
+        0.1956
+      ],
+      "savannah_09": [
+        117.13,
+        0.2627
+      ],
+      "savannah_10": [
+        135.7,
+        0.2463
+      ],
+      "savannah_11": [
+        137.95,
+        0.2424
+      ],
+      "savannah_12": [
+        141.82,
+        0.2423
+      ],
+      "savannah_13": [
+        197.94,
+        0.1912
+      ],
+      "savannah_14": [
+        133.93,
+        0.2249
+      ],
+      "savannah_15": [
+        78.13,
+        0.348
+      ],
+      "savannah_16": [
+        84.74,
+        0.3966
+      ],
+      "savannah_17": [
+        93.13,
+        0.3288
+      ],
+      "savannah_18": [
+        107.47,
+        0.2389
+      ],
+      "savannah_19": [
+        140.77,
+        0.2628
+      ],
+      "savannah_20": [
+        124.17,
+        0.2476
+      ],
+      "imogen_01": [
+        120.08,
+        0.224
+      ],
+      "imogen_02": [
+        119.94,
+        0.2069
+      ],
+      "imogen_03": [
+        148.65,
+        0.2005
+      ],
+      "imogen_04": [
+        121.05,
+        0.1921
+      ],
+      "imogen_05": [
+        111.83,
+        0.2234
+      ],
+      "imogen_06": [
+        138.4,
+        0.1781
+      ],
+      "imogen_07": [
+        132.14,
+        0.2287
+      ],
+      "imogen_08": [
+        198.03,
+        0.2218
+      ],
+      "imogen_09": [
+        153.22,
+        0.2087
+      ],
+      "imogen_10": [
+        122.33,
+        0.2096
+      ],
+      "imogen_11": [
+        134.85,
+        0.2051
+      ],
+      "imogen_12": [
+        129.2,
+        0.2051
+      ],
+      "imogen_13": [
+        164.3,
+        0.1837
+      ],
+      "imogen_14": [
+        122.65,
+        0.1948
+      ],
+      "imogen_15": [
+        77.17,
+        0.3057
+      ],
+      "imogen_16": [
+        96.69,
+        0.3139
+      ],
+      "imogen_17": [
+        104.5,
+        0.2826
+      ],
+      "imogen_18": [
+        111.51,
+        0.2196
+      ],
+      "imogen_19": [
+        130.41,
+        0.2181
+      ],
+      "imogen_20": [
+        111.97,
+        0.2025
+      ],
+      "jett_01": [
+        105.76,
+        0.2188
+      ],
+      "jett_02": [
+        120.44,
+        0.2052
+      ],
+      "jett_03": [
+        131.32,
+        0.2118
+      ],
+      "jett_04": [
+        136.23,
+        0.1771
+      ],
+      "jett_05": [
+        117.12,
+        0.1867
+      ],
+      "jett_06": [
+        123.78,
+        0.1967
+      ],
+      "jett_07": [
+        122.82,
+        0.1979
+      ],
+      "jett_08": [
+        146.14,
+        0.2036
+      ],
+      "jett_09": [
+        126.77,
+        0.2432
+      ],
+      "jett_10": [
+        139.25,
+        0.2361
+      ],
+      "jett_11": [
+        119.2,
+        0.2882
+      ],
+      "jett_12": [
+        230.17,
+        0.3492
+      ],
+      "jett_13": [
+        232.25,
+        0.2831
+      ],
+      "jett_14": [
+        267.97,
+        0.2876
+      ],
+      "jett_15": [
+        105.11,
+        0.3222
+      ],
+      "jett_16": [
+        94.64,
+        0.3334
+      ],
+      "jett_17": [
+        115.15,
+        0.3995
+      ],
+      "jett_18": [
+        126.4,
+        0.2396
+      ],
+      "jett_19": [
+        113.77,
+        0.2341
+      ],
+      "jett_20": [
+        139.1,
+        0.2272
+      ],
+      "cillian_01": [
+        110.02,
+        0.2019
+      ],
+      "cillian_02": [
+        123.53,
+        0.1901
+      ],
+      "cillian_03": [
+        106.57,
+        0.2174
+      ],
+      "cillian_04": [
+        127.74,
+        0.1931
+      ],
+      "cillian_05": [
+        116.82,
+        0.2025
+      ],
+      "cillian_06": [
+        125.75,
+        0.1917
+      ],
+      "cillian_07": [
+        139.79,
+        0.2076
+      ],
+      "cillian_08": [
+        144.62,
+        0.2242
+      ],
+      "cillian_09": [
+        149.55,
+        0.2361
+      ],
+      "cillian_10": [
+        151.83,
+        0.2394
+      ],
+      "cillian_11": [
+        117.27,
+        0.2627
+      ],
+      "cillian_12": [
+        124.45,
+        0.2109
+      ],
+      "cillian_13": [
+        184.24,
+        0.1826
+      ],
+      "cillian_14": [
+        110.13,
+        0.2354
+      ],
+      "cillian_15": [
+        101.89,
+        0.418
+      ],
+      "cillian_16": [
+        102.46,
+        0.4109
+      ],
+      "cillian_17": [
+        104.25,
+        0.3174
+      ],
+      "cillian_18": [
+        116.19,
+        0.2445
+      ],
+      "cillian_19": [
+        137.88,
+        0.2528
+      ],
+      "cillian_20": [
+        134.06,
+        0.2592
+      ],
+      "wyatt_01": [
+        130.71,
+        0.2454
+      ],
+      "wyatt_02": [
+        156.7,
+        0.2087
+      ],
+      "wyatt_03": [
+        121.75,
+        0.1935
+      ],
+      "wyatt_04": [
+        122.25,
+        0.1935
+      ],
+      "wyatt_05": [
+        155.44,
+        0.2454
+      ],
+      "wyatt_06": [
+        136.96,
+        0.2204
+      ],
+      "wyatt_07": [
+        129.96,
+        0.2244
+      ],
+      "wyatt_08": [
+        143.09,
+        0.1983
+      ],
+      "wyatt_09": [
+        126.25,
+        0.2369
+      ],
+      "wyatt_10": [
+        152.06,
+        0.2614
+      ],
+      "wyatt_11": [
+        141.03,
+        0.2434
+      ],
+      "wyatt_12": [
+        118.43,
+        0.2006
+      ],
+      "wyatt_13": [
+        160.25,
+        0.1869
+      ],
+      "wyatt_14": [
+        119.78,
+        0.1948
+      ],
+      "wyatt_15": [
+        80.16,
+        0.2739
+      ],
+      "wyatt_16": [
+        75.91,
+        0.2792
+      ],
+      "wyatt_17": [
+        108.29,
+        0.4096
+      ],
+      "wyatt_18": [
+        171.35,
+        0.2519
+      ],
+      "wyatt_19": [
+        130.62,
+        0.2214
+      ],
+      "wyatt_20": [
+        112.82,
+        0.2064
+      ],
+      "rupert_01": [
+        134.33,
+        0.2079
+      ],
+      "rupert_02": [
+        130.19,
+        0.1823
+      ],
+      "rupert_03": [
+        112.2,
+        0.1919
+      ],
+      "rupert_04": [
+        135.08,
+        0.2041
+      ],
+      "rupert_05": [
+        152.0,
+        0.2194
+      ],
+      "rupert_06": [
+        120.15,
+        0.2018
+      ],
+      "rupert_07": [
+        134.75,
+        0.2449
+      ],
+      "rupert_08": [
+        181.21,
+        0.2969
+      ],
+      "rupert_09": [
+        163.97,
+        0.2488
+      ],
+      "rupert_10": [
+        167.9,
+        0.2215
+      ],
+      "rupert_11": [
+        121.73,
+        0.2109
+      ],
+      "rupert_12": [
+        132.47,
+        0.2027
+      ],
+      "rupert_13": [
+        159.91,
+        0.186
+      ],
+      "rupert_14": [
+        129.84,
+        0.2341
+      ],
+      "rupert_15": [
+        94.63,
+        0.3216
+      ],
+      "rupert_16": [
+        93.53,
+        0.4014
+      ],
+      "rupert_17": [
+        112.34,
+        0.3612
+      ],
+      "rupert_18": [
+        129.34,
+        0.2557
+      ],
+      "rupert_19": [
+        133.91,
+        0.2191
+      ],
+      "rupert_20": [
+        153.54,
+        0.2328
+      ]
+    }
+  }
+}

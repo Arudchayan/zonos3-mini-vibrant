@@ -6,7 +6,7 @@ Produces:
   - `benchmarks/results/whisper_steering_pareto.pdf`
 
 All paired comparisons use speaker-clustered bootstrap 95% CIs (B=10,000, seed=20261228)
-across the 8 held-out unseen LibriSpeech `test.clean` speakers.
+across the 8 LibriSpeech `test.clean` speakers.
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def _cluster_boot(by_spk: dict[str, list[float]], b: int = 10000, seed: int = 20
     all_v = [x for s in spks for x in by_spk[s]]
     if not all_v:
         return {"mean": None, "ci95": [None, None], "n_spks": 0, "n_items": 0}
-    mean_v = float(np.mean(all_v))
+    mean_v = float(np.mean([np.mean(by_spk[s]) for s in spks]))
     if len(spks) < 2:
         return {"mean": round(mean_v, 4), "ci95": [round(mean_v, 4), round(mean_v, 4)], "n_spks": len(spks), "n_items": len(all_v)}
     spk_means = np.array([np.mean(by_spk[s]) for s in spks], dtype=np.float64)
@@ -55,9 +55,12 @@ def main() -> None:
     for e in man["entries"]:
         k = f"{e['arm']}::{e['item_id']}"
         ns = neu_map.get(k, {})
-        vm = e.get("voicing") or {}
+        vm = dict(e.get("voicing") or {})
+        if vm.get("active_frames") == 0:
+            vm["voiced_frac"] = None
         merged.append({
             **e,
+            "voicing": vm,
             "voiced_frac": vm.get("voiced_frac"),
             "hnr_db": vm.get("hnr_db"),
             "cpp_db": vm.get("cpp_db"),
@@ -91,6 +94,7 @@ def main() -> None:
             "perturbation_l2_norm": rows[0]["perturbation_l2_norm"],
             "tagged": rows[0]["tagged"],
             "n_total": len(rows),
+            "n_no_active": sum(r["voicing"].get("active_frames") == 0 for r in rows),
             "n_empty": sum(1 for r in rows if r.get("empty")),
             "n_hit_cap": sum(1 for r in rows if r.get("hit_cap")),
             "n_whisper_read_aloud": sum(1 for r in rows if r.get("whisper_read_aloud")),
@@ -127,6 +131,11 @@ def main() -> None:
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 
+    render_plot(arm_summaries, args.out_png, args.out_pdf)
+    print(f"[analyze_ws] DONE -> {args.out_json}, {args.out_png}, {args.out_pdf}")
+
+
+def render_plot(arm_summaries, out_png, out_pdf):
     # Render clean enlarged 3-panel Pareto + Dose-Response figure
     fig, axes = plt.subplots(1, 3, figsize=(15.2, 5.4), dpi=220)
     styles = {
@@ -218,12 +227,12 @@ def main() -> None:
     ax.tick_params(labelsize=9.5)
     ax.grid(True, alpha=0.25)
 
-    fig.suptitle("Controlled Whisper Steering Study — 8 Held-Out LibriSpeech Voices × 6 Neutral Sentences (V1.5 Checkpoint)", fontsize=12.2, fontweight="bold", y=1.01)
+    fig.suptitle("Controlled Whisper Steering Study — 8 LibriSpeech Voices × 6 Neutral Sentences (V1.5 Checkpoint)", fontsize=12.2, fontweight="bold", y=1.01)
     fig.tight_layout()
-    fig.savefig(args.out_png, bbox_inches="tight")
-    fig.savefig(args.out_pdf, bbox_inches="tight")
+    fig.savefig(out_png, bbox_inches="tight")
+    if out_pdf:
+        fig.savefig(out_pdf, bbox_inches="tight")
     plt.close(fig)
-    print(f"[analyze_ws] DONE -> {args.out_json}, {args.out_png}, {args.out_pdf}")
 
 
 if __name__ == "__main__":

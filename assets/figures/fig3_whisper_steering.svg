@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" role="img" aria-labelledby="title desc">
   <title id="title">Zero-Shot Whisper Steering &amp; K-Weighted LUFS Diagnostics</title>
-  <desc id="desc">Band-ratio (&lt;1 vs 1-4 kHz) shift on 20 unseen real human LibriSpeech speakers (1 tagged whisper sentence; Stock received plain text) and per-voice 3-seed whisper scatter.</desc>
+  <desc id="desc">Band-ratio (&lt;1 vs 1-4 kHz) shift on 20 real human LibriSpeech speakers (1 tagged whisper sentence; Stock received plain text) and per-voice 3-seed whisper scatter.</desc>
   <rect x="0.00" y="0.00" width="980.00" height="520.00" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.00"/>
   <rect x="0.00" y="0.00" width="980.00" height="4.00" fill="#0072B2"/>
   <text x="32.00" y="34.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0F172A" text-anchor="start">Figure 3 · steer_v15.gguf (L9.attn) Whisper Band-Ratio Shift &amp; Per-Voice Diagnostics</text>
   <text x="32.00" y="54.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start">Paired steered vs unsteered whisper band-ratio shift: −8.74 dB (WeSpk −0.225 in 19/20); Stock received plain text (1 sentence).</text>
   <line x1="32.00" y1="488.00" x2="948.00" y2="488.00" stroke="#E2E8F0" stroke-width="1.00"/>
-  <text x="32.00" y="506.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#64748B" text-anchor="start">Sources: v15_wave3_eval.json (real_human_20, n=20 unseen spk/slot), v15_wave3_gate.json (3 seeds × 5 voices), steer_v15_report.json (whisper L2=0.0586, split-half cos=0.9966).</text>
-  <text x="68.00" y="88.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600" fill="#0F172A" text-anchor="start">A. Zero-Shot real_human_20 Spectral Tilt (n=20 unseen spk)</text>
+  <text x="32.00" y="506.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#64748B" text-anchor="start">Sources: v15_wave3_eval.json (real_human_20, n=20 speakers/slot), v15_wave3_gate.json (3 seeds × 5 voices), steer_v15_report.json (whisper L2=0.0586, split-half cos=0.9966).</text>
+  <text x="68.00" y="88.00" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600" fill="#0F172A" text-anchor="start">A. LibriSpeech Band Ratio (n=20 speakers)</text>
   <rect x="68.00" y="108.00" width="402.00" height="292.00" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00"/>
   <line x1="68.00" y1="366.31" x2="470.00" y2="366.31" stroke="#E2E8F0" stroke-width="1.00"/>
   <text x="60.00" y="370.31" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="end">-5</text>

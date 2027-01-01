@@ -2,7 +2,7 @@
 
 Strips only the outer card chrome (border rect, blue accent bar, `"Figure N · ..."` title/subtitle,
 and bottom `"Sources: ..."` footer line/text) inside a temporary copy so the standalone SVGs in
-`release/hf_v1/assets/figures/` stay untouched for GitHub/HF web viewing while the PDF figures have
+`assets/figures/` stay untouched for GitHub/HF web viewing while the PDF figures have
 zero duplicate captions and zero outer box clutter.
 """
 from __future__ import annotations
@@ -13,8 +13,8 @@ import subprocess
 import tempfile
 
 EDGE_EXE = pathlib.Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
-REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
-SVG_DIR = REPO_ROOT / "release" / "hf_v1" / "assets" / "figures"
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
+SVG_DIR = REPO_ROOT / "assets" / "figures"
 OUT_DIR = pathlib.Path(__file__).resolve().parent / "figures"
 
 # Top/bottom crop y-bounds (in SVG user units) tuned per figure so legends, panel headers, and
@@ -62,13 +62,15 @@ def strip_chrome(svg_text: str, fig_num: int) -> tuple[str, int, int]:
     return out, orig_w, new_h
 
 
-def main() -> None:
+def main(only=None) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     svgs = sorted(SVG_DIR.glob("fig*.svg"))
     if len(svgs) != 6:
         raise RuntimeError(f"Expected 6 SVGs in {SVG_DIR}, found {len(svgs)}")
     with tempfile.TemporaryDirectory() as td:
         for i, svg_path in enumerate(svgs, 1):
+            if only and i not in only:
+                continue
             raw = svg_path.read_text(encoding="utf-8")
             clean_svg, w, h = strip_chrome(raw, i)
             html = (
@@ -86,6 +88,7 @@ def main() -> None:
             cmd = [
                 str(EDGE_EXE),
                 "--headless=new",
+                f"--user-data-dir={td}/profile",
                 "--disable-gpu",
                 "--hide-scrollbars",
                 "--force-device-scale-factor=2",
